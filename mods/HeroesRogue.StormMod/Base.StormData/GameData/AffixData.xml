@@ -1,9 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Catalog>
     <CUser id="Affix">
-        <Fields Id="Index" Type="Int">
-            <Flags index="Modifiable" value="1" />
-        </Fields>
         <Fields Id="Enabled" Type="Int">
             <Flags index="Modifiable" value="1" />
         </Fields>
@@ -92,6 +89,12 @@
             <Flags index="Modifiable" value="1" />
         </Fields>
         <Fields Id="TalentsRequiredCount" Type="Int">
+            <Flags index="Modifiable" value="1" />
+        </Fields>
+        <Fields Id="TalentsTooltip" Type="String" Count="20">
+            <Flags index="Modifiable" value="1" />
+        </Fields>
+        <Fields Id="TalentsTooltipCount" Type="Int">
             <Flags index="Modifiable" value="1" />
         </Fields>
         <Fields Id="BehaviorsAdd" Type="String" Count="10">
@@ -197,9 +200,6 @@
             <Flags index="Modifiable" value="1" />
         </Fields>
         <Instances Id="[Default]">
-            <Int Int="0">
-                <Field Id="Index" />
-            </Int>
             <Int Int="1">
                 <Field Id="Enabled" />
             </Int>
@@ -279,6 +279,9 @@
                 <Field Id="TalentsRequiredCount" />
             </Int>
             <Int Int="0">
+                <Field Id="TalentsTooltipCount" />
+            </Int>
+            <Int Int="0">
                 <Field Id="HeroTooltipCount" />
             </Int>
             <Int Int="0">
@@ -310,9 +313,6 @@
             </Int>
         </Instances>
         <Instances Id="Placeholder">
-            <Int Int="1">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_question_mark.dds">
                 <Field Id="Icon" />
             </String>
@@ -327,9 +327,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboArachnophile">
-            <Int Int="2">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_corpsespider.dds">
                 <Field Id="Icon" />
             </String>
@@ -368,9 +365,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboDebilitatingSpiders">
-            <Int Int="3">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_corpsespider.dds">
                 <Field Id="Icon" />
             </String>
@@ -397,9 +391,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboHexAll">
-            <Int Int="4">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_corpsespider.dds">
                 <Field Id="Icon" />
             </String>
@@ -423,9 +414,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboSpiderSwarm">
-            <Int Int="5">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -452,9 +440,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboEfficientSpiders">
-            <Int Int="6">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_corpsespider.dds">
                 <Field Id="Icon" />
             </String>
@@ -472,9 +457,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboGrowingColony">
-            <Int Int="7">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_corpsespider.dds">
                 <Field Id="Icon" />
             </String>
@@ -498,9 +480,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboPowerfulSpiders">
-            <Int Int="8">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -521,9 +500,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboDiseasedZombies">
-            <Int Int="9">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_spider_zombies.dds">
                 <Field Id="Icon" />
             </String>
@@ -547,9 +523,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboDiseasedToads">
-            <Int Int="10">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_spider_toads.dds">
                 <Field Id="Icon" />
             </String>
@@ -573,9 +546,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboPowerRitual">
-            <Int Int="11">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_voodooritual_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -605,9 +575,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboLightningRitual">
-            <Int Int="12">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_voodooritual_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -631,9 +598,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboZombieHandler">
-            <Int Int="13">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_Nazeebo_ZombieWall.dds">
                 <Field Id="Icon" />
             </String>
@@ -675,9 +639,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboFodder">
-            <Int Int="14">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_Nazeebo_ZombieWall.dds">
                 <Field Id="Icon" />
             </String>
@@ -695,9 +656,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboManyZombies">
-            <Int Int="15">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_Nazeebo_ZombieWall.dds">
                 <Field Id="Icon" />
             </String>
@@ -715,9 +673,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboHardyBones">
-            <Int Int="16">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Enabled" />
             </Int>
@@ -756,9 +711,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboHungryZombies">
-            <Int Int="17">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -797,9 +749,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboUndeadArmy">
-            <Int Int="18">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_Nazeebo_ZombieWall.dds">
                 <Field Id="Icon" />
             </String>
@@ -823,9 +772,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboFastUproot">
-            <Int Int="19">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_zombiewall.dds">
                 <Field Id="Icon" />
             </String>
@@ -849,9 +795,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboLastingPoison">
-            <Int Int="20">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_Nazeebo_ZombieWall.dds">
                 <Field Id="Icon" />
             </String>
@@ -875,9 +818,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboNeverEndingSwarm">
-            <Int Int="21">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_Nazeebo_ZombieWall.dds">
                 <Field Id="Icon" />
             </String>
@@ -901,9 +841,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboDeadlyToads">
-            <Int Int="22">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -936,9 +873,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboTouchofPower">
-            <Int Int="23">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_voodooritual_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -956,9 +890,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboManyRituals">
-            <Int Int="24">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -979,9 +910,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboNimbleLegs">
-            <Int Int="25">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_corpsespider.dds">
                 <Field Id="Icon" />
             </String>
@@ -999,9 +927,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboJarofFrogs">
-            <Int Int="26">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_plagueoftoads.dds">
                 <Field Id="Icon" />
             </String>
@@ -1022,9 +947,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboTantrum">
-            <Int Int="27">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_gargantuanstomp.dds">
                 <Field Id="Icon" />
             </String>
@@ -1045,9 +967,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboQuickScare">
-            <Int Int="28">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_ravenousspirit.dds">
                 <Field Id="Icon" />
             </String>
@@ -1071,9 +990,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboRushedRitual">
-            <Int Int="29">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_voodooritual.dds">
                 <Field Id="Icon" />
             </String>
@@ -1100,9 +1016,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboGreatRitual">
-            <Int Int="30">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_voodooritual.dds">
                 <Field Id="Icon" />
             </String>
@@ -1138,9 +1051,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboRitualofBoons">
-            <Int Int="31">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_voodooritual.dds">
                 <Field Id="Icon" />
             </String>
@@ -1170,9 +1080,6 @@
             </Int>
         </Instances>
         <Instances Id="NazeeboToadMaster">
-            <Int Int="32">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nazeebo_plagueoftoads.dds">
                 <Field Id="Icon" />
             </String>
@@ -1223,9 +1130,6 @@
             </Int>
         </Instances>
         <Instances Id="ReinforcedWalls">
-            <Int Int="33">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -1249,9 +1153,6 @@
             </Int>
         </Instances>
         <Instances Id="Bloodlust">
-            <Int Int="34">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -1290,9 +1191,6 @@
             </Int>
         </Instances>
         <Instances Id="NanoBoost">
-            <Int Int="35">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -1343,9 +1241,6 @@
             </Int>
         </Instances>
         <Instances Id="BlessingoftheDragons">
-            <Int Int="36">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -1387,9 +1282,6 @@
             </Int>
         </Instances>
         <Instances Id="NexusRange">
-            <Int Int="37">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -1455,9 +1347,6 @@
             </Int>
         </Instances>
         <Instances Id="Buddy">
-            <Int Int="38">
-                <Field Id="Index" />
-            </Int>
             <Int Int="4">
                 <Field Id="Max" />
             </Int>
@@ -1505,9 +1394,6 @@
             </Int>
         </Instances>
         <Instances Id="MoreOptions">
-            <Int Int="39">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_boon.dds">
                 <Field Id="Icon" />
             </String>
@@ -1525,9 +1411,6 @@
             </Int>
         </Instances>
         <Instances Id="ANewBeginning">
-            <Int Int="40">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_second_start.dds">
                 <Field Id="Icon" />
             </String>
@@ -1542,9 +1425,6 @@
             </Int>
         </Instances>
         <Instances Id="RarityBoost">
-            <Int Int="41">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_rarity_boost.dds">
                 <Field Id="Icon" />
             </String>
@@ -1559,9 +1439,6 @@
             </Int>
         </Instances>
         <Instances Id="DifficultyNormal">
-            <Int Int="42">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_difficulty1.dds">
                 <Field Id="Icon" />
             </String>
@@ -1582,9 +1459,6 @@
             </Int>
         </Instances>
         <Instances Id="DifficultyHeroic">
-            <Int Int="43">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_difficulty2.dds">
                 <Field Id="Icon" />
             </String>
@@ -1605,9 +1479,6 @@
             </Int>
         </Instances>
         <Instances Id="DifficultyMythic">
-            <Int Int="44">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_difficulty3.dds">
                 <Field Id="Icon" />
             </String>
@@ -1628,9 +1499,6 @@
             </Int>
         </Instances>
         <Instances Id="Sabotage">
-            <Int Int="45">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_sabotage.dds">
                 <Field Id="Icon" />
             </String>
@@ -1657,9 +1525,6 @@
             </Int>
         </Instances>
         <Instances Id="Citadel">
-            <Int Int="46">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_citadel.dds">
                 <Field Id="Icon" />
             </String>
@@ -1683,9 +1548,6 @@
             </Int>
         </Instances>
         <Instances Id="LevelDisadvantage">
-            <Int Int="47">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_level_disadvantage.dds">
                 <Field Id="Icon" />
             </String>
@@ -1706,9 +1568,6 @@
             </Int>
         </Instances>
         <Instances Id="Bleeding">
-            <Int Int="48">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_bleeding.dds">
                 <Field Id="Icon" />
             </String>
@@ -1729,9 +1588,6 @@
             </Int>
         </Instances>
         <Instances Id="Cursed">
-            <Int Int="49">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_cursed.dds">
                 <Field Id="Icon" />
             </String>
@@ -1764,9 +1620,6 @@
             </Int>
         </Instances>
         <Instances Id="Sappers">
-            <Int Int="50">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_sappers.dds">
                 <Field Id="Icon" />
             </String>
@@ -1802,9 +1655,6 @@
             </Int>
         </Instances>
         <Instances Id="ArmoredUp">
-            <Int Int="51">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_armored_up.dds">
                 <Field Id="Icon" />
             </String>
@@ -1837,9 +1687,6 @@
             </Int>
         </Instances>
         <Instances Id="WeakPoint">
-            <Int Int="52">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_weak_point.dds">
                 <Field Id="Icon" />
             </String>
@@ -1869,9 +1716,6 @@
             </Int>
         </Instances>
         <Instances Id="Invasion">
-            <Int Int="53">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_invasion.dds">
                 <Field Id="Icon" />
             </String>
@@ -1907,9 +1751,6 @@
             </Int>
         </Instances>
         <Instances Id="Eternal">
-            <Int Int="54">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -1951,9 +1792,6 @@
             </Int>
         </Instances>
         <Instances Id="Possession">
-            <Int Int="55">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -1983,9 +1821,6 @@
             </Int>
         </Instances>
         <Instances Id="MemoryShortage">
-            <Int Int="56">
-                <Field Id="Index" />
-            </Int>
             <Int Int="4">
                 <Field Id="Max" />
             </Int>
@@ -2006,9 +1841,6 @@
             </Int>
         </Instances>
         <Instances Id="NoFountain">
-            <Int Int="57">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_no_fountain.dds">
                 <Field Id="Icon" />
             </String>
@@ -2026,9 +1858,6 @@
             </Int>
         </Instances>
         <Instances Id="BadBargain">
-            <Int Int="58">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -2055,9 +1884,6 @@
             </Int>
         </Instances>
         <Instances Id="FaultyCatapults">
-            <Int Int="59">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_catapults.dds">
                 <Field Id="Icon" />
             </String>
@@ -2075,9 +1901,6 @@
             </Int>
         </Instances>
         <Instances Id="Amplification">
-            <Int Int="60">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -2116,9 +1939,6 @@
             </Int>
         </Instances>
         <Instances Id="Resilience">
-            <Int Int="61">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -2151,9 +1971,6 @@
             </Int>
         </Instances>
         <Instances Id="ChronoBoost">
-            <Int Int="62">
-                <Field Id="Index" />
-            </Int>
             <Int Int="10">
                 <Field Id="Max" />
             </Int>
@@ -2192,9 +2009,6 @@
             </Int>
         </Instances>
         <Instances Id="RegenerativeCore">
-            <Int Int="63">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Enabled" />
             </Int>
@@ -2224,9 +2038,6 @@
             </Int>
         </Instances>
         <Instances Id="Powerful">
-            <Int Int="64">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -2250,9 +2061,6 @@
             </Int>
         </Instances>
         <Instances Id="Spellcasting">
-            <Int Int="65">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -2282,9 +2090,6 @@
             </Int>
         </Instances>
         <Instances Id="Endurance">
-            <Int Int="66">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -2311,9 +2116,6 @@
             </Int>
         </Instances>
         <Instances Id="FastFeet">
-            <Int Int="67">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -2337,9 +2139,6 @@
             </Int>
         </Instances>
         <Instances Id="Experienced">
-            <Int Int="68">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -2357,9 +2156,6 @@
             </Int>
         </Instances>
         <Instances Id="AlteracsLegacy">
-            <Int Int="69">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_backdoor_protection.dds">
                 <Field Id="Icon" />
             </String>
@@ -2386,9 +2182,6 @@
             </Int>
         </Instances>
         <Instances Id="RavenLordsFavor">
-            <Int Int="70">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -2418,9 +2211,6 @@
             </Int>
         </Instances>
         <Instances Id="QueenNightshadesTerrors">
-            <Int Int="71">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -2456,9 +2246,6 @@
             </Int>
         </Instances>
         <Instances Id="BlackheartsHoard">
-            <Int Int="72">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -2488,9 +2275,6 @@
             </Int>
         </Instances>
         <Instances Id="KasPower">
-            <Int Int="73">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -2523,9 +2307,6 @@
             </Int>
         </Instances>
         <Instances Id="InfernalPunishment">
-            <Int Int="74">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -2558,9 +2339,6 @@
             </Int>
         </Instances>
         <Instances Id="NeithisWrath">
-            <Int Int="75">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -2608,9 +2386,6 @@
             </Int>
         </Instances>
         <Instances Id="RaenaKnight">
-            <Int Int="76">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -2646,9 +2421,6 @@
             </Int>
         </Instances>
         <Instances Id="KillContract">
-            <Int Int="77">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_kill_contract.dds">
                 <Field Id="Icon" />
             </String>
@@ -2675,9 +2447,6 @@
             </Int>
         </Instances>
         <Instances Id="Fortifications">
-            <Int Int="78">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -2707,9 +2476,6 @@
             </Int>
         </Instances>
         <Instances Id="SturdyTowers">
-            <Int Int="79">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_sturdy_towers.dds">
                 <Field Id="Icon" />
             </String>
@@ -2727,9 +2493,6 @@
             </Int>
         </Instances>
         <Instances Id="NexusFrenzy">
-            <Int Int="80">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -2759,9 +2522,6 @@
             </Int>
         </Instances>
         <Instances Id="QuickMount">
-            <Int Int="81">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_epicmount.dds">
                 <Field Id="Icon" />
             </String>
@@ -2782,9 +2542,6 @@
             </Int>
         </Instances>
         <Instances Id="GladiatorsMedallion">
-            <Int Int="82">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -2817,9 +2574,6 @@
             </Int>
         </Instances>
         <Instances Id="ManyHeroics">
-            <Int Int="83">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_furyofthestorm.dds">
                 <Field Id="Icon" />
             </String>
@@ -2840,9 +2594,6 @@
             </Int>
         </Instances>
         <Instances Id="ChainedDown">
-            <Int Int="84">
-                <Field Id="Index" />
-            </Int>
             <Int Int="4">
                 <Field Id="Max" />
             </Int>
@@ -2872,9 +2623,6 @@
             </Int>
         </Instances>
         <Instances Id="Overleveled">
-            <Int Int="85">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_rehgar_farsight.dds">
                 <Field Id="Icon" />
             </String>
@@ -2898,9 +2646,6 @@
             </Int>
         </Instances>
         <Instances Id="EfficientGuns">
-            <Int Int="86">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -2933,9 +2678,6 @@
             </Int>
         </Instances>
         <Instances Id="LifeSteal">
-            <Int Int="87">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -2965,9 +2707,6 @@
             </Int>
         </Instances>
         <Instances Id="ArmyofBUDDYs">
-            <Int Int="88">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -3006,9 +2745,6 @@
             </Int>
         </Instances>
         <Instances Id="CriticalMass">
-            <Int Int="89">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_criticalmass.dds">
                 <Field Id="Icon" />
             </String>
@@ -3035,9 +2771,6 @@
             </Int>
         </Instances>
         <Instances Id="ToxicField">
-            <Int Int="90">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_abathur_toxicnest.dds">
                 <Field Id="Icon" />
             </String>
@@ -3073,9 +2806,6 @@
             </Int>
         </Instances>
         <Instances Id="VileNests">
-            <Int Int="91">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_abathur_toxicnest.dds">
                 <Field Id="Icon" />
             </String>
@@ -3094,7 +2824,7 @@
             <Int Int="1">
                 <Field Id="AffixesRequiredCount" />
             </Int>
-            <String String="OncePerGame libHRGE_NastyTrapsOncePerGame">
+            <String String="OncePerGame libHRGE_VileNestsOncePerGame">
                 <Field Id="Trigger" />
             </String>
             <Int Int="1">
@@ -3114,9 +2844,6 @@
             </Int>
         </Instances>
         <Instances Id="Destruction">
-            <Int Int="92">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_structure_quest.dds">
                 <Field Id="Icon" />
             </String>
@@ -3152,9 +2879,6 @@
             </Int>
         </Instances>
         <Instances Id="SearingAttacks">
-            <Int Int="93">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -3178,9 +2902,6 @@
             </Int>
         </Instances>
         <Instances Id="ResurgenceoftheStorm">
-            <Int Int="94">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -3219,9 +2940,6 @@
             </Int>
         </Instances>
         <Instances Id="Bribery">
-            <Int Int="95">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -3242,9 +2960,6 @@
             </Int>
         </Instances>
         <Instances Id="BriberyDeepPockets">
-            <Int Int="96">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_bribe.dds">
                 <Field Id="Icon" />
             </String>
@@ -3283,9 +2998,6 @@
             </Int>
         </Instances>
         <Instances Id="PathoftheWizard">
-            <Int Int="97">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -3330,9 +3042,6 @@
             </Int>
         </Instances>
         <Instances Id="PathoftheWarrior">
-            <Int Int="98">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -3359,9 +3068,6 @@
             </Int>
         </Instances>
         <Instances Id="PathoftheAssassin">
-            <Int Int="99">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -3391,9 +3097,6 @@
             </Int>
         </Instances>
         <Instances Id="OverchargedShields">
-            <Int Int="100">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_fenix_shield_2.dds">
                 <Field Id="Icon" />
             </String>
@@ -3420,9 +3123,6 @@
             </Int>
         </Instances>
         <Instances Id="ByeBye">
-            <Int Int="101">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_chromie_poof.dds">
                 <Field Id="Icon" />
             </String>
@@ -3449,9 +3149,6 @@
             </Int>
         </Instances>
         <Instances Id="AllRounder">
-            <Int Int="102">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -3490,9 +3187,6 @@
             </Int>
         </Instances>
         <Instances Id="Cloned">
-            <Int Int="103">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Enabled" />
             </Int>
@@ -3519,9 +3213,6 @@
             </Int>
         </Instances>
         <Instances Id="Ammunition">
-            <Int Int="104">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_ammo.dds">
                 <Field Id="Icon" />
             </String>
@@ -3545,9 +3236,6 @@
             </Int>
         </Instances>
         <Instances Id="Grenadier">
-            <Int Int="105">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -3586,9 +3274,6 @@
             </Int>
         </Instances>
         <Instances Id="EmergencyMeasure">
-            <Int Int="106">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tassadar_plasmashield_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -3624,9 +3309,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsButtonMasher">
-            <Int Int="107">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lostvikings_jump.dds">
                 <Field Id="Icon" />
             </String>
@@ -3689,9 +3371,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsGreatVikingHoard">
-            <Int Int="108">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lostvikings_vikinghoard.dds">
                 <Field Id="Icon" />
             </String>
@@ -3724,9 +3403,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsSpecializedVikings">
-            <Int Int="109">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_vikings_selection_all.dds">
                 <Field Id="Icon" />
             </String>
@@ -3762,9 +3438,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsTrulyLost">
-            <Int Int="110">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lostvikings_64kbmarathon.dds">
                 <Field Id="Icon" />
             </String>
@@ -3788,9 +3461,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsPowerofThree">
-            <Int Int="111">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -3838,9 +3508,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsLetsGo">
-            <Int Int="112">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -3861,9 +3528,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsRagnarokRaid">
-            <Int Int="113">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lostvikings_longboatraid.dds">
                 <Field Id="Icon" />
             </String>
@@ -3887,9 +3551,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsReplay">
-            <Int Int="114">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lostvikings_playagain.dds">
                 <Field Id="Icon" />
             </String>
@@ -3907,9 +3568,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsBigSpin">
-            <Int Int="115">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -3930,9 +3588,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsBarrier">
-            <Int Int="116">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lostvikings_norseforce.dds">
                 <Field Id="Icon" />
             </String>
@@ -3965,9 +3620,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsFieryOlaf">
-            <Int Int="117">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lostvikings_selectolaf.dds">
                 <Field Id="Icon" />
             </String>
@@ -3991,9 +3643,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsTrilogy">
-            <Int Int="118">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lostvikings_fastrestart.dds">
                 <Field Id="Icon" />
             </String>
@@ -4017,9 +3666,6 @@
             </Int>
         </Instances>
         <Instances Id="LostVikingsBeyblade">
-            <Int Int="119">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_spintowin_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -4043,9 +3689,6 @@
             </Int>
         </Instances>
         <Instances Id="SlowStart">
-            <Int Int="120">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -4090,9 +3733,6 @@
             </Int>
         </Instances>
         <Instances Id="PassiveAdvantage">
-            <Int Int="121">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_passive_advantage.dds">
                 <Field Id="Icon" />
             </String>
@@ -4110,9 +3750,6 @@
             </Int>
         </Instances>
         <Instances Id="AmplifiedHealing">
-            <Int Int="122">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -4139,9 +3776,6 @@
             </Int>
         </Instances>
         <Instances Id="GatheringPower">
-            <Int Int="123">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -4171,9 +3805,6 @@
             </Int>
         </Instances>
         <Instances Id="ConvenientPortals">
-            <Int Int="124">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_medivh_portal_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -4188,9 +3819,6 @@
             </Int>
         </Instances>
         <Instances Id="GlobeHuffer">
-            <Int Int="125">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -4220,9 +3848,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanUnendingHatred">
-            <Int Int="126">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_seasonedmarksman.dds">
                 <Field Id="Icon" />
             </String>
@@ -4261,9 +3886,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanBurningBlades">
-            <Int Int="127">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_sweepingstrike_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -4299,9 +3921,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanDeepDive">
-            <Int Int="128">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_dive_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -4346,9 +3965,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanEvasive">
-            <Int Int="129">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Enabled" />
             </Int>
@@ -4387,9 +4003,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanExtendedAssault">
-            <Int Int="130">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_sweepingstrike.dds">
                 <Field Id="Icon" />
             </String>
@@ -4407,9 +4020,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanLongBlades">
-            <Int Int="131">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_sweepingstrike_c.dds">
                 <Field Id="Icon" />
             </String>
@@ -4427,9 +4037,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanUnstoppableDive">
-            <Int Int="132">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_dive_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -4447,9 +4054,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanHardImpact">
-            <Int Int="133">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_dive.dds">
                 <Field Id="Icon" />
             </String>
@@ -4467,9 +4071,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanLegallyBlind">
-            <Int Int="134">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_evasion_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -4493,9 +4094,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanSurpriseHunt">
-            <Int Int="135">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_thehunt.dds">
                 <Field Id="Icon" />
             </String>
@@ -4516,9 +4114,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanEfficientMorph">
-            <Int Int="136">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_metamorphosis.dds">
                 <Field Id="Icon" />
             </String>
@@ -4539,9 +4134,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanWheresIllidan">
-            <Int Int="137">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_maiev_heroic_1_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -4568,9 +4160,6 @@
             </Int>
         </Instances>
         <Instances Id="IllidanUnchained">
-            <Int Int="138">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_illidan_sweepingstrike_c.dds">
                 <Field Id="Icon" />
             </String>
@@ -4606,9 +4195,6 @@
             </Int>
         </Instances>
         <Instances Id="NoMinimapDLC">
-            <Int Int="139">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100">
                 <Field Id="Weight" />
             </Int>
@@ -4629,9 +4215,6 @@
             </Int>
         </Instances>
         <Instances Id="CameraZoom">
-            <Int Int="140">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100">
                 <Field Id="Weight" />
             </Int>
@@ -4652,9 +4235,6 @@
             </Int>
         </Instances>
         <Instances Id="SpellShield">
-            <Int Int="141">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -4702,9 +4282,6 @@
             </Int>
         </Instances>
         <Instances Id="Block">
-            <Int Int="142">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -4737,9 +4314,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeElunesRanger">
-            <Int Int="143">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_sentinel.dds">
                 <Field Id="Icon" />
             </String>
@@ -4793,9 +4367,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeTheMark">
-            <Int Int="144">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_huntersmark.dds">
                 <Field Id="Icon" />
             </String>
@@ -4843,9 +4414,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeMeteorShower">
-            <Int Int="145">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lunarflare.dds">
                 <Field Id="Icon" />
             </String>
@@ -4875,9 +4443,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeElunesGrace">
-            <Int Int="146">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lightofelune.dds">
                 <Field Id="Icon" />
             </String>
@@ -4901,9 +4466,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeDeadlyMark">
-            <Int Int="147">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_huntersmark.dds">
                 <Field Id="Icon" />
             </String>
@@ -4921,9 +4483,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeStunningLight">
-            <Int Int="148">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lunarflare.dds">
                 <Field Id="Icon" />
             </String>
@@ -4941,9 +4500,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeBigStar">
-            <Int Int="149">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lunarflare.dds">
                 <Field Id="Icon" />
             </String>
@@ -4967,9 +4523,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeElunesReach">
-            <Int Int="150">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lightofelune.dds">
                 <Field Id="Icon" />
             </String>
@@ -4996,9 +4549,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeOwling">
-            <Int Int="151">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -5019,9 +4569,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeStarRain">
-            <Int Int="152">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_starfall.dds">
                 <Field Id="Icon" />
             </String>
@@ -5045,9 +4592,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeShadowstalker">
-            <Int Int="153">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_shadowstalk.dds">
                 <Field Id="Icon" />
             </String>
@@ -5095,9 +4639,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeLunarShower">
-            <Int Int="154">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lunarflare.dds">
                 <Field Id="Icon" />
             </String>
@@ -5115,9 +4656,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeNightElfBond">
-            <Int Int="155">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_night_elf_bond.dds">
                 <Field Id="Icon" />
             </String>
@@ -5153,9 +4691,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeFlybyAttack">
-            <Int Int="156">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_sentinel.dds">
                 <Field Id="Icon" />
             </String>
@@ -5191,9 +4726,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeOverflowingLight">
-            <Int Int="157">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lightofelune.dds">
                 <Field Id="Icon" />
             </String>
@@ -5211,9 +4743,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeElunesWrath">
-            <Int Int="158">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lightofelune_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -5237,9 +4766,6 @@
             </Int>
         </Instances>
         <Instances Id="TyrandeMoonlight">
-            <Int Int="159">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_tyrande_lightofelune_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -5257,9 +4783,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinJumper">
-            <Int Int="160">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_dwarftoss_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -5325,9 +4848,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinUnstoppableAvatar">
-            <Int Int="161">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_avatar.dds">
                 <Field Id="Icon" />
             </String>
@@ -5378,9 +4898,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinHammerer">
-            <Int Int="162">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_stormbolt_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -5413,9 +4930,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinHeavyHammer">
-            <Int Int="163">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_stormbolt.dds">
                 <Field Id="Icon" />
             </String>
@@ -5433,9 +4947,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinElectrocution">
-            <Int Int="164">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_thunderclap.dds">
                 <Field Id="Icon" />
             </String>
@@ -5453,9 +4964,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinVeryHeavyImpact">
-            <Int Int="165">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_dwarftoss.dds">
                 <Field Id="Icon" />
             </String>
@@ -5473,9 +4981,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinFastPunch">
-            <Int Int="166">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_haymaker.dds">
                 <Field Id="Icon" />
             </String>
@@ -5508,9 +5013,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinThunderingSmash">
-            <Int Int="167">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_thunderclap.dds">
                 <Field Id="Icon" />
             </String>
@@ -5546,9 +5048,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinRAGE">
-            <Int Int="168">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_burningrage.dds">
                 <Field Id="Icon" />
             </String>
@@ -5575,9 +5074,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinLightFeet">
-            <Int Int="169">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_dwarftoss.dds">
                 <Field Id="Icon" />
             </String>
@@ -5595,9 +5091,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinToyHammer">
-            <Int Int="170">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_toy_hammer.dds">
                 <Field Id="Icon" />
             </String>
@@ -5621,9 +5114,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinDualHammer">
-            <Int Int="171">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_stormbolt.dds">
                 <Field Id="Icon" />
             </String>
@@ -5650,9 +5140,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinPowerBolt">
-            <Int Int="172">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -5673,9 +5160,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinClapClap">
-            <Int Int="173">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -5696,9 +5180,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinDwarfImpact">
-            <Int Int="174">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -5719,9 +5200,6 @@
             </Int>
         </Instances>
         <Instances Id="MuradinCheapHammer">
-            <Int Int="175">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_muradin_stormbolt.dds">
                 <Field Id="Icon" />
             </String>
@@ -5739,9 +5217,6 @@
             </Int>
         </Instances>
         <Instances Id="ExplosiveEnd">
-            <Int Int="176">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_junkrat_bomb_pack.dds">
                 <Field Id="Icon" />
             </String>
@@ -5765,9 +5240,6 @@
             </Int>
         </Instances>
         <Instances Id="DivineIntervention">
-            <Int Int="177">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -5806,9 +5278,6 @@
             </Int>
         </Instances>
         <Instances Id="MassCloak">
-            <Int Int="178">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nova_personalcloaking.dds">
                 <Field Id="Icon" />
             </String>
@@ -5829,9 +5298,6 @@
             </Int>
         </Instances>
         <Instances Id="TalentDisadvantage">
-            <Int Int="179">
-                <Field Id="Index" />
-            </Int>
             <Int Int="6">
                 <Field Id="Max" />
             </Int>
@@ -5858,9 +5324,6 @@
             </Int>
         </Instances>
         <Instances Id="LeagueofHeroes">
-            <Int Int="180">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_azmodan_sinsgrasp.dds">
                 <Field Id="Icon" />
             </String>
@@ -5881,9 +5344,6 @@
             </Int>
         </Instances>
         <Instances Id="GoodOlDays">
-            <Int Int="181">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_pre2020.dds">
                 <Field Id="Icon" />
             </String>
@@ -5901,9 +5361,6 @@
             </Int>
         </Instances>
         <Instances Id="AllTalents">
-            <Int Int="182">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_limitless.dds">
                 <Field Id="Icon" />
             </String>
@@ -5933,9 +5390,6 @@
             </Int>
         </Instances>
         <Instances Id="OverwhelmingPower">
-            <Int Int="183">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_all_stats_self.dds">
                 <Field Id="Icon" />
             </String>
@@ -5962,9 +5416,6 @@
             </Int>
         </Instances>
         <Instances Id="SelfReliant">
-            <Int Int="184">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_resistance.dds">
                 <Field Id="Icon" />
             </String>
@@ -5994,9 +5445,6 @@
             </Int>
         </Instances>
         <Instances Id="BelligerentGladiator">
-            <Int Int="185">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_trinket_medallion.dds">
                 <Field Id="Icon" />
             </String>
@@ -6017,9 +5465,6 @@
             </Int>
         </Instances>
         <Instances Id="Blindfolded">
-            <Int Int="186">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -6052,9 +5497,6 @@
             </Int>
         </Instances>
         <Instances Id="Injury">
-            <Int Int="187">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_injury.dds">
                 <Field Id="Icon" />
             </String>
@@ -6087,9 +5529,6 @@
             </Int>
         </Instances>
         <Instances Id="Superiority">
-            <Int Int="188">
-                <Field Id="Index" />
-            </Int>
             <Int Int="4">
                 <Field Id="Max" />
             </Int>
@@ -6140,9 +5579,6 @@
             </Int>
         </Instances>
         <Instances Id="MercenaryLord">
-            <Int Int="189">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6178,9 +5614,6 @@
             </Int>
         </Instances>
         <Instances Id="Demolitionist">
-            <Int Int="190">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6204,9 +5637,6 @@
             </Int>
         </Instances>
         <Instances Id="MinionKiller">
-            <Int Int="191">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6239,9 +5669,6 @@
             </Int>
         </Instances>
         <Instances Id="Relentless">
-            <Int Int="192">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -6271,9 +5698,6 @@
             </Int>
         </Instances>
         <Instances Id="FirstAid">
-            <Int Int="193">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6303,9 +5727,6 @@
             </Int>
         </Instances>
         <Instances Id="Promote">
-            <Int Int="194">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6350,9 +5771,6 @@
             </Int>
         </Instances>
         <Instances Id="Dodge">
-            <Int Int="195">
-                <Field Id="Index" />
-            </Int>
             <Int Int="15">
                 <Field Id="Max" />
             </Int>
@@ -6379,9 +5797,6 @@
             </Int>
         </Instances>
         <Instances Id="ExpensiveAttacks">
-            <Int Int="196">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_autoattack_mana.dds">
                 <Field Id="Icon" />
             </String>
@@ -6405,9 +5820,6 @@
             </Int>
         </Instances>
         <Instances Id="AutomaticRepairs">
-            <Int Int="197">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Enabled" />
             </Int>
@@ -6434,9 +5846,6 @@
             </Int>
         </Instances>
         <Instances Id="PhysicalLeech">
-            <Int Int="198">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6463,9 +5872,6 @@
             </Int>
         </Instances>
         <Instances Id="SpellLeech">
-            <Int Int="199">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6489,9 +5895,6 @@
             </Int>
         </Instances>
         <Instances Id="StormShield">
-            <Int Int="200">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6515,9 +5918,6 @@
             </Int>
         </Instances>
         <Instances Id="SpellArmor">
-            <Int Int="201">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -6556,9 +5956,6 @@
             </Int>
         </Instances>
         <Instances Id="PhysicalArmor">
-            <Int Int="202">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -6597,9 +5994,6 @@
             </Int>
         </Instances>
         <Instances Id="RingofRegeneration">
-            <Int Int="203">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6626,9 +6020,6 @@
             </Int>
         </Instances>
         <Instances Id="RingofMagic">
-            <Int Int="204">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6655,9 +6046,6 @@
             </Int>
         </Instances>
         <Instances Id="LastMoments">
-            <Int Int="205">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -6690,9 +6078,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallLightningRod">
-            <Int Int="206">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_ranged_thrall.dds">
                 <Field Id="Icon" />
             </String>
@@ -6749,9 +6134,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallQuestsGalore">
-            <Int Int="207">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_raid_boss.dds">
                 <Field Id="Icon" />
             </String>
@@ -6811,9 +6193,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallFrostwolfFury">
-            <Int Int="208">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_frostwolf_fury.dds">
                 <Field Id="Icon" />
             </String>
@@ -6846,9 +6225,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallSlowfury">
-            <Int Int="209">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_slowfury.dds">
                 <Field Id="Icon" />
             </String>
@@ -6872,9 +6248,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallInARush">
-            <Int Int="210">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -6904,9 +6277,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallPinnedDown">
-            <Int Int="211">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -6927,9 +6297,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallElectricShock">
-            <Int Int="212">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_thrall_chainlightning_var1.dds">
                 <Field Id="Icon" />
             </String>
@@ -6947,9 +6314,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallQuickLightning">
-            <Int Int="213">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_thrall_chainlightning.dds">
                 <Field Id="Icon" />
             </String>
@@ -6967,9 +6331,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallBreezingWind">
-            <Int Int="214">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_thrall_windfury_var1.dds">
                 <Field Id="Icon" />
             </String>
@@ -6990,9 +6351,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallEarthShatter">
-            <Int Int="215">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_thrall_earthquake.dds">
                 <Field Id="Icon" />
             </String>
@@ -7019,9 +6377,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallCrushingSunder">
-            <Int Int="216">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_thrall_sundering.dds">
                 <Field Id="Icon" />
             </String>
@@ -7045,9 +6400,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallCriticalHealing">
-            <Int Int="217">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_thrall_double_trait.dds">
                 <Field Id="Icon" />
             </String>
@@ -7065,9 +6417,6 @@
             </Int>
         </Instances>
         <Instances Id="ThrallHealthyFrostwolf">
-            <Int Int="218">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -7088,9 +6437,6 @@
             </Int>
         </Instances>
         <Instances Id="BadMannerism">
-            <Int Int="219">
-                <Field Id="Index" />
-            </Int>
             <Int Int="500">
                 <Field Id="Weight" />
             </Int>
@@ -7117,9 +6463,6 @@
             </Int>
         </Instances>
         <Instances Id="TowerShredder">
-            <Int Int="220">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -7140,9 +6483,6 @@
             </Int>
         </Instances>
         <Instances Id="DebilitatingShots">
-            <Int Int="221">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_autoattack_slow.dds">
                 <Field Id="Icon" />
             </String>
@@ -7163,9 +6503,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingTeleporter">
-            <Int Int="222">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_teleport.dds">
                 <Field Id="Icon" />
             </String>
@@ -7222,9 +6559,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingMissileBarrage">
-            <Int Int="223">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_magicmissiles.dds">
                 <Field Id="Icon" />
             </String>
@@ -7275,9 +6609,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingOrbing">
-            <Int Int="224">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_arcaneorb.dds">
                 <Field Id="Icon" />
             </String>
@@ -7307,9 +6638,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingTrueCalamity">
-            <Int Int="225">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_teleport.dds">
                 <Field Id="Icon" />
             </String>
@@ -7333,9 +6661,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingGlass">
-            <Int Int="226">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_btn_d3_traits_wizard_glasscannon.dds">
                 <Field Id="Icon" />
             </String>
@@ -7359,9 +6684,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingCriticalPower">
-            <Int Int="227">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_criticalmass.dds">
                 <Field Id="Icon" />
             </String>
@@ -7400,9 +6722,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingImprovedArchon">
-            <Int Int="228">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_archon.dds">
                 <Field Id="Icon" />
             </String>
@@ -7429,9 +6748,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingWaveofDeath">
-            <Int Int="229">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_waveofforce.dds">
                 <Field Id="Icon" />
             </String>
@@ -7455,9 +6771,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingNeedMoreMana">
-            <Int Int="230">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_criticalmass.dds">
                 <Field Id="Icon" />
             </String>
@@ -7475,9 +6788,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingSelfishPower">
-            <Int Int="231">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Enabled" />
             </Int>
@@ -7513,9 +6823,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingFarshot">
-            <Int Int="232">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -7563,9 +6870,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingArcaneLoop">
-            <Int Int="233">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_criticalmass.dds">
                 <Field Id="Icon" />
             </String>
@@ -7589,9 +6893,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingStormArmor">
-            <Int Int="234">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_storm_armor.dds">
                 <Field Id="Icon" />
             </String>
@@ -7615,9 +6916,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingPowerfulMissiles">
-            <Int Int="235">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -7644,9 +6942,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingHurtfulOrbs">
-            <Int Int="236">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -7670,9 +6965,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingCalamitous">
-            <Int Int="237">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -7699,9 +6991,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingRapidMissiles">
-            <Int Int="238">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_magicmissiles.dds">
                 <Field Id="Icon" />
             </String>
@@ -7719,9 +7008,6 @@
             </Int>
         </Instances>
         <Instances Id="LiMingPiercingMissiles">
-            <Int Int="239">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_wizard_magicmissiles.dds">
                 <Field Id="Icon" />
             </String>
@@ -7745,9 +7031,6 @@
             </Int>
         </Instances>
         <Instances Id="CounterHealing">
-            <Int Int="240">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -7777,9 +7060,6 @@
             </Int>
         </Instances>
         <Instances Id="SharedPower">
-            <Int Int="241">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_shared_power.dds">
                 <Field Id="Icon" />
             </String>
@@ -7806,9 +7086,6 @@
             </Int>
         </Instances>
         <Instances Id="VeryBadBargain">
-            <Int Int="242">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -7835,9 +7112,6 @@
             </Int>
         </Instances>
         <Instances Id="PurificationProtocol">
-            <Int Int="243">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_artanis_purifierbeam.dds">
                 <Field Id="Icon" />
             </String>
@@ -7891,9 +7165,6 @@
             </Int>
         </Instances>
         <Instances Id="GiantKiller">
-            <Int Int="244">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -7938,9 +7209,6 @@
             </Int>
         </Instances>
         <Instances Id="AncientBlessings">
-            <Int Int="245">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_deckard_angelic_conduit.dds">
                 <Field Id="Icon" />
             </String>
@@ -7964,9 +7232,6 @@
             </Int>
         </Instances>
         <Instances Id="MacGuffin">
-            <Int Int="246">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -7993,9 +7258,6 @@
             </Int>
         </Instances>
         <Instances Id="DVaCrashStress">
-            <Int Int="247">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_crash_stress.dds">
                 <Field Id="Icon" />
             </String>
@@ -8016,9 +7278,6 @@
             </Int>
         </Instances>
         <Instances Id="SkullStockpile">
-            <Int Int="248">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -8054,9 +7313,6 @@
             </Int>
         </Instances>
         <Instances Id="Doomed">
-            <Int Int="249">
-                <Field Id="Index" />
-            </Int>
             <Int Int="100000">
                 <Field Id="Weight" />
             </Int>
@@ -8086,9 +7342,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerMachineGunner">
-            <Int Int="250">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_tankmode.dds">
                 <Field Id="Icon" />
             </String>
@@ -8112,9 +7365,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerShredderRounds">
-            <Int Int="251">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_tankmode.dds">
                 <Field Id="Icon" />
             </String>
@@ -8138,9 +7388,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerDebilitatingRounds">
-            <Int Int="252">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_sgthammer_tankmode_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -8164,9 +7411,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerTrojanMines">
-            <Int Int="253">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_spidermines.dds">
                 <Field Id="Icon" />
             </String>
@@ -8193,9 +7437,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerRepairMines">
-            <Int Int="254">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_spidermines.dds">
                 <Field Id="Icon" />
             </String>
@@ -8213,9 +7454,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerLightTank">
-            <Int Int="255">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_tankmode.dds">
                 <Field Id="Icon" />
             </String>
@@ -8239,9 +7477,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerRubberBullets">
-            <Int Int="256">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_tankmode.dds">
                 <Field Id="Icon" />
             </String>
@@ -8265,9 +7500,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerExplosiveShells">
-            <Int Int="257">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_tankmode.dds">
                 <Field Id="Icon" />
             </String>
@@ -8291,9 +7523,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerArtillery">
-            <Int Int="258">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_siegemode_var1.dds">
                 <Field Id="Icon" />
             </String>
@@ -8317,9 +7546,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerBigGuns">
-            <Int Int="259">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_bluntforcegun.dds">
                 <Field Id="Icon" />
             </String>
@@ -8352,9 +7578,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerEngineBreakdown">
-            <Int Int="260">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_hypercoolingengines.dds">
                 <Field Id="Icon" />
             </String>
@@ -8378,9 +7601,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerHoverTank">
-            <Int Int="261">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_siegemode.dds">
                 <Field Id="Icon" />
             </String>
@@ -8404,9 +7624,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerPrecisionLavaStrike">
-            <Int Int="262">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_napalmstrike.dds">
                 <Field Id="Icon" />
             </String>
@@ -8439,9 +7656,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerDrillingClaws">
-            <Int Int="263">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_spidermines.dds">
                 <Field Id="Icon" />
             </String>
@@ -8459,9 +7673,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerCerberusMine">
-            <Int Int="264">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_spidermines.dds">
                 <Field Id="Icon" />
             </String>
@@ -8482,9 +7693,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerMoreMines">
-            <Int Int="265">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_spidermines.dds">
                 <Field Id="Icon" />
             </String>
@@ -8502,9 +7710,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerCryoMine">
-            <Int Int="266">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_cryo_mines.dds">
                 <Field Id="Icon" />
             </String>
@@ -8522,9 +7727,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerExplosiveMine">
-            <Int Int="267">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -8548,9 +7750,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerBlaster">
-            <Int Int="268">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_concussiveblast.dds">
                 <Field Id="Icon" />
             </String>
@@ -8592,9 +7791,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerCollateralDamage">
-            <Int Int="269">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_siegemode.dds">
                 <Field Id="Icon" />
             </String>
@@ -8618,9 +7814,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerRapidActuators">
-            <Int Int="270">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_siegemode_var1.dds">
                 <Field Id="Icon" />
             </String>
@@ -8650,9 +7843,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerFuelReserves">
-            <Int Int="271">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_fuel_reserves.dds">
                 <Field Id="Icon" />
             </String>
@@ -8670,9 +7860,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerAdvancedPlating">
-            <Int Int="272">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_neosteelplating.dds">
                 <Field Id="Icon" />
             </String>
@@ -8693,9 +7880,6 @@
             </Int>
         </Instances>
         <Instances Id="SgtHammerMechanicalExpert">
-            <Int Int="273">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_sgthammer_neosteelplating.dds">
                 <Field Id="Icon" />
             </String>
@@ -8722,9 +7906,6 @@
             </Int>
         </Instances>
         <Instances Id="GlobeCollector">
-            <Int Int="274">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -8757,9 +7938,6 @@
             </Int>
         </Instances>
         <Instances Id="LootBox">
-            <Int Int="275">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -8777,9 +7955,6 @@
             </Int>
         </Instances>
         <Instances Id="Nimble">
-            <Int Int="276">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -8830,9 +8005,6 @@
             </Int>
         </Instances>
         <Instances Id="ExperienceHoarder">
-            <Int Int="277">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_exp_hoarder.dds">
                 <Field Id="Icon" />
             </String>
@@ -8850,9 +8022,6 @@
             </Int>
         </Instances>
         <Instances Id="Pacifism">
-            <Int Int="278">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_pacifism.dds">
                 <Field Id="Icon" />
             </String>
@@ -8876,9 +8045,6 @@
             </Int>
         </Instances>
         <Instances Id="LongArmedGiants">
-            <Int Int="279">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_giants.dds">
                 <Field Id="Icon" />
             </String>
@@ -8908,9 +8074,6 @@
             </Int>
         </Instances>
         <Instances Id="Prepared">
-            <Int Int="280">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -8949,9 +8112,6 @@
             </Int>
         </Instances>
         <Instances Id="Slivan">
-            <Int Int="281">
-                <Field Id="Index" />
-            </Int>
             <Int Int="500">
                 <Field Id="Weight" />
             </Int>
@@ -8993,9 +8153,6 @@
             </Int>
         </Instances>
         <Instances Id="SlivanReward">
-            <Int Int="282">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_slivan.dds">
                 <Field Id="Icon" />
             </String>
@@ -9013,9 +8170,6 @@
             </Int>
         </Instances>
         <Instances Id="Strength">
-            <Int Int="283">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9045,9 +8199,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusCannonRush">
-            <Int Int="284">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_photoncannon.dds">
                 <Field Id="Icon" />
             </String>
@@ -9098,9 +8249,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusWarpSplit">
-            <Int Int="285">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_warprift.dds">
                 <Field Id="Icon" />
             </String>
@@ -9124,9 +8272,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusWarpTechnology">
-            <Int Int="286">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_recall.dds">
                 <Field Id="Icon" />
             </String>
@@ -9222,9 +8367,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusBlackHole">
-            <Int Int="287">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -9266,9 +8408,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusRapidFire">
-            <Int Int="288">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_photoncannon.dds">
                 <Field Id="Icon" />
             </String>
@@ -9286,9 +8425,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusDisruptor">
-            <Int Int="289">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9312,9 +8448,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusBackupPower">
-            <Int Int="290">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9335,9 +8468,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusFirepower">
-            <Int Int="291">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9358,9 +8488,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusExplosiveRift">
-            <Int Int="292">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9384,9 +8511,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusOperationalEfficiency">
-            <Int Int="293">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_workerrush.dds">
                 <Field Id="Icon" />
             </String>
@@ -9413,9 +8537,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusSolaritePowered">
-            <Int Int="294">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_solarite.dds">
                 <Field Id="Icon" />
             </String>
@@ -9442,9 +8563,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusMineralMagnet">
-            <Int Int="295">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_probius_minerals.dds">
                 <Field Id="Icon" />
             </String>
@@ -9462,9 +8580,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusLastingRift">
-            <Int Int="296">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_warprift.dds">
                 <Field Id="Icon" />
             </String>
@@ -9482,9 +8597,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusCondenser">
-            <Int Int="297">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_warprift.dds">
                 <Field Id="Icon" />
             </String>
@@ -9508,9 +8620,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusLongPulse">
-            <Int Int="298">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -9537,9 +8646,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusWidePulse">
-            <Int Int="299">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_disruptionpulse.dds">
                 <Field Id="Icon" />
             </String>
@@ -9566,9 +8672,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusPulsar">
-            <Int Int="300">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_disruptionpulse_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -9613,9 +8716,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusEnhancedTargeting">
-            <Int Int="301">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -9639,9 +8739,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusOptimizedOrdnance">
-            <Int Int="302">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_photoncannon.dds">
                 <Field Id="Icon" />
             </String>
@@ -9659,9 +8756,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusKhaydarinUpgrade">
-            <Int Int="303">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_photoncannon.dds">
                 <Field Id="Icon" />
             </String>
@@ -9679,9 +8773,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusPlasmaShields">
-            <Int Int="304">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_shieldcapacitor.dds">
                 <Field Id="Icon" />
             </String>
@@ -9711,9 +8802,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusPylonExpansion">
-            <Int Int="305">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9734,9 +8822,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusKhalaiIngenuity">
-            <Int Int="306">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_probius_pylonphotoncannon.dds">
                 <Field Id="Icon" />
             </String>
@@ -9775,9 +8860,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusZAP">
-            <Int Int="307">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_workerrush.dds">
                 <Field Id="Icon" />
             </String>
@@ -9801,9 +8883,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusTurbo">
-            <Int Int="308">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9842,9 +8921,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusDelay">
-            <Int Int="309">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_probius_warprift.dds">
                 <Field Id="Icon" />
             </String>
@@ -9865,9 +8941,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusProtossWeapons">
-            <Int Int="310">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9900,9 +8973,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusProtossArmor">
-            <Int Int="311">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -9932,9 +9002,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusPassiveIncome">
-            <Int Int="312">
-                <Field Id="Index" />
-            </Int>
             <Int Int="8">
                 <Field Id="Max" />
             </Int>
@@ -9967,9 +9034,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusEfficientWarp">
-            <Int Int="313">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_recall.dds">
                 <Field Id="Icon" />
             </String>
@@ -10020,9 +9084,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusHardenedShield">
-            <Int Int="314">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_immortal.dds">
                 <Field Id="Icon" />
             </String>
@@ -10046,9 +9107,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusLongRangeDisruptors">
-            <Int Int="315">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_stalker.dds">
                 <Field Id="Icon" />
             </String>
@@ -10072,9 +9130,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusRapidDisruptors">
-            <Int Int="316">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_stalker.dds">
                 <Field Id="Icon" />
             </String>
@@ -10098,9 +9153,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusReinforcedPowerSuit">
-            <Int Int="317">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_zealot.dds">
                 <Field Id="Icon" />
             </String>
@@ -10124,9 +9176,6 @@
             </Int>
         </Instances>
         <Instances Id="ProbiusWarpConduit">
-            <Int Int="318">
-                <Field Id="Index" />
-            </Int>
             <Int Int="2">
                 <Field Id="Max" />
             </Int>
@@ -10147,9 +9196,6 @@
             </Int>
         </Instances>
         <Instances Id="Reinforcements">
-            <Int Int="319">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_promote_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -10170,9 +9216,6 @@
             </Int>
         </Instances>
         <Instances Id="SiegeReinforcements">
-            <Int Int="320">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_catapults.dds">
                 <Field Id="Icon" />
             </String>
@@ -10193,9 +9236,6 @@
             </Int>
         </Instances>
         <Instances Id="SecondWind">
-            <Int Int="321">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_second_wind.dds">
                 <Field Id="Icon" />
             </String>
@@ -10219,9 +9259,6 @@
             </Int>
         </Instances>
         <Instances Id="AutoMULE">
-            <Int Int="322">
-                <Field Id="Index" />
-            </Int>
             <Int Int="3">
                 <Field Id="Max" />
             </Int>
@@ -10251,9 +9288,6 @@
             </Int>
         </Instances>
         <Instances Id="LesserHearthstone">
-            <Int Int="323">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_hearthstone.dds">
                 <Field Id="Icon" />
             </String>
@@ -10274,9 +9308,6 @@
             </Int>
         </Instances>
         <Instances Id="ARAM">
-            <Int Int="324">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_aram.dds">
                 <Field Id="Icon" />
             </String>
@@ -10300,9 +9331,6 @@
             </Int>
         </Instances>
         <Instances Id="NotYourGlobes">
-            <Int Int="325">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_globes_3.dds">
                 <Field Id="Icon" />
             </String>
@@ -10320,9 +9348,6 @@
             </Int>
         </Instances>
         <Instances Id="RevealingTouch">
-            <Int Int="326">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_autoattack_reveal.dds">
                 <Field Id="Icon" />
             </String>
@@ -10337,9 +9362,6 @@
             </Int>
         </Instances>
         <Instances Id="UnyieldingDefense">
-            <Int Int="327">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_unyielding_defense.dds">
                 <Field Id="Icon" />
             </String>
@@ -10381,9 +9403,6 @@
             </Int>
         </Instances>
         <Instances Id="ImprovedArchery">
-            <Int Int="328">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_ranged_minion.dds">
                 <Field Id="Icon" />
             </String>
@@ -10398,9 +9417,6 @@
             </Int>
         </Instances>
         <Instances Id="DurableShields">
-            <Int Int="329">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_melee_minion.dds">
                 <Field Id="Icon" />
             </String>
@@ -10415,9 +9431,6 @@
             </Int>
         </Instances>
         <Instances Id="HealingSpell">
-            <Int Int="330">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_wizard_minion.dds">
                 <Field Id="Icon" />
             </String>
@@ -10432,9 +9445,6 @@
             </Int>
         </Instances>
         <Instances Id="Cleaver">
-            <Int Int="331">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_cleaver.dds">
                 <Field Id="Icon" />
             </String>
@@ -10476,9 +9486,6 @@
             </Int>
         </Instances>
         <Instances Id="FriendlyReinforcements">
-            <Int Int="332">
-                <Field Id="Index" />
-            </Int>
             <Int Int="4">
                 <Field Id="Max" />
             </Int>
@@ -10496,9 +9503,6 @@
             </Int>
         </Instances>
         <Instances Id="ManaRegenerator">
-            <Int Int="333">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_kaelthas_manaaddict.dds">
                 <Field Id="Icon" />
             </String>
@@ -10513,9 +9517,6 @@
             </Int>
         </Instances>
         <Instances Id="PathoftheFighter">
-            <Int Int="334">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_fighter_path.dds">
                 <Field Id="Icon" />
             </String>
@@ -10557,9 +9558,6 @@
             </Int>
         </Instances>
         <Instances Id="TracerExtendedMagazine">
-            <Int Int="335">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -10586,9 +9584,6 @@
             </Int>
         </Instances>
         <Instances Id="AlexstraszaTheDragonQueen">
-            <Int Int="336">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_alexstrasza_dragon_queen_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -10606,9 +9601,6 @@
             </Int>
         </Instances>
         <Instances Id="AlexstraszaCurseoftheRed">
-            <Int Int="337">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_alexstrasza_blessing_of_the_red.dds">
                 <Field Id="Icon" />
             </String>
@@ -10638,9 +9630,6 @@
             </Int>
         </Instances>
         <Instances Id="AlexstraszaDeathBinder">
-            <Int Int="338">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_life_binder_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -10676,9 +9665,6 @@
             </Int>
         </Instances>
         <Instances Id="AlexstraszaQuickTransformation">
-            <Int Int="339">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_alexstrasza_dragon_queen.dds">
                 <Field Id="Icon" />
             </String>
@@ -10705,9 +9691,6 @@
             </Int>
         </Instances>
         <Instances Id="AnaPoisonDart">
-            <Int Int="340">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_ana_healing_dart_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -10731,9 +9714,6 @@
             </Int>
         </Instances>
         <Instances Id="AnaSmallDosage">
-            <Int Int="341">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_small_dosage.dds">
                 <Field Id="Icon" />
             </String>
@@ -10751,9 +9731,6 @@
             </Int>
         </Instances>
         <Instances Id="AnaSelfInfusion">
-            <Int Int="342">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_ana_nano_bost.dds">
                 <Field Id="Icon" />
             </String>
@@ -10789,9 +9766,6 @@
             </Int>
         </Instances>
         <Instances Id="AnaKnockOut">
-            <Int Int="343">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_ana_sleep_dart.dds">
                 <Field Id="Icon" />
             </String>
@@ -10812,9 +9786,6 @@
             </Int>
         </Instances>
         <Instances Id="AnduinHolyLightForAll">
-            <Int Int="344">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_anduin_bold_strategy.dds">
                 <Field Id="Icon" />
             </String>
@@ -10847,9 +9818,6 @@
             </Int>
         </Instances>
         <Instances Id="AnduinPrayerofDeath">
-            <Int Int="345">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_anduin_desperate_prayer.dds">
                 <Field Id="Icon" />
             </String>
@@ -10891,9 +9859,6 @@
             </Int>
         </Instances>
         <Instances Id="AnduinYoink">
-            <Int Int="346">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_anduin_leap_of_faith.dds">
                 <Field Id="Icon" />
             </String>
@@ -10917,9 +9882,6 @@
             </Int>
         </Instances>
         <Instances Id="AnduinDeepWell">
-            <Int Int="347">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_anduin_lightwell.dds">
                 <Field Id="Icon" />
             </String>
@@ -10958,9 +9920,6 @@
             </Int>
         </Instances>
         <Instances Id="AnduinHolyWordSanctify">
-            <Int Int="348">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_anduin_holy_word_salvation.dds">
                 <Field Id="Icon" />
             </String>
@@ -10999,9 +9958,6 @@
             </Int>
         </Instances>
         <Instances Id="AurielBestowDespair">
-            <Int Int="349">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_auriel_bestowhope_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -11019,9 +9975,6 @@
             </Int>
         </Instances>
         <Instances Id="AurielGammaRayBurst">
-            <Int Int="350">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_auriel_rayofheaven.dds">
                 <Field Id="Icon" />
             </String>
@@ -11057,9 +10010,6 @@
             </Int>
         </Instances>
         <Instances Id="AurielSearingLight">
-            <Int Int="351">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_auriel_rayofheaven.dds">
                 <Field Id="Icon" />
             </String>
@@ -11089,9 +10039,6 @@
             </Int>
         </Instances>
         <Instances Id="AurielBurstingLight">
-            <Int Int="352">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_auriel_rayofheaven.dds">
                 <Field Id="Icon" />
             </String>
@@ -11115,9 +10062,6 @@
             </Int>
         </Instances>
         <Instances Id="AurielWingsofHope">
-            <Int Int="353">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_auriel_angelicflight.dds">
                 <Field Id="Icon" />
             </String>
@@ -11150,9 +10094,6 @@
             </Int>
         </Instances>
         <Instances Id="AurielResAll">
-            <Int Int="354">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_auriel_resurrect.dds">
                 <Field Id="Icon" />
             </String>
@@ -11200,9 +10141,6 @@
             </Int>
         </Instances>
         <Instances Id="BrightwingFaerieMist">
-            <Int Int="355">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_brightwing_soothingmist.dds">
                 <Field Id="Icon" />
             </String>
@@ -11238,9 +10176,6 @@
             </Int>
         </Instances>
         <Instances Id="BrightwingGreaterPhaseShift">
-            <Int Int="356">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_brightwing_hypershift.dds">
                 <Field Id="Icon" />
             </String>
@@ -11264,9 +10199,6 @@
             </Int>
         </Instances>
         <Instances Id="BrightwingPolymorphic">
-            <Int Int="357">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_brightwing_polymorph.dds">
                 <Field Id="Icon" />
             </String>
@@ -11290,9 +10222,6 @@
             </Int>
         </Instances>
         <Instances Id="BrightwingGlyphofCrittermorph">
-            <Int Int="358">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_brightwing_polymorph.dds">
                 <Field Id="Icon" />
             </String>
@@ -11310,9 +10239,6 @@
             </Int>
         </Instances>
         <Instances Id="BrightwingEtherealBlink">
-            <Int Int="359">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_brightwing_blinkheal.dds">
                 <Field Id="Icon" />
             </String>
@@ -11369,9 +10295,6 @@
             </Int>
         </Instances>
         <Instances Id="BrightwingArcaneBarrage">
-            <Int Int="360">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_brightwing_arcaneflare.dds">
                 <Field Id="Icon" />
             </String>
@@ -11395,9 +10318,6 @@
             </Int>
         </Instances>
         <Instances Id="DeckardPoisonousPotion">
-            <Int Int="361">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_poisonous_potion.dds">
                 <Field Id="Icon" />
             </String>
@@ -11451,9 +10371,6 @@
             </Int>
         </Instances>
         <Instances Id="DeckardPotionSeller">
-            <Int Int="362">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_deckard_healing_potion.dds">
                 <Field Id="Icon" />
             </String>
@@ -11495,9 +10412,6 @@
             </Int>
         </Instances>
         <Instances Id="DeckardLegendaryGems">
-            <Int Int="363">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_deckard_perfect_gems.dds">
                 <Field Id="Icon" />
             </String>
@@ -11575,9 +10489,6 @@
             </Int>
         </Instances>
         <Instances Id="DeckardBedTimeStory">
-            <Int Int="364">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_deckard_stay_awhile_and_listen.dds">
                 <Field Id="Icon" />
             </String>
@@ -11625,9 +10536,6 @@
             </Int>
         </Instances>
         <Instances Id="DeckardMegaHealingPotion">
-            <Int Int="365">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_deckard_super_healing_potion.dds">
                 <Field Id="Icon" />
             </String>
@@ -11660,9 +10568,6 @@
             </Int>
         </Instances>
         <Instances Id="KharazimScatteredBlows">
-            <Int Int="366">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_monk_trait_transcendence.dds">
                 <Field Id="Icon" />
             </String>
@@ -11695,9 +10600,6 @@
             </Int>
         </Instances>
         <Instances Id="KharazimCircleofScorn">
-            <Int Int="367">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_monk_breath0fheaven.dds">
                 <Field Id="Icon" />
             </String>
@@ -11730,9 +10632,6 @@
             </Int>
         </Instances>
         <Instances Id="KharazimFistsofThunder">
-            <Int Int="368">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_monk_dash_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -11765,9 +10664,6 @@
             </Int>
         </Instances>
         <Instances Id="KharazimMysticAlly">
-            <Int Int="369">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_mystic_ally.dds">
                 <Field Id="Icon" />
             </String>
@@ -11785,9 +10681,6 @@
             </Int>
         </Instances>
         <Instances Id="KharazimExplodingPalm">
-            <Int Int="370">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_divinepalm_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -11832,9 +10725,6 @@
             </Int>
         </Instances>
         <Instances Id="LiLiGoodBrewBadBrew">
-            <Int Int="371">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lili_healingbrew.dds">
                 <Field Id="Icon" />
             </String>
@@ -11873,9 +10763,6 @@
             </Int>
         </Instances>
         <Instances Id="LiLiJugof1000000000Cups">
-            <Int Int="372">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lili_jugofathousandcups.dds">
                 <Field Id="Icon" />
             </String>
@@ -11923,9 +10810,6 @@
             </Int>
         </Instances>
         <Instances Id="LiLiPandariasMistweaver">
-            <Int Int="373">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lili_mistweaver.dds">
                 <Field Id="Icon" />
             </String>
@@ -11964,9 +10848,6 @@
             </Int>
         </Instances>
         <Instances Id="LiLiMarathon">
-            <Int Int="374">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lili_fastfeet.dds">
                 <Field Id="Icon" />
             </String>
@@ -11996,9 +10877,6 @@
             </Int>
         </Instances>
         <Instances Id="LiLiSupportiveSerpent">
-            <Int Int="375">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Enabled" />
             </Int>
@@ -12019,9 +10897,6 @@
             </Int>
         </Instances>
         <Instances Id="LtMoralesStabilizerMedpacks">
-            <Int Int="376">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_medic_healingbeam.dds">
                 <Field Id="Icon" />
             </String>
@@ -12039,9 +10914,6 @@
             </Int>
         </Instances>
         <Instances Id="LtMoralesCellularReactor">
-            <Int Int="377">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -12077,9 +10949,6 @@
             </Int>
         </Instances>
         <Instances Id="LtMoralesNeurotoxinBeam">
-            <Int Int="378">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_medic_healingbeam_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -12115,9 +10984,6 @@
             </Int>
         </Instances>
         <Instances Id="LtMoralesChainBeam">
-            <Int Int="379">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_medic_healingbeam_c.dds">
                 <Field Id="Icon" />
             </String>
@@ -12141,9 +11007,6 @@
             </Int>
         </Instances>
         <Instances Id="LtMoralesHighGradeStimpacks">
-            <Int Int="380">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_stim_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -12179,9 +11042,6 @@
             </Int>
         </Instances>
         <Instances Id="LucioReverseAmp">
-            <Int Int="381">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lucio_reverseamp.dds">
                 <Field Id="Icon" />
             </String>
@@ -12232,9 +11092,6 @@
             </Int>
         </Instances>
         <Instances Id="LucioPopTrack">
-            <Int Int="382">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lucio_crossfade_all.dds">
                 <Field Id="Icon" />
             </String>
@@ -12258,9 +11115,6 @@
             </Int>
         </Instances>
         <Instances Id="LucioBeatDrop">
-            <Int Int="383">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lucio_fineshrine.dds">
                 <Field Id="Icon" />
             </String>
@@ -12284,9 +11138,6 @@
             </Int>
         </Instances>
         <Instances Id="LucioTalktotheHand">
-            <Int Int="384">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_lucio_highfive.dds">
                 <Field Id="Icon" />
             </String>
@@ -12325,9 +11176,6 @@
             </Int>
         </Instances>
         <Instances Id="MalfurionCenariusSpite">
-            <Int Int="385">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_regrowth_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -12354,9 +11202,6 @@
             </Int>
         </Instances>
         <Instances Id="MalfurionRampantGrowth">
-            <Int Int="386">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_malfurion_regrowth.dds">
                 <Field Id="Icon" />
             </String>
@@ -12380,9 +11225,6 @@
             </Int>
         </Instances>
         <Instances Id="MalfurionEnervate">
-            <Int Int="387">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_malfurion_innerrvate.dds">
                 <Field Id="Icon" />
             </String>
@@ -12400,9 +11242,6 @@
             </Int>
         </Instances>
         <Instances Id="MalfurionStranglingVines">
-            <Int Int="388">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_malfurion_entanglingroots.dds">
                 <Field Id="Icon" />
             </String>
@@ -12420,9 +11259,6 @@
             </Int>
         </Instances>
         <Instances Id="MalfurionDreamstate">
-            <Int Int="389">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_malfurion_tranquility.dds">
                 <Field Id="Icon" />
             </String>
@@ -12470,9 +11306,6 @@
             </Int>
         </Instances>
         <Instances Id="RehgarAncestralReach">
-            <Int Int="390">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_rehgar_chainheal.dds">
                 <Field Id="Icon" />
             </String>
@@ -12499,9 +11332,6 @@
             </Int>
         </Instances>
         <Instances Id="RehgarGreaterHealingTotem">
-            <Int Int="391">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_talent_healingward.dds">
                 <Field Id="Icon" />
             </String>
@@ -12537,9 +11367,6 @@
             </Int>
         </Instances>
         <Instances Id="RehgarChainSplit">
-            <Int Int="392">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_chainheal_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -12623,9 +11450,6 @@
             </Int>
         </Instances>
         <Instances Id="RehgarAncestralCurse">
-            <Int Int="393">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_ancestralhealing_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -12664,9 +11488,6 @@
             </Int>
         </Instances>
         <Instances Id="StukovInfestation">
-            <Int Int="394">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_healingpathogen_c.dds">
                 <Field Id="Icon" />
             </String>
@@ -12696,9 +11517,6 @@
             </Int>
         </Instances>
         <Instances Id="StukovActivePathogen">
-            <Int Int="395">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_stukov_healingpathogen.dds">
                 <Field Id="Icon" />
             </String>
@@ -12716,9 +11534,6 @@
             </Int>
         </Instances>
         <Instances Id="StukovUnstoppableShove">
-            <Int Int="396">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_stukov_massiveshove.dds">
                 <Field Id="Icon" />
             </String>
@@ -12757,9 +11572,6 @@
             </Int>
         </Instances>
         <Instances Id="StukovLurkingDeep">
-            <Int Int="397">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_stukov_lurkingarm.dds">
                 <Field Id="Icon" />
             </String>
@@ -12795,9 +11607,6 @@
             </Int>
         </Instances>
         <Instances Id="UtherHolyShock">
-            <Int Int="398">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_uther_holyshock.dds">
                 <Field Id="Icon" />
             </String>
@@ -12824,9 +11633,6 @@
             </Int>
         </Instances>
         <Instances Id="UtherBurningLight">
-            <Int Int="399">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_uther_holylight.dds">
                 <Field Id="Icon" />
             </String>
@@ -12853,9 +11659,6 @@
             </Int>
         </Instances>
         <Instances Id="UtherSelflessHealer">
-            <Int Int="400">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_uther_eternaldevotion.dds">
                 <Field Id="Icon" />
             </String>
@@ -12873,9 +11676,6 @@
             </Int>
         </Instances>
         <Instances Id="UtherShieldBreak">
-            <Int Int="401">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_shield_break.dds">
                 <Field Id="Icon" />
             </String>
@@ -12920,9 +11720,6 @@
             </Int>
         </Instances>
         <Instances Id="UtherRetribution">
-            <Int Int="402">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_uther_flashoflight.dds">
                 <Field Id="Icon" />
             </String>
@@ -12955,9 +11752,6 @@
             </Int>
         </Instances>
         <Instances Id="WhitemaneHolySmite">
-            <Int Int="403">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_whitemane_desperation.dds">
                 <Field Id="Icon" />
             </String>
@@ -12984,9 +11778,6 @@
             </Int>
         </Instances>
         <Instances Id="WhitemaneSearingLash">
-            <Int Int="404">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_whitemane_lash.dds">
                 <Field Id="Icon" />
             </String>
@@ -13016,9 +11807,6 @@
             </Int>
         </Instances>
         <Instances Id="WhitemaneCalmPlea">
-            <Int Int="405">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_whitemane_desperation_alt_1.dds">
                 <Field Id="Icon" />
             </String>
@@ -13036,9 +11824,6 @@
             </Int>
         </Instances>
         <Instances Id="WhitemaneUnexpectedInquisition">
-            <Int Int="406">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_whitemane_inquisition.dds">
                 <Field Id="Icon" />
             </String>
@@ -13068,9 +11853,6 @@
             </Int>
         </Instances>
         <Instances Id="WhitemaneArdentZeal">
-            <Int Int="407">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_whitemane_zeal.dds">
                 <Field Id="Icon" />
             </String>
@@ -13094,9 +11876,6 @@
             </Int>
         </Instances>
         <Instances Id="WhitemaneStableLight">
-            <Int Int="408">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_whitemane_zeal.dds">
                 <Field Id="Icon" />
             </String>
@@ -13129,9 +11908,6 @@
             </Int>
         </Instances>
         <Instances Id="WhitemaneWhitemanesPunishment">
-            <Int Int="409">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_whitemane_aegis.dds">
                 <Field Id="Icon" />
             </String>
@@ -13173,9 +11949,6 @@
             </Int>
         </Instances>
         <Instances Id="PrivateMedivac">
-            <Int Int="410">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_medic_medivacdropship_b.dds">
                 <Field Id="Icon" />
             </String>
@@ -13199,9 +11972,6 @@
             </Int>
         </Instances>
         <Instances Id="DeathwingDragonStamina">
-            <Int Int="411">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -13228,9 +11998,6 @@
             </Int>
         </Instances>
         <Instances Id="GazloweScrapYard">
-            <Int Int="412">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -13257,9 +12024,6 @@
             </Int>
         </Instances>
         <Instances Id="SonyaSonyasFury">
-            <Int Int="413">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -13286,9 +12050,6 @@
             </Int>
         </Instances>
         <Instances Id="HoggerMad">
-            <Int Int="414">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -13315,9 +12076,6 @@
             </Int>
         </Instances>
         <Instances Id="ValeeraVigor">
-            <Int Int="415">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -13350,9 +12108,6 @@
             </Int>
         </Instances>
         <Instances Id="ZaryaCapacitor">
-            <Int Int="416">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -13379,9 +12134,6 @@
             </Int>
         </Instances>
         <Instances Id="ChenLargeBrew">
-            <Int Int="417">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Max" />
             </Int>
@@ -13408,9 +12160,6 @@
             </Int>
         </Instances>
         <Instances Id="SlowWalk">
-            <Int Int="418">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_epicmount_a.dds">
                 <Field Id="Icon" />
             </String>
@@ -13434,9 +12183,6 @@
             </Int>
         </Instances>
         <Instances Id="Weaken">
-            <Int Int="419">
-                <Field Id="Index" />
-            </Int>
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
@@ -13457,9 +12203,6 @@
             </Int>
         </Instances>
         <Instances Id="TrueStealth">
-            <Int Int="420">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_nova_personalcloaking_var1.dds">
                 <Field Id="Icon" />
             </String>
@@ -13489,9 +12232,6 @@
             </Int>
         </Instances>
         <Instances Id="Reckless">
-            <Int Int="421">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/affix_icon_reckless.dds">
                 <Field Id="Icon" />
             </String>
@@ -13515,9 +12255,6 @@
             </Int>
         </Instances>
         <Instances Id="PayloadBoosters">
-            <Int Int="422">
-                <Field Id="Index" />
-            </Int>
             <Int Int="0">
                 <Field Id="Enabled" />
             </Int>
@@ -13538,9 +12275,6 @@
             </String>
         </Instances>
         <Instances Id="YrelAvengingStomp">
-            <Int Int="423">
-                <Field Id="Index" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_yrel_avenging_wrath.dds">
                 <Field Id="Icon" />
             </String>
@@ -13575,6 +12309,85 @@
                 <Field Id="CatalogModification" Index="3" />
             </String>
             <Int Int="4">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelHammerofLight">
+            <String String="Assets/Textures/storm_ui_icon_yrel_righteous_hammer.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Starter">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 YrelHammerofLightCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <String String="1 YrelHammerofLightTokenCounter">
+                <Field Id="BehaviorsAdd" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="YrelHammerofLightTokenCounter 0.33">
+                <Field Id="QuestRetain" />
+            </String>
+            <Int Int="1">
+                <Field Id="QuestRetainCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelHammerofLightAddToken,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelConsecration">
+            <String String="Assets/Textures/affix_icon_yrel_consecration.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Starter">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelVindicationLightOfKarabor">
+                <Field Id="TalentsTooltip" />
+            </String>
+            <String String="YrelVindicationAldorPeacekeeper">
+                <Field Id="TalentsTooltip" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="TalentsTooltipCount" />
+            </Int>
+            <String String="1 YrelConsecrationTokenCounter">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 Effect,YrelConsecrationDamage,Amount 0.04">
+                <Field Id="Scaling" />
+            </String>
+            <Int Int="1">
+                <Field Id="ScalingCount" />
+            </Int>
+            <String String="PlayerEffectUsed libHRGE_YrelConsecrationAddVindicationTalents YrelConsecrationTalentsDummyEffect">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelConsecrationSet,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Effect,YrelAvengingWrathConsecrationSet,Chance 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>

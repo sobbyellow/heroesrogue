@@ -41,6 +41,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
       <MatchFlags index="Id" value="1" />
     </Marker>
     <EffectArray value="YrelVindicationChannelTokenMax" />
+    <EffectArray value="YrelAvengingWrathConsecrationSet" />
     <EffectArray value="YrelVindicationSearchArea" />
     <EffectArray value="YrelVelensChosenAbilityPowerTokenAdd" />
     <EffectArray value="YrelVelensChosenAbilityPowerBuffApplyBehavior" />
@@ -184,7 +185,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <ApplicationRule value="Add" />
     <TokenId value="YrelAvengingStompTokenCounter" />
     <Scale value="3" />
-    <MaxAccumulation value="21845" />
   </CAccumulatorToken>
   <CBehaviorTokenCounter id="YrelAvengingStompTokenCounter" parent="StormQuestToken">
     <Face value="YrelAvengingStomp" />
@@ -229,6 +229,512 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
 
   <CButton id="YrelAvengingStomp" parent="StormButtonParent">
     <Icon value="Assets\Textures\storm_ui_icon_yrel_avenging_wrath.dds" />
+  </CButton>
+  
+  <CBehaviorBuff id="YrelRighteousHammerKnockbackFullCharge">
+    <FinalEffect value="YrelRighteousHammerKnockbackFullChargeSet" />
+  </CBehaviorBuff>
+  <CEffectDamage id="YrelRighteousHammerDamage">
+    <FlatModifierArray index="YrelHammerofLight" Accumulator="YrelHammerofLightAccumulator" />
+  </CEffectDamage>
+
+  <CEffectSet id="YrelRighteousHammerKnockbackFullChargeSet">
+    <EffectArray value="YrelHammerofLightAddToken" />
+    <EffectArray value="YrelRighteousHammerStunApplyBehavior" />
+    <EffectArray value="YrelHammerofLightSlowApplyBehavior" />
+  </CEffectSet>
+
+  <CEffectApplyBehavior id="YrelHammerofLightSlowApplyBehavior" parent="StormSlowApply">
+    <Chance value="0" />
+    <Behavior value="YrelHammerofLightSlow" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelHammerofLightSlow" parent="StormSlowParent">
+    <Duration value="4" />
+    <Modification>
+      <UnifiedMoveSpeedFactor value="-0.35" />
+    </Modification>
+  </CBehaviorBuff>
+
+  <CEffectModifyTokenCount id="YrelHammerofLightAddToken" parent="BaseEffectModifyTokenCount">
+    <Chance value="0" />
+    <ValidatorArray value="TargetIsHero" />
+    <TokenId value="YrelHammerofLightTokenCounter" />
+  </CEffectModifyTokenCount>
+  <CAccumulatorToken id="YrelHammerofLightAccumulator" parent="BaseAccumulator">
+    <ApplicationRule value="Add" />
+    <TokenId value="YrelHammerofLightTokenCounter" />
+    <Scale value="3" />
+  </CAccumulatorToken>
+  <CAccumulatorToken id="YrelHammerofLightAADamageAccumulator" parent="BaseAccumulator">
+    <ApplicationRule value="Add" />
+    <TokenId value="YrelHammerofLightTokenCounter" />
+    <Scale value="1" />
+  </CAccumulatorToken>
+  <CBehaviorTokenCounter id="YrelHammerofLightTokenCounter" parent="StormQuestToken">
+    <Face value="YrelHammerofLight" />
+    <Max value="65535" />
+    <ConditionalEvents Compare="GE" CompareValue="30">
+      <Event EventId="QuestMilestone" Effect="YrelHammerofLight1stMilestoneSet" />
+    </ConditionalEvents>
+    <ConditionalEvents Compare="GE" CompareValue="60">
+      <Event EventId="QuestMilestone" Effect="YrelHammerofLight2ndMilestoneSet" />
+    </ConditionalEvents>
+    <ConditionalEvents Compare="GE" CompareValue="140">
+      <Event EventId="QuestMilestone" Effect="YrelHammerofLight3rdMilestoneSet" />
+    </ConditionalEvents>
+  </CBehaviorTokenCounter>
+  
+  <CEffectDamage id="YrelWeaponDamage">
+    <FlatModifierArray index="YrelHammerofLight" Validator="YrelHasGE140HammerofLightToken" Accumulator="YrelHammerofLightAADamageAccumulator" />
+  </CEffectDamage>
+
+  <CEffectSet id="YrelHammerofLight1stMilestoneSet">
+    <EffectArray value="YrelHammerofLightSlowModifyPlayer" />
+  </CEffectSet>
+  <CEffectSet id="YrelHammerofLight2ndMilestoneSet">
+    <EffectArray value="YrelHammerofLightRighteousHammerManaCostModifyPlayer" />
+    <EffectArray value="YrelHammerofLightAoEModifyPlayer" />
+  </CEffectSet>
+  <CEffectSet id="YrelHammerofLight3rdMilestoneSet">
+    <EffectArray value="YrelHammerofLightInstantCastModifyPlayer" />
+  </CEffectSet>
+
+  <CEffectModifyPlayer id="YrelHammerofLightInstantCastModifyPlayer">
+    <EffectArray Operation="Set" Reference="Effect,YrelRighteousHammerChannelTokenAdd,Value" Value="2" />
+  </CEffectModifyPlayer>
+
+  <CEffectSet id="YrelDivinePurposeBuffFinalSet">
+    <EffectArray value="YrelRighteousHammerHammerofLightManaCostOnModifyCatalogNumeric" />
+  </CEffectSet>
+
+  <CEffectModifyPlayer id="YrelHammerofLightRighteousHammerManaCostModifyPlayer">
+    <EffectArray Operation="Add" Reference="Abil,YrelRighteousHammerChannel,Cost.Vital[Energy]" Value="-40" />
+    <EffectArray Operation="Set" Reference="Effect,YrelRighteousHammerManaCostOnModifyCatalogNumeric,Chance" Value="0" />
+    <EffectArray Operation="Set" Reference="Effect,YrelRighteousHammerHammerofLightManaCostOnModifyCatalogNumeric,Chance" Value="1" />
+  </CEffectModifyPlayer>
+  
+  <CEffectModifyCatalogNumeric id="YrelRighteousHammerHammerofLightManaCostOnModifyCatalogNumeric">
+    <Chance value="0" />
+    <WhichPlayer Value="Caster" />
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammerChannel,Cost.Vital[Energy]">
+      <Value value="10" />
+    </CatalogModifications>
+  </CEffectModifyCatalogNumeric>
+
+  <CEffectModifyPlayer id="YrelHammerofLightAoEModifyPlayer">
+    <EffectArray Operation="Add" Reference="Behavior,YrelRighteousHammerPostCastPause,Duration" Value="0.1875" />
+    <EffectArray Operation="Add" Reference="Effect,YrelRighteousHammerSearchCreatePersistent,PeriodCount" Value="3" />
+    <EffectArray Operation="Set" Reference="Effect,YrelHammerofLightVisualCreatePersistent,Chance" Value="1" />
+  </CEffectModifyPlayer>
+
+  <CEffectModifyPlayer id="YrelHammerofLightSlowModifyPlayer">
+    <EffectArray Operation="Set" Reference="Effect,YrelHammerofLightSlowApplyBehavior,Chance" Value="1" />
+  </CEffectModifyPlayer>
+
+  <CBehaviorBuff id="YrelHammerofLightCarry" parent="CarryBehaviorParent">
+    <DamageResponse>
+      <Chance value="1" />
+      <Handled value="YrelHammerofLightModifyCooldown" />
+      <Location value="Attacker" />
+      <Cost>
+        <Cooldown Location="Unit" TimeUse="0.0625" />
+      </Cost>
+      <TargetFilters value="-;Self,Player,Ally,Neutral,ImmuneToAOE,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
+      <Kind index="Splash" value="0" />
+      <Kind index="Ability" value="0" />
+      <ProvideCategories index="Proc" value="1" />
+    </DamageResponse>
+  </CBehaviorBuff>
+
+  <CEffectModifyUnit id="YrelHammerofLightModifyCooldown">
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="YrelRighteousHammerChannel,Execute" CooldownOperation="Add" CooldownTimeUse="-0.75" />
+    <Cost Abil="YrelRighteousHammer,Execute" CooldownOperation="Add" CooldownTimeUse="-0.75" />
+    <Cost Abil="YrelRighteousHammerDivinePurpose,Execute" CooldownOperation="Add" CooldownTimeUse="-0.75" />
+    <ValidatorArray value="CasterNotBlindedAndTargetNotEvading" />
+  </CEffectModifyUnit>
+
+  <CButton id="YrelHammerofLight" parent="StormButtonParent">
+    <Icon value="Assets\Textures\storm_ui_icon_yrel_righteous_hammer.dds" />
+    <TooltipAppender Validator="YrelHasGE140HammerofLightToken" Text="Button/Tooltip/YrelHammerofLightAppender" />
+  </CButton>
+
+  <CEffectCreatePersistent id="YrelRighteousHammerSearchCreatePersistent">
+    <PeriodicEffectArray value="YrelRighteousHammerSearchAreaLeftBehind" />
+    <PeriodicEffectArray value="YrelRighteousHammerSearchAreaCenterBehind" />
+    <PeriodicEffectArray value="YrelRighteousHammerSearchAreaRightBehind" />
+    <PeriodicPeriodArray value="0.0625" />
+    <PeriodicPeriodArray value="0.0625" />
+    <PeriodicPeriodArray value="0.0625" />
+  </CEffectCreatePersistent>
+
+  <CEffectSet id="YrelRighteousHammerSwingSet">
+    <EffectArray value="YrelHammerofLightVisualCreatePersistent" />
+  </CEffectSet>
+  <CEffectCreatePersistent id="YrelHammerofLightVisualCreatePersistent">
+    <Chance value="0" />
+    <WhichLocation Value="OriginPoint" />
+    <InitialDelay value="0.125" />
+    <InitialOffset Y="2" />
+    <InitialEffect value="YrelHammerofLightVisualDummy" />
+  </CEffectCreatePersistent>
+  <CEffectCreatePersistent id="YrelHammerofLightVisualDummy" />
+
+  <CActorModel id="YrelRighteousHammerChannelFX" >
+    <On Terms="ActorCreation; ValidateUnit YrelHasGE140HammerofLightToken" Send="AnimSetTimeScale Birth 2" />
+    <On Terms="ActorCreation; ValidateUnit YrelHasGE140HammerofLightToken" Send="AnimSetTimeScale Custom 2" />
+  </CActorModel>
+  <CActorArc id="YrelRighteousHammerCastGuide">
+    <On Terms="ActorCreation; ValidateUnit YrelHasGE140HammerofLightToken" Send="AnimSetTimeScale BSD 2" />
+  </CActorArc>
+  
+  <CActorModel id="YrelRighteousHammerCastFX">
+    <On Terms="Effect.YrelHammerofLightVisualDummy.Start; At Caster" Send="Create" />
+    <On Terms="Effect.YrelHammerofLightVisualDummy.Start; !ValidateEffect YrelRighteousHammerCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,A Stand Death ContentPlayOnce" />
+    <On Terms="Effect.YrelHammerofLightVisualDummy.Start; ValidateEffect YrelRighteousHammerCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,B Stand Death ContentPlayOnce" />
+    <HostSiteOps Ops="SOpOriginPoint SOpForwardTargetPoint SOp2DRotation SOpShadow" HoldPosition="1" HoldRotation="1" />
+    <VisibilityShape Shape="YrelRighteousHammerShape" />
+  </CActorModel>
+  
+  <CEffectEnumArea id="YrelRighteousHammerSearchAreaLeftBehind" parent="YrelRighteousHammerSearchAreaParent">
+    <AreaArray index="0" Arc="59.9963" FacingAdjustment="60" Effect="YrelRighteousHammerImpactSet" />
+  </CEffectEnumArea>
+  <CEffectEnumArea id="YrelRighteousHammerSearchAreaCenterBehind" parent="YrelRighteousHammerSearchAreaParent">
+    <AreaArray index="0" Arc="59.9963" FacingAdjustment="0" Effect="YrelRighteousHammerImpactSet" />
+  </CEffectEnumArea>
+  <CEffectEnumArea id="YrelRighteousHammerSearchAreaRightBehind" parent="YrelRighteousHammerSearchAreaParent">
+    <AreaArray index="0" Arc="59.9963" FacingAdjustment="-60" Effect="YrelRighteousHammerImpactSet" />
+  </CEffectEnumArea>
+
+  <CActorScene id="SYSTEM_Scene">
+    <On Terms="SceneEffectSearchNotifyResults.YrelRighteousHammerSearchAreaLeftBehind" Send="SceneEffectSearchResponse DoodadImpactable" />
+    <On Terms="SceneEffectSearchNotifyResults.YrelRighteousHammerSearchAreaCenterBehind" Send="SceneEffectSearchResponse DoodadImpactable" />
+    <On Terms="SceneEffectSearchNotifyResults.YrelRighteousHammerSearchAreaRightBehind" Send="SceneEffectSearchResponse DoodadImpactable" />
+  </CActorScene>
+
+  <CValidatorUnitCompareTokenCount id="YrelHasGE60HammerofLightToken">
+    <WhichUnit Value="Caster" />
+    <Compare value="GE" />
+    <Value value="60" />
+    <TokenId value="YrelHammerofLightTokenCounter" />
+  </CValidatorUnitCompareTokenCount>
+  <CValidatorUnitCompareTokenCount id="YrelHasGE140HammerofLightToken">
+    <WhichUnit Value="Caster" />
+    <Compare value="GE" />
+    <Value value="140" />
+    <TokenId value="YrelHammerofLightTokenCounter" />
+  </CValidatorUnitCompareTokenCount>
+
+  <CActorRange id="YrelHammerofLightRange">
+    <Flags index="SuppressSaveLoad" value="1" />
+    <Icon value="Assets\Textures\Blank.dds" />
+    <On Terms="ActorCreation; ValidateUnit YrelHasGE60HammerofLightToken" Send="Create YrelHammerofLightRangeSplat" />
+    <On Terms="ActorDestruction" Target="YrelHammerofLightRangeSplat" Send="Destroy" />
+    <On Terms="Abil.YrelRighteousHammerChannel.TargetOn" Send="Create" />
+    <On Terms="Abil.YrelRighteousHammerChannel.TargetOn" Send="StatusIncrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammer.TargetOn" Send="Create" />
+    <On Terms="Abil.YrelRighteousHammer.TargetOn" Send="StatusIncrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammerDivinePurpose.TargetOn" Send="Create" />
+    <On Terms="Abil.YrelRighteousHammerDivinePurpose.TargetOn" Send="StatusIncrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammerChannel.ButtonHoverOn" Send="Create" />
+    <On Terms="Abil.YrelRighteousHammerChannel.ButtonHoverOn" Send="StatusIncrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammer.ButtonHoverOn" Send="Create" />
+    <On Terms="Abil.YrelRighteousHammer.ButtonHoverOn" Send="StatusIncrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammerDivinePurpose.ButtonHoverOn" Send="Create" />
+    <On Terms="Abil.YrelRighteousHammerDivinePurpose.ButtonHoverOn" Send="StatusIncrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammerChannel.TargetOff" Send="StatusDecrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammerChannel.ButtonHoverOff" Send="StatusDecrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammer.TargetOff" Send="StatusDecrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammer.ButtonHoverOff" Send="StatusDecrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammerDivinePurpose.TargetOff" Send="StatusDecrement RangeAbilVis" />
+    <On Terms="Abil.YrelRighteousHammerDivinePurpose.ButtonHoverOff" Send="StatusDecrement RangeAbilVis" />
+    <On Terms="Behavior.YrelRighteousHammerChannelBuff.On" Send="Create" />
+    <On Terms="Behavior.YrelRighteousHammerChannelBuff.On" Send="StatusIncrement RangeAbilVis" />
+    <On Terms="Behavior.YrelRighteousHammerChannelBuff.Off" Send="StatusDecrement RangeAbilVis" />
+    <On Terms="StatusOff.*.RangeAbilVis" Send="Destroy" />
+    <On Terms="ActorCreation" Send="SetTintColor 225,160,25 0.000000 OneShot BaseTint" />
+    <Terms value="Cap 1" />
+    <IconArcLength value="15.000000" />
+    <Preload value="YrelHammerofLightRange" />
+  </CActorRange>
+  <CActorSplat id="YrelHammerofLightRangeSplat" parent="StormRangeSplat">
+    <Scale value="4" />
+  </CActorSplat>
+
+  <CEffectModifyTokenCount id="YrelConsecrationAddToken" parent="BaseEffectModifyTokenCount">
+    <ValidatorArray value="TargetIsHero" />
+    <TokenId value="YrelConsecrationTokenCounter" />
+  </CEffectModifyTokenCount>
+  <CAccumulatorToken id="YrelConsecrationAccumulator" parent="BaseAccumulator">
+    <ApplicationRule value="Add" />
+    <TokenId value="YrelConsecrationTokenCounter" />
+    <Scale value="0.2" />
+  </CAccumulatorToken>
+  <CBehaviorTokenCounter id="YrelConsecrationTokenCounter" parent="StormQuestToken">
+    <Face value="YrelConsecration" />
+    <Max value="65535" />
+    <ConditionalEvents Compare="GE" CompareValue="100">
+      <Event EventId="QuestMilestone" Effect="YrelConsecration1stMilestoneSet" />
+    </ConditionalEvents>
+    <ConditionalEvents Compare="GE" CompareValue="250">
+      <Event EventId="QuestMilestone" Effect="YrelConsecration2ndMilestoneSet" />
+    </ConditionalEvents>
+    <ConditionalEvents Compare="GE" CompareValue="500">
+      <Event EventId="QuestMilestone" Effect="YrelConsecration3rdMilestoneSet" />
+    </ConditionalEvents>
+  </CBehaviorTokenCounter>
+
+  <CEffectSet id="YrelConsecration1stMilestoneSet">
+    <EffectArray value="YrelConsecrationLeechModifyPlayer" />
+    <EffectArray value="YrelConsecrationSlowModifyPlayer" />
+  </CEffectSet>
+  <CEffectSet id="YrelConsecration2ndMilestoneSet">
+    <EffectArray value="YrelConsecrationLightOfKaraborTokenCounterApplyBehavior" />
+    <EffectArray value="YrelConsecrationTalentsDummyEffect" />
+    <EffectArray value="YrelConsecrationTalentsModifyPlayer" />
+  </CEffectSet>
+  <CEffectSet id="YrelConsecration3rdMilestoneSet">
+    <EffectArray value="YrelConsecrationRootModifyPlayer" />
+  </CEffectSet>
+
+  <CEffectModifyPlayer id="YrelConsecrationRootModifyPlayer">
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationRootStacksApplyBehavior,Chance" Value="1" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationRootImpactSwitch,Chance" Value="1" />
+  </CEffectModifyPlayer>
+
+  <CEffectSet id="YrelConsecrationTalentsDummyEffect" />
+
+  <CEffectModifyPlayer id="YrelConsecrationTalentsModifyPlayer">
+    <EffectArray Operation="Multiply" Reference="Actor,YrelConsecrationModel,Scale" Value="1.15" />
+    <EffectArray Operation="Multiply" Reference="Effect,YrelConsecrationSearch,AreaArray[0].Radius" Value="1.15" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationLightOfKaraborTokenAdd,Chance" Value="1" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationLightOfKaraborTokenReset,Chance" Value="1" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationLightOfKaraborSwitch,Chance" Value="1" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationAldorPeacekeeperDamageReductionApplyBehavior,Chance" Value="1" />
+  </CEffectModifyPlayer>
+  <CEffectApplyBehavior id="YrelConsecrationLightOfKaraborTokenCounterApplyBehavior">
+    <Behavior value="YrelConsecrationLightOfKaraborTokenCounter" />
+  </CEffectApplyBehavior>
+
+  <CEffectModifyPlayer id="YrelConsecrationLeechModifyPlayer">
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechFraction[Life]" Value="0.1" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechFlatModifierArray[0].Modifier" Value="0.65" />
+  </CEffectModifyPlayer>
+
+  <CEffectModifyPlayer id="YrelConsecrationSlowModifyPlayer">
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationSlowApplyBehavior,Chance" Value="1" />
+  </CEffectModifyPlayer>
+
+  <CEffectSet id="YrelVindicationCastInitialSet">
+    <EffectArray index="0" value="YrelConsecrationSet" />
+    <EffectArray index="1" value="YrelDivinePurposeBuffRemoveBehavior" />
+    <EffectArray index="2" value="YrelVindicationCooldownModifyUnit" />
+    <EffectArray index="3" value="YrelVindicationSearchArea" />
+    <EffectArray index="4" value="YrelDivinePurposeDivineFavorCooldownModifyUnit" />
+    <EffectArray index="5" value="YrelVelensChosenAbilityPowerTokenAdd" />
+    <EffectArray index="6" value="YrelVelensChosenAbilityPowerBuffApplyBehavior" />
+    <EffectArray index="7" value="YrelVelensChosenEnemyHitTokenReset" />
+    <EffectArray index="8" value="YrelVindicationCreateHealer" />
+    <EffectArray index="9" value="YrelVindicationLightOfKaraborTokenReset" />
+    <EffectArray index="10" value="YrelVindicationChannelBuffRemoveBehavior" />
+    <EffectArray index="11" value="YrelDauntlessApplySet" />
+    <EffectArray index="12" value="YrelHolyWrathBuffApplyBehavior" />
+  </CEffectSet>
+
+  <CEffectSet id="YrelConsecrationSet">
+    <Chance value="0" />
+    <ValidatorArray value="YrelDivinePurposeCasterHasBuff" />
+    <EffectArray value="YrelConsecrationCreatePersistent" />
+  </CEffectSet>
+
+  <CEffectSet id="YrelAvengingWrathConsecrationSet">
+    <Chance value="0" />
+    <EffectArray value="YrelConsecrationCreatePersistent" />
+  </CEffectSet>
+
+  <CEffectCreatePersistent id="YrelConsecrationCreatePersistent">
+    <WhichLocation Value="CasterPoint" />
+    <PeriodCount value="12" />
+    <PeriodicEffectArray value="YrelConsecrationPersistentSet" />
+    <PeriodicPeriodArray value="0.5" />
+    <RevealRadius value="4" />
+    <RevealFlags index="Unfog" value="1" />
+  </CEffectCreatePersistent>
+  <CEffectSet id="YrelConsecrationPersistentSet">
+    <EffectArray value="YrelConsecrationSearch" />
+    <EffectArray value="YrelConsecrationLightOfKaraborTokenReset" />
+  </CEffectSet>
+
+  <CEffectEnumArea id="YrelConsecrationSearch">
+    <SearchFilters value="-;Player,Ally,Neutral,ImmuneToAOE,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
+    <AreaArray Effect="YrelConsecrationImpactSet">
+      <Radius value="4" />
+    </AreaArray>
+  </CEffectEnumArea>
+
+  <CEffectSet id="YrelConsecrationImpactSet">
+    <EffectArray value="YrelConsecrationLightOfKaraborTokenAdd" />
+    <EffectArray value="YrelConsecrationLightOfKaraborSwitch" />
+    <EffectArray value="YrelConsecrationAddToken" />
+    <EffectArray value="YrelConsecrationDamage" />
+    <EffectArray value="YrelConsecrationSlowApplyBehavior" />
+    <EffectArray value="YrelConsecrationRootImpactSwitch" />
+    <EffectArray value="YrelConsecrationAldorPeacekeeperDamageReductionApplyBehavior" />
+  </CEffectSet>
+
+  <CEffectApplyBehavior id="YrelConsecrationAldorPeacekeeperDamageReductionApplyBehavior">
+    <ValidatorArray value="TargetIsHero" />
+    <Chance value="0" />
+    <Behavior value="YrelVindicationAldorPeacekeeperDamageReduction" />
+  </CEffectApplyBehavior>
+
+  <CEffectApplyBehavior id="YrelConsecrationSlowApplyBehavior" parent="StormSlowApply">
+    <Chance value="0" />
+    <Behavior value="YrelConsecrationSlow" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelConsecrationSlow" parent="StormSlowParent">
+    <Duration value="0.5" />
+    <Modification>
+      <UnifiedMoveSpeedFactor value="-0.15" />
+    </Modification>
+  </CBehaviorBuff>
+
+  <CEffectModifyTokenCount id="YrelConsecrationLightOfKaraborTokenAdd" parent="BaseEffectModifyTokenCount">
+    <ValidatorArray value="TargetIsHero" />
+    <Chance value="0" />
+    <TokenId value="YrelConsecrationLightOfKaraborTokenCounter" />
+  </CEffectModifyTokenCount>
+  <CEffectModifyTokenCount id="YrelConsecrationLightOfKaraborTokenReset" parent="BaseEffectModifyTokenCount">
+    <ValidatorArray value="TargetIsHero" />
+    <Chance value="0" />
+    <TokenId value="YrelConsecrationLightOfKaraborTokenCounter" />
+    <Operation value="Set" />
+    <Value value="0" />
+  </CEffectModifyTokenCount>
+  <CBehaviorTokenCounter id="YrelConsecrationLightOfKaraborTokenCounter" parent="StormGenericToken">
+    <InfoFlags index="Hidden" value="1" />
+    <Max value="65535" />
+  </CBehaviorTokenCounter>
+
+  <CEffectSwitch id="YrelConsecrationLightOfKaraborSwitch">
+    <Chance value="0" />
+    <CaseArray Validator="YrelCasterHas2ConsecrationLightOfKaraborTokens" Effect="YrelConsecrationLightOfKarabor2TokensModifyPlayer" />
+    <CaseArray Validator="YrelCasterHas1ConsecrationLightOfKaraborTokens" Effect="YrelConsecrationLightOfKarabor1TokensModifyPlayer" />
+    <CaseDefault value="YrelConsecrationLightOfKarabor0TokensModifyPlayer" />
+  </CEffectSwitch>
+  <CEffectModifyPlayer id="YrelConsecrationLightOfKarabor0TokensModifyPlayer">
+    <WhichPlayer Value="Caster" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechMultiplicativeModifierArray[0].Modifier" Value="0" />
+  </CEffectModifyPlayer>
+  <CEffectModifyPlayer id="YrelConsecrationLightOfKarabor1TokensModifyPlayer">
+    <WhichPlayer Value="Caster" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechMultiplicativeModifierArray[0].Modifier" Value="0.4" />
+  </CEffectModifyPlayer>
+  <CEffectModifyPlayer id="YrelConsecrationLightOfKarabor2TokensModifyPlayer">
+    <WhichPlayer Value="Caster" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechMultiplicativeModifierArray[0].Modifier" Value="0.8" />
+  </CEffectModifyPlayer>
+  <CValidatorUnitCompareTokenCount id="YrelCasterHas1ConsecrationLightOfKaraborTokens">
+    <WhichUnit Value="Caster" />
+    <Compare value="GE" />
+    <Value value="1" />
+    <TokenId value="YrelConsecrationLightOfKaraborTokenCounter" />
+  </CValidatorUnitCompareTokenCount>
+  <CValidatorUnitCompareTokenCount id="YrelCasterHas2ConsecrationLightOfKaraborTokens">
+    <WhichUnit Value="Caster" />
+    <Compare value="GE" />
+    <Value value="2" />
+    <TokenId value="YrelConsecrationLightOfKaraborTokenCounter" />
+  </CValidatorUnitCompareTokenCount>
+
+  <CEffectSwitch id="YrelConsecrationRootImpactSwitch">
+    <Chance value="0" />
+    <ValidatorArray value="YrelConsecrationTargetDoesNotHaveRoot" />
+    <ValidatorArray value="YrelConsecrationTargetDoesNotHaveRootCooldown" />
+    <ValidatorArray value="TargetNotInvulnerable" />
+    <CaseArray Validator="YrelConsecrationTargetHas4RootStacks" Effect="YrelConsecrationRootApplyBehavior" />
+    <CaseDefault value="YrelConsecrationRootStacksApplyBehavior" />
+  </CEffectSwitch>
+
+  <CEffectApplyBehavior id="YrelConsecrationRootCooldownApplyBehavior">
+    <Behavior value="YrelConsecrationRootCooldown" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelConsecrationRootCooldown">
+    <Duration value="6" />
+  </CBehaviorBuff>
+  <CEffectApplyBehavior id="YrelConsecrationRootApplyBehavior" parent="StormRootApply">
+    <Behavior value="YrelConsecrationRoot" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelConsecrationRoot" parent="StormRoot">
+    <Duration value="2" />
+    <FinalEffect value="YrelConsecrationRootCooldownApplyBehavior" />
+  </CBehaviorBuff>
+  <CValidatorCombine id="StormTargetHasRootCombineIncludeDisabled">
+    <CombineArray value="YrelTargetHasConsecrationRootIncludeDisabled" />
+  </CValidatorCombine>
+  <CValidatorUnitHasBehavior id="YrelTargetHasConsecrationRootIncludeDisabled">
+    <Behavior value="YrelConsecrationRoot" />
+    <IncludeDisabled value="1" />
+  </CValidatorUnitHasBehavior>
+
+  <CEffectApplyBehavior id="YrelConsecrationRootStacksApplyBehavior">
+    <Chance value="0" />
+    <Behavior value="YrelConsecrationRootStacks" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelConsecrationRootStacks">
+    <BuffFlags index="RefreshStack" value="1" />
+    <Duration value="1" />
+    <MaxStackCount value="4" />
+  </CBehaviorBuff>
+  <CValidatorUnitCompareBehaviorCount id="YrelConsecrationTargetHas4RootStacks">
+    <Value value="4" />
+    <Behavior value="YrelConsecrationRootStacks" />
+  </CValidatorUnitCompareBehaviorCount>
+  <CValidatorUnitCompareBehaviorCount id="YrelConsecrationTargetDoesNotHaveRoot">
+    <Behavior value="YrelConsecrationRoot" />
+  </CValidatorUnitCompareBehaviorCount>
+  <CValidatorUnitCompareBehaviorCount id="YrelConsecrationTargetDoesNotHaveRootCooldown">
+    <Behavior value="YrelConsecrationRootCooldown" />
+  </CValidatorUnitCompareBehaviorCount>
+
+  <CEffectDamage id="YrelConsecrationDamage" parent="StormSpell">
+    <Amount value="13.33" />
+    <FlatModifierArray index="YrelConsecration" Accumulator="YrelConsecrationAccumulator" />
+    <LeechFraction index="Life" value="0" />
+    <LeechMultiplicativeModifierArray Validator="TargetIsHero" Modifier="0" />
+    <LeechFlatModifierArray Validator="TargetIsHero" Modifier="0" />
+  </CEffectDamage>
+
+  <CActorModel id="YrelConsecrationModel" parent="StormModelAnimationStyleContinuous">
+    <On Terms="Effect.YrelConsecrationCreatePersistent.Start" Send="Create" />
+    <On Terms="Effect.YrelConsecrationCreatePersistent.Stop; FromEffectTreeDescendant" Send="Destroy" />
+    <On Terms="ActorCreation" Send="SetTintColor 255,70,10" />
+    <Scale value="1.55" />
+  </CActorModel>
+  <CModel id="YrelConsecrationModel" parent="Unit" Race="Zerg">
+    <Model value="Assets\Effects\Storm_Effect_Muradin_Base_Thunderclap_Electricity\Storm_Effect_Muradin_Base_Thunderclap_Electricity.m3" />
+    <RadiusLoose value="2.680000" />
+  </CModel>
+  <CActorSound id="YrelConsecrationLoopSound" parent="SoundContinuous">
+    <On Terms="Effect.YrelConsecrationCreatePersistent.Start" Send="Create" />
+    <On Terms="Effect.YrelConsecrationCreatePersistent.Stop" Send="Destroy" />
+    <Sound value="Whitemane_DivineReckoning_Loop" />
+    <Layers>
+      <Sound value="Whitemane_DivineReckoning_Loop" />
+      <Pitch value="6.000000,6.000000" />
+    </Layers>
+  </CActorSound>
+  <CActorModel id="YrelConsecrationImpactFX" parent="StormModelAnimationStyleOneShotUnit">
+    <On Terms="Effect.YrelConsecrationImpactSet.Start; At Target" Send="Create" />
+    <On Terms="ActorCreation" Send="SetOpacity 0.33" />
+    <HostSiteOps Ops="SOpAttachCenter SOpPointSouthWorld" HoldRotation="1" />
+  </CActorModel>
+  <CModel id="YrelConsecrationImpactFX" parent="OneShotSpellFX">
+    <Model value="Assets\Effects\Storm_FX_Whitemane_Base_Reckoning_Impact_Minion\Storm_FX_Whitemane_Base_Reckoning_Impact_Minion.m3"/>
+  </CModel>
+
+  <CButton id="YrelConsecration" parent="StormButtonParent">
+    <Icon value="Assets\Textures\affix_icon_yrel_consecration.dds" />
   </CButton>
 
   <CActorUnit id="HeroYrel">

@@ -1084,7 +1084,7 @@ bool libHRGE_CriticalMassHT (bool testConds, bool runActions) {
     return true;
 }
 // ============================================================
-// ToxicField
+// Toxic Field
 // ============================================================
 bool libHRGE_ToxicFieldAffixAdded (bool testConds, bool runActions) {
     libHRGE_ToxicFieldCount = 5 * libHRGE_EventAffixCount();
@@ -1107,10 +1107,9 @@ bool libHRGE_ToxicFieldTimerElapsed (bool testConds, bool runActions) {
     return true;
 }
 // ============================================================
-// ToxicField
+// Vile Nests
 // ============================================================
-bool libHRGE_NastyTrapsOncePerGame(bool testConds, bool runActions) {
-    libHRGE_AddTalent(12, "AbathurMasteryEnvenomedNestsToxicNest");
+bool libHRGE_VileNestsOncePerGame(bool testConds, bool runActions) {
     libHRGE_AddTalent(12, "AbathurMasteryVileNestsToxicNest");
     return true;
 }
@@ -2912,6 +2911,7 @@ bool libHRGE_QuickMountOncePerGame (bool testConds, bool runActions) {
         libHRGE_CatalogReferenceSet("Abil,Mount,CastIntroTime[0]", i, FixedToString(libHRGE_CatalogReferenceGetAsFixed("Abil,Mount,CastIntroTime[0]", 0) * libHRGE_QuickMountModifier, 2));
         libHRGE_CatalogReferenceSet("Abil,Mount,Cost[0].Cooldown.TimeUse", i, FixedToString(libHRGE_CatalogReferenceGetAsFixed("Abil,Mount,Cost[0].Cooldown.TimeUse", 0) * libHRGE_QuickMountModifier, 2));
         libHRGE_CatalogReferenceSet("Effect,DismountModifyCooldown,Cost[0].CooldownTimeUse", i, FixedToString(libHRGE_CatalogReferenceGetAsFixed("Effect,DismountModifyCooldown,Cost[0].CooldownTimeUse", 0) * libHRGE_QuickMountModifier, 2));
+        libHRGE_CatalogReferenceSet("Abil,YrelDivineSteedSummonMount,Cost[0].Cooldown.TimeUse", i, FixedToString(libHRGE_CatalogReferenceGetAsFixed("Abil,YrelDivineSteedSummonMount,Cost[0].Cooldown.TimeUse", 0) * libHRGE_QuickMountModifier, 2));
     }
     TriggerAddEventGeneric(TriggerCreate("libHRGE_QuickMountCostsChanged"), libGame_mountCostsChangedEventName);
     return true;
@@ -2924,6 +2924,7 @@ bool libHRGE_QuickMountCostsChanged (bool testConds, bool runActions) {
         libHRGE_CatalogReferenceSet("Abil,Mount,CastIntroTime[0]", player, FixedToString(libHRGE_CatalogReferenceGetAsFixed("Abil,Mount,CastIntroTime[0]", 0) * libHRGE_QuickMountModifier, 2));
         libHRGE_CatalogReferenceSet("Abil,Mount,Cost[0].Cooldown.TimeUse", player, FixedToString(libHRGE_CatalogReferenceGetAsFixed("Abil,Mount,Cost[0].Cooldown.TimeUse", 0) * libHRGE_QuickMountModifier, 2));
         libHRGE_CatalogReferenceSet("Effect,DismountModifyCooldown,Cost[0].CooldownTimeUse", player, FixedToString(libHRGE_CatalogReferenceGetAsFixed("Effect,DismountModifyCooldown,Cost[0].CooldownTimeUse", 0) * libHRGE_QuickMountModifier, 2));
+        libHRGE_CatalogReferenceSet("Abil,YrelDivineSteedSummonMount,Cost[0].Cooldown.TimeUse", player, FixedToString(libHRGE_CatalogReferenceGetAsFixed("Abil,YrelDivineSteedSummonMount,Cost[0].Cooldown.TimeUse", 0) * libHRGE_QuickMountModifier, 2));
     }
     return true;
 }

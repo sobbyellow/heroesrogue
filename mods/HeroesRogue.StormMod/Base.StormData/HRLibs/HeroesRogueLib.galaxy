@@ -833,7 +833,7 @@ text libHRGE_GetTalentSimpleTooltip(string talent) {
 text libHRGE_GetExtendedAffixTooltip(string instance, bool onlyShowWithAlt, bool addNewLines, bool stackingValues, bool talents, bool unlockedAffixes) {
     int i;
     int j;
-    int fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserTalentsAddCount, 1);
+    int fieldCount;
     string talent;
     string instanceUnlocks;
     text previewTooltip;
@@ -858,10 +858,14 @@ text libHRGE_GetExtendedAffixTooltip(string instance, bool onlyShowWithAlt, bool
 
     // Talents
     if (talents) {
+        fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserTalentsAddCount, 1) + UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserTalentsTooltipCount, 1);
         for (i = 1; i <= fieldCount; i += 1) {
-            talent = CatalogReferenceGet("Talent," + libHRGE_GetAffixAddTalents(instance, i) + ",Face", libHRGE_player);
+            talent = libHRGE_GetAffixAddTalents(instance, i);
+            if (talent == "" || talent == null) {
+                talent = libHRGE_GetAffixTooltipTalents(instance, i);
+            }
             
-            TextExpressionSetToken("Param/Expression/AffixTalentTooltip", "A", StringExternal("Button/Name/" + talent));
+            TextExpressionSetToken("Param/Expression/AffixTalentTooltip", "A", StringExternal("Button/Name/" + CatalogReferenceGet("Talent," + talent + ",Face", libHRGE_player)));
             if (libHRGE_pressingALT) {
                 TextExpressionSetToken("Param/Expression/AffixTalentTooltip", "B", libHRGE_GetTalentTooltip(talent));
                 talentTooltip += TextExpressionAssemble("Param/Expression/AffixTalentTooltip");
@@ -4908,7 +4912,7 @@ string libHRGE_GetAffixInstance(int affix) {
     return UserDataInstance(libHRGE_affixUserData, affix);
 }
 int libHRGE_GetAffixIndex(string instance) {
-    return UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserIndex, 1);
+    return DataTableGetInt(true, instance + "Index");
 }
 int libHRGE_GetAffixFieldCount(string affixInstance, string field) {
     int fieldCount = UserDataFieldValueCount(libHRGE_affixUserData, field);
@@ -5220,6 +5224,9 @@ string libHRGE_GetAffixShowTalents(string instance, int index) {
 }
 string libHRGE_GetAffixRequiredTalents(string instance, int index) {
     return UserDataGetString(libHRGE_affixUserData, instance, libHRGE_affixUserTalentsRequired, index);
+}
+string libHRGE_GetAffixTooltipTalents(string instance, int index) {
+    return UserDataGetString(libHRGE_affixUserData, instance, libHRGE_affixUserTalentsTooltip, index);
 }
 
 bool libHRGE_IsMissingTalentsForAffix(string instance) {
@@ -5579,9 +5586,13 @@ void libHRGE_ResolveImmediateTriggers() {
             reference = StringWord(scalingInstance, 2);
             modifier = StringToFixed(StringWord(scalingInstance, 3));
             libHRGE_AddScaling(instance, player, reference, modifier);
-            for (k = 1; k <= libCore_gv_bALMaxPlayers; k += 1) {
-                libHRGE_ResolveScaling(j, k);
-            }
+        }
+    } 
+
+    for (i = 1; i <= libCore_gv_bALMaxPlayers; i += 1) {
+        for (;; k += 1) {
+            if (k > libHRGE_scalingIndex) { break; }
+            libHRGE_ResolveScaling(k, i);
         }
     }
 }
@@ -6306,6 +6317,22 @@ void libHRGE_InitVariables () {
     libHRGE_InitVariables_completed = true;
 }
 
+bool libHRGE_InitAffixes_completed = false;
+void libHRGE_InitAffixes() {
+    int affixes = UserDataInstanceCount(libHRGE_affixUserData);
+    int i;
+    string instance;
+    if (libHRGE_InitAffixes_completed) { return; }
+
+    for (i = 1; i <= affixes; i += 1) {
+        instance = libHRGE_GetAffixInstance(i);
+        DataTableSetInt(true, instance + "Index", i);
+    }
+
+    libHRGE_InitAffixes_completed = true;
+}
+
+
 //--------------------------------------------------------------------------------------------------
 // Library Initialization
 //--------------------------------------------------------------------------------------------------
@@ -6314,6 +6341,7 @@ void libHRGE_InitLib () {
     if (libHRGE_InitLib_completed) { return; }
 
     libHRGE_InitLibraries();
+    libHRGE_InitAffixes();
     libHRGE_InitVariables();
     libHRGE_InitAchievements();
     libHRGE_InitTriggers();

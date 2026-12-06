@@ -3,6 +3,8 @@ include "HRLibs/HRTriggersLib"
 int libHRGE_IllidanTalentTier16Counter;
 int[libCore_gv_talents_MaxTiers_C + 1] libHRGE_IllidanTalents;
 string libHRGE_instanceIllidanWheresIllidan = "IllidanWheresIllidan";
+fixed libHRGE_WheresIllidanMinCooldown = 50;
+fixed libHRGE_WheresIllidanMaxCooldown = 200;
 
 // ============================================================
 // Illidan - Add an empty talent when all level 16 talents are unavailable
@@ -54,13 +56,13 @@ bool libHRGE_IllidanLegallyBlindBehaviorChangeCategory (bool testConds, bool run
 // Wheres Illidan
 // ============================================================
 bool libHRGE_IllidanWheresIllidanOncePerGame (bool testConds, bool runActions) {
-    TimerStart(libHRGE_GetAffixPrimaryTimer(libHRGE_instanceIllidanWheresIllidan), RandomFixed(50, 180), false, c_timeGame);
+    TimerStart(libHRGE_GetAffixPrimaryTimer(libHRGE_instanceIllidanWheresIllidan), RandomFixed(libHRGE_WheresIllidanMinCooldown, libHRGE_WheresIllidanMaxCooldown), false, c_timeGame);
     return true;
 }
 bool libHRGE_IllidanWheresIllidanTimerElapsed (bool testConds, bool runActions) {
     unit maiev;
     unit hero = libGame_gv_players[libHRGE_player].lv_heroUnit;
-    TimerStart(libHRGE_GetCurrentAffixTimer(), RandomFixed(50, 250), false, c_timeGame);
+    TimerStart(libHRGE_GetCurrentAffixTimer(), RandomFixed(libHRGE_WheresIllidanMinCooldown, libHRGE_WheresIllidanMaxCooldown), false, c_timeGame);
     libNtve_gf_SendActorMessageToUnit(hero, "Create MaievWheresIllidanWarningVO");
     libHRGE_Wait(2.5, c_timeGame);
     libNtve_gf_CreateUnitsAtPoint2(1, "HeroMaiev", c_unitCreateIgnorePlacement, libHRGE_teamChaos, PointWithOffsetPolar(UnitGetPosition(hero), 14, RandomFixed(0, 360)), null);
