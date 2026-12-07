@@ -84,6 +84,18 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <CmdButtonArray index="Execute" DefaultButtonFace="AfxSlivanImpale"/>
     <Flags index="RequireTargetVision" value="0"/>
     <Arc value="360"/>
-</CAbilEffectTarget>  
+</CAbilEffectTarget>
+
+  <CAbilEffectInstant id="AffixSprint">
+    <Effect value="AffixSprintApplyBehavior" />
+    <Flags index="NoDeceleration" value="1" />
+    <Cost>
+      <Cooldown TimeUse="60" />
+    </Cost>
+    <CmdButtonArray index="Execute" DefaultButtonFace="AffixSprint">
+      <Flags index="AllowSelfCast" value="1" />
+    </CmdButtonArray>
+    <PrepEffect value="DismountDecloakCasterSet" />
+  </CAbilEffectInstant>
 
 </Catalog>

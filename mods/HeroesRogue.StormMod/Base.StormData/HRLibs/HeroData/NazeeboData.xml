@@ -119,14 +119,12 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Value value="1" />
     <Behavior value="NazeeboPowerRitualBehavior" />
   </CValidatorUnitCompareBehaviorCount>
-  <CAccumulatorToken id="NazeeboPowerRitualAccumulator" parent="BaseAccumulator">
-    <MaxAccumulation value="390000" />
+  <CAccumulatorToken id="NazeeboPowerRitualAccumulator" parent="BaseTokenAccumulator">
     <ApplicationRule value="Add" />
     <TokenId value="WitchDoctorVoodooRitual" />
     <Scale value="1" />
   </CAccumulatorToken>
-  <CAccumulatorToken id="NazeeboPowerRitualSplashAccumulator" parent="BaseAccumulator">
-    <MaxAccumulation value="390000" />
+  <CAccumulatorToken id="NazeeboPowerRitualSplashAccumulator" parent="BaseTokenAccumulator">
     <ApplicationRule value="Add" />
     <TokenId value="WitchDoctorVoodooRitual" />
     <Scale value="0.5" />
@@ -152,8 +150,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
       </AdditiveAttackSpeedFactor>
     </Modification>
   </CBehaviorBuff>
-  <CAccumulatorToken id="NazeeboPowerRitualLightningRitualAccumulator" parent="BaseAccumulator">
-    <MaxAccumulation value="390000" />
+  <CAccumulatorToken id="NazeeboPowerRitualLightningRitualAccumulator" parent="BaseTokenAccumulator">
     <ApplicationRule value="Add" />
     <TokenId value="WitchDoctorVoodooRitual" />
     <Scale value="0.003" />

@@ -1157,4 +1157,9 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <EffectArray value="DismountTarget" />
   </CEffectSet>
 
+  <CEffectApplyBehavior id="AffixSprintApplyBehavior">
+    <WhichUnit Value="Caster" />
+    <Behavior value="AffixSprint" />
+  </CEffectApplyBehavior>
+
 </Catalog>

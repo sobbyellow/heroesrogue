@@ -214,7 +214,7 @@ void libHRGE_SyncBehaviors(unit sourceUnit, unit targetUnit) {
     libHRGE_Wait(0.0625, c_timeGame);
     for (i = 1; i <= libHRGE_syncBehaviorIndex[player]; i += 1) { 
         behavior = libHRGE_syncBehaviors[player][i];
-        if (behavior == "" || behavior == null) { continue; }
+        if (behavior == "" || behavior == null || libHRGE_syncBehaviorsDisabled[player][i]) { continue; }
         if (!UnitHasBehavior2(sourceUnit, behavior)) {
             libHRGE_DisplayDebugMessage("Syncing " + behavior + " to unit " + UnitGetType(targetUnit) +
                 " for Player " + IntToString(player) + " but source does not have the behavior.");
@@ -1808,11 +1808,72 @@ void libHRGE_SortOwnedAffixes() {
     }
 }
 
+void libHRGE_ToggleAffixActiveAbility(string instance) {
+    string behavior = StringWord(libHRGE_GetAffixAddBehaviors(instance, 1), 2);
+    bool disabled = libHRGE_AffixActiveIsDisabled(instance);
+    unit playerUnit = libHRGE_GetPlayerHeroUnit(libHRGE_player);
+    if (!libHRGE_AffixIsActiveAbility(instance)) { return; }
+
+    libHRGE_SetAffixActiveDisabled(instance, !disabled);
+    libHRGE_UpdateAffixActiveAbilities();
+}
+void libHRGE_UpdateAffixActiveAbilities() {
+    int i;
+    string instance;
+    bool disabled;
+    unit playerUnit = libHRGE_GetPlayerHeroUnit(libHRGE_player);
+    string behavior;
+    string[7] actives;
+    int activesIndex;
+    for (i = 1; i <= libHRGE_registeredAffixes; i += 1) {
+        instance = libHRGE_GetAffixInstance(i);
+        if (libHRGE_AffixIsActiveAbility(instance) && libHRGE_GetAffixCount(instance) > 0) {
+            behavior = StringWord(libHRGE_GetAffixAddBehaviors(instance, 1), 2);
+            if (behavior == "" || behavior == null) { continue; }
+            disabled = libHRGE_AffixActiveIsDisabled(instance);
+            if (disabled) {
+                libHRGE_EnableSyncBehavior(libHRGE_player, behavior, false);
+            } else {
+                libHRGE_EnableSyncBehavior(libHRGE_player, behavior, true);
+                if (activesIndex < 6) {
+                    activesIndex += 1;
+                    actives[activesIndex] = behavior;
+                }
+            }
+            if (UnitHasBehavior2(playerUnit, behavior)) {
+                UnitBehaviorRemove(playerUnit, behavior, 1);
+            }
+        }
+    }
+    for (i = 1; i <= activesIndex; i += 1) {
+        UnitBehaviorAdd(playerUnit, actives[i], playerUnit, 1);
+    }
+}
+
+bool libHRGE_OwnedAffixesToggleButtonClicked_Func (bool testConds, bool runActions) {
+    int eventDialog = EventDialogControl();
+    string instance = DataTableGetString(true, "OwnedAffixesToggleButton" + IntToString(eventDialog));
+    libHRGE_ToggleAffixActiveAbility(instance);
+    libHRGE_UpdateOwnedAffixesDialog();
+    return true;
+}
+void libHRGE_OwnedAffixesToggleButtonClicked_Init() {
+    int i;
+    libHRGE_OwnedAffixesToggleTrigger = TriggerCreate("libHRGE_OwnedAffixesToggleButtonClicked_Func");
+    for (i = 1; i <= libHRGE_maxOwnedAffixesPerPage; i += 1) {
+        TriggerAddEventDialogControl(libHRGE_OwnedAffixesToggleTrigger, c_playerAny, libHRGE_dialogOwnedAffixes.items[i].toggleButton, c_triggerControlEventTypeClick);
+    }
+}
+
 void libHRGE_CreateOwnedAffixesDialogItem(int index) {
     libHRGE_dialogOwnedAffixes.items[index].icon = libHRGE_CreateDialogControlImage(libHRGE_dialogOwnedAffixes.dialog, null, libHRGE_ownedAffixesIconWidth, libHRGE_ownedAffixesIconHeight, c_anchorCenter, 0, 0, null);
     libHRGE_dialogOwnedAffixes.items[index].iconOverlay = libHRGE_CreateDialogControlImage(libHRGE_dialogOwnedAffixes.dialog, null, libHRGE_ownedAffixesIconOverlayWidth, libHRGE_ownedAffixesIconOverlayHeight, c_anchorCenter, 0, 0, null);
     libHRGE_dialogOwnedAffixes.items[index].nameLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogOwnedAffixes.dialog, null, "Affix_Owned", libHRGE_ownedAffixesNameWidth, libHRGE_ownedAffixesNameHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogOwnedAffixes.items[index].cooldownLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogOwnedAffixes.dialog, null, "Storm_Tutorial_Small_Centered", libHRGE_ownedAffixesCooldownWidth, libHRGE_ownedAffixesCooldownHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
+    libHRGE_dialogOwnedAffixes.items[index].toggleButton = libHRGE_CreateDialogControlButton(libHRGE_dialogOwnedAffixes.dialog);
+    libHRGE_SetDialogControlSize(libHRGE_dialogOwnedAffixes.items[index].toggleButton, libHRGE_ownedAffixesToggleButtonWidth, libHRGE_ownedAffixesToggleButtonHeight);
+    libHRGE_SetDialogControlTooltip(libHRGE_dialogOwnedAffixes.items[index].toggleButton, StringExternal("Button/Tooltip/ToggleActiveOn"));
+    libHRGE_SetDialogControlVisible(libHRGE_dialogOwnedAffixes.items[index].toggleButton, false);
 }
 
 void libHRGE_CreateOwnedAffixesDialog() {
@@ -1884,6 +1945,21 @@ void libHRGE_UpdateOwnedAffixesDialogItem(int slotIndex, int pageStart, int page
     libHRGE_SetDialogControlColor(libHRGE_dialogOwnedAffixes.items[slotIndex].nameLabel, libHRGE_GetAffixColor(instance));
     libHRGE_SetDialogControlPosition(libHRGE_dialogOwnedAffixes.items[slotIndex].cooldownLabel, c_anchorCenter, offsetX + libHRGE_ownedAffixesCooldownOffsetX, offsetY + libHRGE_ownedAffixesCooldownOffsetY);
     libHRGE_SetDialogControlVisible(libHRGE_dialogOwnedAffixes.items[slotIndex].cooldownLabel, false);
+    
+    libHRGE_SetDialogControlPosition(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton, c_anchorCenter, offsetX + libHRGE_ownedAffixesToggleButtonOffsetX, offsetY + libHRGE_ownedAffixesToggleButtonOffsetY);
+    libHRGE_SetDialogControlVisible(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton, libHRGE_AffixIsActiveAbility(instance));
+    if (libHRGE_AffixIsActiveAbility(instance)) {
+        DataTableSetString(true, "OwnedAffixesToggleButton" + IntToString(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton), instance);
+        if (libHRGE_AffixActiveIsDisabled(instance)) {
+            libHRGE_SetDialogControlColor(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton, Color(100, 50, 50));
+            libHRGE_SetDialogControlTooltip(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton, StringExternal("Button/Tooltip/ToggleActiveOff"));
+            libHRGE_SetDialogControlText(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton, StringExternal("Button/Name/ToggleActiveTextOff"));
+        } else {
+            libHRGE_SetDialogControlColor(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton, Color(50, 100, 50));
+            libHRGE_SetDialogControlTooltip(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton, StringExternal("Button/Tooltip/ToggleActiveOn"));
+            libHRGE_SetDialogControlText(libHRGE_dialogOwnedAffixes.items[slotIndex].toggleButton, StringExternal("Button/Name/ToggleActiveTextOn"));
+        }
+    }
 
     cooldownLink = libHRGE_GetAffixCooldownLink(instance);
     playerUnit = libHRGE_GetPlayerHeroUnit(libHRGE_player);
@@ -2681,7 +2757,7 @@ void libHRGE_AddPlayerPropertyFixed (int player, int inProp, fixed value, bool a
         }
     }
 }
-bool libHRGE_PlayerHasAffixBehavior(int player, string behavior) {
+bool libHRGE_PlayerHasSyncBehavior(int player, string behavior) {
     int i;
     for (i = 1; i <= libHRGE_syncBehaviorIndex[player]; i += 1) {
         if (libHRGE_syncBehaviors[player][i] == behavior) {
@@ -2694,12 +2770,24 @@ void libHRGE_AddSyncBehavior(int player, string behavior) {
     if (player < 1 || player > 10 || behavior == "" || behavior == null || (libHRGE_syncBehaviorIndex[player] + 1) > libHRGE_maxSyncBehaviors) {
         return;
     }
-    if (UnitBehaviorHasCategoryFlag(behavior, c_behaviorCategoryTemporary) || libHRGE_PlayerHasAffixBehavior(player, behavior)) {
+    if (UnitBehaviorHasCategoryFlag(behavior, c_behaviorCategoryTemporary) || libHRGE_PlayerHasSyncBehavior(player, behavior)) {
         return;
     }
 
     libHRGE_syncBehaviorIndex[player] += 1;
     libHRGE_syncBehaviors[player][libHRGE_syncBehaviorIndex[player]] = behavior;
+}
+void libHRGE_EnableSyncBehavior(int player, string behavior, bool enabled) {
+    int i;
+    if (player < 1 || player > 10 || behavior == "" || behavior == null) {
+        return;
+    }
+    for (i = 1; i <= libHRGE_syncBehaviorIndex[player]; i += 1) {
+        if (libHRGE_syncBehaviors[player][i] == behavior) {
+            libHRGE_syncBehaviorsDisabled[player][i] = !enabled;
+        }
+    }
+
 }
 void libHRGE_AddUnitBehavior(unit targetUnit, string behavior, unit casterUnit, int stacks, bool sync) {
     int player = UnitGetOwner(targetUnit);
@@ -2969,6 +3057,11 @@ void libHRGE_ApplyAffix(int affix, int amount) {
 void libHRGE_AddAffix(int affix, int count) {
     string instance = libHRGE_GetAffixInstance(affix);
     if (instance == "" || instance == null) { return; }
+
+    if (libHRGE_AffixIsActiveAbility(instance) && count > 0 && libHRGE_GetAffixCount(instance) <= 0) {
+        libHRGE_numOfActiveAbilBoons += 1;
+    }
+
     libHRGE_AddAffixCount(instance, count);
     libHRGE_skipCurseCounter += libHRGE_GetAffixCurseSkips(instance);
     libHRGE_ApplyAffix(affix, count);
@@ -2976,6 +3069,11 @@ void libHRGE_AddAffix(int affix, int count) {
 void libHRGE_SetAffix(int affix, int count) {
     string instance = libHRGE_GetAffixInstance(affix);
     if (instance == "" || instance == null) { return; }
+
+    if (libHRGE_AffixIsActiveAbility(instance) && count > 0 && libHRGE_GetAffixCount(instance) <= 0) {
+        libHRGE_numOfActiveAbilBoons += 1;
+    }
+
     libHRGE_SetAffixCount(instance, count);
     libHRGE_skipCurseCounter += libHRGE_GetAffixCurseSkips(instance);
     libHRGE_ApplyAffix(affix, count);
@@ -3486,6 +3584,9 @@ int libHRGE_RollAffix(int rarity, bool curse, int level, bool lockRarity) {
                 }
             } else {
                 eligibleWeights[slotAffixCount] = weight;
+            }
+            if (libHRGE_AffixIsActiveAbility(instance) && libHRGE_GetAffixCount(instance) <= 0 && libHRGE_numOfActiveAbilBoons >= libHRGE_activeReducedWeightThreshhold) {
+                eligibleWeights[slotAffixCount] /= 4;
             }
             totalWeight += eligibleWeights[slotAffixCount];
         }
@@ -4744,6 +4845,7 @@ void libHRGE_InitTriggers () {
     libHRGE_ScalingTriggers_Init();
     libHRGE_GeneralTriggers_Init();
     libHRGE_PrintDialogPressedTrigger_Init();
+    libHRGE_OwnedAffixesToggleButtonClicked_Init();
 
     TriggerEnable(libGDHL_gt_HeroSylvanasPossessionRewire, true);
     libHRGE_PauseVLSKTrigger = TriggerCreate("libVLSK_PauseTrigger_Func");
@@ -5299,6 +5401,17 @@ bool libHRGE_AffixIsQuest(string instance) {
     return libHRGE_IntToBoolean(UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserQuest, 1));
 }
 
+bool libHRGE_AffixIsActiveAbility(string instance) {
+    return libHRGE_IntToBoolean(UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserActive, 1));
+}
+
+bool libHRGE_AffixActiveIsDisabled(string instance) {
+    return libHRGE_IntToBoolean(UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserActiveDisabled, 1));
+}
+void libHRGE_SetAffixActiveDisabled(string instance, bool disabled) {
+    UserDataSetInt(libHRGE_affixUserData, instance, libHRGE_affixUserActiveDisabled, 1, BoolToInt(disabled));
+}
+
 bool libHRGE_AffixQuestDone(string instance) {
     return libHRGE_IntToBoolean(UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserQuestDone, 1));
 }
@@ -5481,17 +5594,21 @@ void libHRGE_ResolveBehaviors(int affix, int addedCount) {
             for (i2 = 1; i2 <= libCore_gv_bALMaxPlayers; i2 += 1) {
                 if (choGallExcluded && libHRGE_PlayerIsChoGallPair(i2)) { continue; }
                 if (arg1 == libHRGE_affixBehaviorNoSync) {
-                    libHRGE_AddPlayerBehavior(i2, behavior, addedCount, false);
+                    libHRGE_AddPlayerBehaviorSync(i2, behavior, addedCount, true, false);
                 } else {
-                    libHRGE_AddPlayerBehavior(i2, behavior, addedCount, true);
+                    libHRGE_AddPlayerBehaviorSync(i2, behavior, addedCount, true, true);
                 }
             }
         } else {
             if (arg1 == libHRGE_affixBehaviorNoSync) {
-                libHRGE_AddPlayerBehavior(player, behavior, addedCount, false);
+                libHRGE_AddPlayerBehaviorSync(player, behavior, addedCount, true, false);
             } else {
-                libHRGE_AddPlayerBehavior(player, behavior, addedCount, true);
+                libHRGE_AddPlayerBehaviorSync(player, behavior, addedCount, true, true);
             }
+        }
+        if (libHRGE_AffixIsActiveAbility(instance) && libHRGE_AffixActiveIsDisabled(instance) && i <= 1) {
+            libHRGE_EnableSyncBehavior(libHRGE_player, behavior, false);
+            UnitBehaviorRemove(libHRGE_GetPlayerHeroUnit(player), behavior, UnitBehaviorCount(libHRGE_GetPlayerHeroUnit(player), behavior));
         }
     }
     fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserBehaviorsSyncCount, 1);
@@ -6083,6 +6200,7 @@ void libHRGE_AddDefaultExcludedUnits(structref<libHRGE_Filter> filter) {
     libHRGE_AddExcludedUnitTypeFilter(filter, "ZuljinTwinCleaveLeftUnit");
     libHRGE_AddExcludedUnitTypeFilter(filter, "AnubarakLocustSwarmMasteryBug");
     libHRGE_AddExcludedUnitTypeFilter(filter, "DocksTreasureChest");
+    libHRGE_AddExcludedUnitTypeFilter(filter, "MedicMedivacDropship");
 }
 void libHRGE_InitFilters() {
     // ============================================================

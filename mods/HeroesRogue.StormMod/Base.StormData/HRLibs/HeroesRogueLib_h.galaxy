@@ -29,6 +29,8 @@ const int libHRGE_maxScalingTriggers = 1000;
 const int libHRGE_affixTypeBoon     = 1;
 const int libHRGE_affixTypeCurse    = 2;
 
+const int libHRGE_activeReducedWeightThreshhold = 6;
+
 // ============================================================
 // Rarity IDs
 // ============================================================
@@ -287,6 +289,10 @@ const int libHRGE_ownedAffixesCooldownOffsetX = 0;
 const int libHRGE_ownedAffixesCooldownOffsetY = 0;
 const int libHRGE_ownedAffixesAffixWidth = 136;
 const int libHRGE_ownedAffixesAffixHeight = 150;
+const int libHRGE_ownedAffixesToggleButtonWidth = 80;
+const int libHRGE_ownedAffixesToggleButtonHeight = 80;
+const int libHRGE_ownedAffixesToggleButtonOffsetX = 40;
+const int libHRGE_ownedAffixesToggleButtonOffsetY = 35;
 const int libHRGE_optionsCogButtonWidth = 94;
 const int libHRGE_optionsCogButtonHeight = 94;
 const int libHRGE_optionsCogButtonOffsetX = 250;
@@ -477,6 +483,8 @@ const string libHRGE_affixUserCustomValue           = "CustomValue";
 const string libHRGE_affixUserBanned                = "Banned";
 const string libHRGE_affixUserScaling               = "Scaling";
 const string libHRGE_affixUserScalingCount          = "ScalingCount";
+const string libHRGE_affixUserActive                = "Active";
+const string libHRGE_affixUserActiveDisabled        = "ActiveDisabled";
 
 const int libHRGE_affixUserTypeBoon  = 0;
 const int libHRGE_affixUserTypeCurse = 1;
@@ -621,6 +629,7 @@ struct libHRGE_DialogOwnedAffixesItem {
     int iconOverlay;
     int nameLabel;
     int cooldownLabel;
+    int toggleButton;
 };
 
 struct libHRGE_DialogOwnedAffixes {
@@ -805,6 +814,8 @@ int libHRGE_scalingIndex;
 
 bool libHRGE_pressingALT;
 
+int libHRGE_numOfActiveAbilBoons;
+
 bool libHRGE_mapInit = false;
 
 // ============================================================
@@ -822,6 +833,7 @@ int libHRGE_lastRegisteredAchievement;
 int libHRGE_playerSelectedHero; // The player's Hero index that was loaded from the Bank.
 
 string[libCore_gv_bALMaxPlayers + 1][libHRGE_maxSyncBehaviors] libHRGE_syncBehaviors;
+bool[libCore_gv_bALMaxPlayers + 1][libHRGE_maxSyncBehaviors] libHRGE_syncBehaviorsDisabled;
 int[libCore_gv_bALMaxPlayers + 1] libHRGE_syncBehaviorIndex;
 
 bool[libCore_gv_bALMaxPlayers + 1][libCore_gv_talents_MaxTiers_C + 1] libHRGE_allTalentsSelected;
@@ -939,6 +951,7 @@ trigger libHRGE_NovaHoloCloneTrigger;
 trigger libHRGE_GeneralUnitCreatedTrigger;
 trigger libHRGE_GeneralUnitChangeOwnerTrigger;
 trigger libHRGE_ScalingTrigger;
+trigger libHRGE_OwnedAffixesToggleTrigger;
 
 // ============================================================
 // DEBUG
@@ -1058,6 +1071,9 @@ void libHRGE_UpdateAffixSelectionDialog();
 void libHRGE_ShowAffixSelectionDialogItem(int index, bool show);
 void libHRGE_ShowAffixSelectionDialog(bool show); // Show dialog for affix selection.
 void libHRGE_SortOwnedAffixes();
+void libHRGE_ToggleAffixActiveAbility(string instance);
+void libHRGE_UpdateAffixActiveAbilities();
+void libHRGE_OwnedAffixesToggleButtonClicked_Init();
 void libHRGE_CreateOwnedAffixesDialogItem(int index);
 void libHRGE_CreateOwnedAffixesDialog();
 void libHRGE_UpdateOwnedAffixesDialogItem(int slotIndex, int pageStart, int pageAffixes, int totalRows);
@@ -1102,8 +1118,9 @@ void libHRGE_SendActorMessageToPlayer(int player, string actorMessage);
 void libHRGE_SetPlayerPropertyFixed (int player, int inProp, fixed value, bool applyToAllUnits);
 void libHRGE_AddUnitPropertyFixed (unit unitVar, int inProp, fixed value);
 void libHRGE_AddPlayerPropertyFixed (int player, int inProp, fixed value, bool applyToAllUnits);
-bool libHRGE_PlayerHasAffixBehavior(int player, string behavior);
+bool libHRGE_PlayerHasSyncBehavior(int player, string behavior);
 void libHRGE_AddSyncBehavior(int player, string behavior);
+void libHRGE_EnableSyncBehavior(int player, string behavior, bool enabled);
 void libHRGE_AddUnitBehavior(unit targetUnit, string behavior, unit casterUnit, int stacks, bool sync);
 void libHRGE_AddPlayerBehaviorWithExclusionAndSync (int player, string behavior, int stacks, bool applyToAllUnits, string excludeUnit, bool sync);
 void libHRGE_AddPlayerBehaviorWithExclusion (int player, string behavior, int stacks, bool applyToAllUnits, string excludeUnit);
@@ -1271,6 +1288,9 @@ timer libHRGE_GetCurrentAffixTimer();
 timer libHRGE_GetAffixPrimaryTimer(string instance);
 bool libHRGE_AffixCooldownReady(string instance);
 bool libHRGE_AffixIsQuest(string instance);
+bool libHRGE_AffixIsActiveAbility(string instance);
+bool libHRGE_AffixActiveIsDisabled(string instance);
+void libHRGE_SetAffixActiveDisabled(string instance, bool disabled);
 bool libHRGE_AffixQuestDone(string instance);
 void libHRGE_SetAffixQuestDone(string instance, bool quest);
 fixed libHRGE_GetAffixQuestProgress(string instance);

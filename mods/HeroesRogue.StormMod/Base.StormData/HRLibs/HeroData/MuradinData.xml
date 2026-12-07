@@ -130,7 +130,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Duration value="0.75" />
   </CBehaviorBuff>
   
-  <CAccumulatorToken id="MuradinDwarfTossAccumulator" parent="BaseAccumulator">
+  <CAccumulatorToken id="MuradinDwarfTossAccumulator" parent="BaseTokenAccumulator">
     <SourceEffect value="MuradinDwarfTossDamage" />
     <ApplicationRule value="Add" />
     <TokenId value="MuradinDwarfTossTokenCounter" />

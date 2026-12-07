@@ -25,6 +25,12 @@
         <Fields Id="Icon" Type="String">
             <Flags index="Modifiable" value="1" />
         </Fields>
+        <Fields Id="Active" Type="Int">
+            <Flags index="Modifiable" value="1" />
+        </Fields>
+        <Fields Id="ActiveDisabled" Type="Int">
+            <Flags index="Modifiable" value="1" />
+        </Fields>
         <Fields Id="LevelMin" Type="Int">
             <Flags index="Modifiable" value="1" />
         </Fields>
@@ -215,6 +221,9 @@
             <String String="Common">
                 <Field Id="Rarity" />
             </String>
+            <Int Int="0">
+                <Field Id="Active" />
+            </Int>
             <Int Int="0">
                 <Field Id="LevelMin" />
             </Int>
@@ -2551,6 +2560,9 @@
             <String String="Epic">
                 <Field Id="Rarity" />
             </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
             <String String="Abil/AffixGladiatorsMedallion">
                 <Field Id="CooldownLink" />
             </String>
@@ -12381,6 +12393,12 @@
             <Int Int="1">
                 <Field Id="TriggerCount" />
             </Int>
+            <String String="YrelConsecrationTokenCounter 0.33">
+                <Field Id="QuestRetain" />
+            </String>
+            <Int Int="1">
+                <Field Id="QuestRetainCount" />
+            </Int>
             <String String="1 Flat Set Effect,YrelConsecrationSet,Chance 1">
                 <Field Id="CatalogModification" />
             </String>
@@ -12389,6 +12407,303 @@
             </String>
             <Int Int="2">
                 <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelMinorGiftoftheNaaru">
+            <String String="Assets/Textures/storm_ui_icon_yrel_divine_purpose.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelDivinePurposeGiftOfTheNaaru">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelDivinePurposeMinorGiftOfTheNaaruSearchArea,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelHeavySwipe">
+            <String String="Assets/Textures/storm_ui_icon_yrel_righteous_hammer.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,YrelRighteousHammerStun,Duration 0.25">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="BoltoftheStorm">
+            <String String="Assets/Textures/storm_ui_icon_talent_boltofthestorm.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/FlashoftheStorms">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentFlashoftheStorms">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 GenericBoltOfTheStormItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="HardenedShield">
+            <String String="Assets/Textures/storm_ui_icon_talent_hardenedshield.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/HardenedShield">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentHardenedShield">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 HardenedShieldItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="IceBlock">
+            <String String="Assets/Textures/storm_ui_icon_talent_iceblock.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/TalentBucketIceBlock">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentIceBlock">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 IceBlockItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ImposingPresence">
+            <String String="Assets/Textures/storm_ui_icon_talent_imposingpresence.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/TalentImposingPresence">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentImposingPresence">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 ImposingPresenceItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <String String="1 TalentImposingPresenceCarry">
+                <Field Id="BehaviorsAdd" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Rewind">
+            <String String="Assets/Textures/storm_ui_icon_talent_rewind.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/TalentRewind">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentRewind">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 GenericRewindItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Envenom">
+            <String String="Assets/Textures/storm_ui_icon_talent_envenom.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/Envenom">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentEnvenom">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 EnvenomItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Stoneskin">
+            <String String="Assets/Textures/storm_ui_icon_talent_stoneskin.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/TalentStoneskin">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentStoneskin">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 GenericStoneskinItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ShrinkRay">
+            <String String="Assets/Textures/storm_ui_icon_talent_shrinkray.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/ShrinkRay">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentShrinkRay">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 AffixShrinkRay">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ScoutingDrone">
+            <String String="Assets/Textures/storm_ui_icon_talent_scoutingdrone.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/ScoutingDrone">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="GenericTalentScoutingDrone">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 AffixScoutingDrone">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Sprint">
+            <String String="Assets/Textures/storm_ui_icon_talent_sprint.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/AffixSprint">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="1 AffixSprintCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
             </Int>
         </Instances>
     </CUser>

@@ -381,6 +381,10 @@ Button/Name/DoNothing=Do Nothing
 Button/SimpleDisplayText/DoNothing=Does nothing.
 Button/Tooltip/DoNothing=Does nothing.
 Button/Tooltip/AffixShowTooltip=<n/><n/><c val="#TooltipNumbers">Hold (<c val="00FFFF">Alt</c>) for more information</c>
+Button/Tooltip/ToggleActiveOn=<c val="dd5588">Active</c> ability: <c val="#TooltipGreen">ON</c><n/>Click to toggle ability.
+Button/Tooltip/ToggleActiveOff=<c val="dd5588">Active</c> ability: <c val="#TooltipRed">OFF</c><n/>Click to toggle ability.
+Button/Name/ToggleActiveTextOn=+
+Button/Name/ToggleActiveTextOff=-
 
 Affix/Quest=<img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C" width="20" height="22"/>
 
@@ -1702,7 +1706,7 @@ Affix/SimpleDisplayText/FriendlyReinforcements=Increases amount of spawned Minio
 Affix/Tooltip/Append/FriendlyReinforcements=
 
 Affix/Name/ManaRegenerator=Mana Regenerator
-Affix/Tooltip/ManaRegenerator=<c val="#TooltipGreen">+100%</c> Mana Regeneration for AI Teammates.
+Affix/Tooltip/ManaRegenerator=<c val="#TooltipGreen">+150%</c> Mana Regeneration for AI Teammates.
 Affix/SimpleDisplayText/ManaRegenerator=Increases Mana regeneration of AI teammates.
 Affix/Tooltip/Append/ManaRegenerator=
 
@@ -2146,7 +2150,7 @@ Affix/SimpleDisplayText/Weaken=Reduces starting Health of enemy Minions.
 Affix/Tooltip/Append/Weaken=<n/><n/>Current Total: <c val="#TooltipGreen">-<d ref="$GalaxyVar:libHRGE_WeakenCurrentModifier$*100" precision="0" />%</c> Starting Health
 
 Affix/Name/YrelAvengingStomp=Avenging Stomp
-Affix/Tooltip/YrelAvengingStomp=Avenging Wrath empowered by Divine Purpose grants a free empowered Avenging Wrath charge within <c val="#TooltipNumbers"><d ref="Behavior,YrelAvengingStompFreeCast,Duration" /></c> seconds.<n/><n/><img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C" width="20" height="22"/><c val="#TooltipQuest">Repeatable Quest: </c>Hitting enemy Heroes with Avenging Wrath increases its damage by <c val="#TooltipNumbers"><d ref="Accumulator,YrelAvengingStompAccumulator,Scale" /></c>.<n/><n/><c val="#TooltipQuest">Reward (50 Stacks):</c><n/><c val="#TooltipGreen">+25%</c> Avenging Wrath Impact Radius<n/>Become Unstoppable during Avenging Wrath's jump.<n/><n/><c val="#TooltipQuest">Mythic Reward (150 Stacks):</c> Avenging Wrath empowered by Divine Purpose triggers an empowered Vindication upon impact.<n/><n/>Retain <c val="#TooltipNumbers">33%</c> of Quest progress after winning the game.
+Affix/Tooltip/YrelAvengingStomp=Avenging Wrath empowered by Divine Purpose grants a free empowered Avenging Wrath charge within <c val="#TooltipNumbers"><d ref="Behavior,YrelAvengingStompFreeCast,Duration" /></c> seconds.<n/><n/><img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C" width="20" height="22"/><c val="#TooltipQuest">Repeatable Quest: </c>Hitting enemy Heroes with Avenging Wrath increases its damage by <c val="#TooltipNumbers"><d ref="Accumulator,YrelAvengingStompAccumulator,Scale" /></c>.<n/><n/><c val="#TooltipQuest">Reward (40 Stacks):</c><n/><c val="#TooltipGreen">+25%</c> Avenging Wrath Impact Radius<n/>Become Unstoppable during Avenging Wrath's jump.<n/><n/><c val="#TooltipQuest">Reward (80 Stacks):</c> Avenging Wrath empowered by Divine Purpose pulls enemies to its center and Stuns for <c val="#TooltipNumbers">0.5</c> seconds.<n/><n/><c val="#TooltipQuest">Mythic Reward (150 Stacks):</c> Avenging Wrath empowered by Divine Purpose triggers an empowered Vindication upon impact.<n/><n/>Retain <c val="#TooltipNumbers">33%</c> of Quest progress after winning the game.
 Affix/SimpleDisplayText/YrelAvengingStomp=<c val="#TooltipQuest">Quest: </c>Hitting Heroes with Avenging Wrath increases its damage.
 Affix/Tooltip/Append/YrelAvengingStomp=
 Button/Name/YrelAvengingStomp=Avenging Stomp
@@ -2161,11 +2165,75 @@ Button/Tooltip/YrelHammerofLight=<c val="#TooltipQuest">Bonus Righteous Hammer D
 Button/Tooltip/YrelHammerofLightAppender=<c val="#TooltipQuest">Bonus Basic Attack Damage: <c val="#TooltipNumbers"><d ref="$BehaviorTokenCount:YrelHammerofLightTokenCounter$*(Accumulator,YrelHammerofLightAADamageAccumulator,Scale)" precision="0"/></c>
 
 Affix/Name/YrelConsecration=Consecration
-Affix/Tooltip/YrelConsecration=Vindication empowered by Divine Purpose consecrates the land beneath Yrel, dealing <c val="#TooltipNumbers"><d ref="Effect,YrelConsecrationDamage,Amount*12" player="1" precision="0" /></c> damage over <c val="#TooltipNumbers">6</c> seconds to enemies who enter the area.<n/><n/><img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C" width="20" height="22"/><c val="#TooltipQuest">Repeatable Quest: </c>Damage enemy Heroes with Consecration to increase its periodic damage by <c val="#TooltipNumbers"><d ref="Accumulator,YrelConsecrationAccumulator,Scale" precision="2" /></c>.<n/><n/><c val="#TooltipQuest">Reward (100 Stacks):</c> Consecration Slows enemies by <c val="#TooltipNumbers">15%</c> and heals Yrel for <c val="#TooltipNumbers">10%</c> of the damage dealt, increased to <c val="#TooltipNumbers">75%</c> against Heroes.<n/><n/><c val="#TooltipQuest">Reward (250 Stacks):</c> Gain <c val="#TooltipNumbers">Light of Karabor</c> and <c val="#TooltipNumbers">Aldor Peacekeeper</c> and apply their effects to Consecration.<n/><n/><c val="#TooltipQuest">Mythic Reward (500 Stacks):</c> Enemies that stay within Consecration's area for at least <c val="#TooltipNumbers">2.5</c> seconds are Rooted for <c val="#TooltipNumbers">2</c> seconds. This effect has a <c val="#TooltipNumbers">6</c> second cooldown per target.<n/><n/>Retain <c val="#TooltipNumbers">33%</c> of Quest progress after winning the game.
-Affix/SimpleDisplayText/YrelConsecration=<c val="#TooltipQuest">Quest: </c>Damage enemy Heroes with Consecration to increase its periodic damaged.
+Affix/Tooltip/YrelConsecration=Vindication empowered by Divine Purpose consecrates the land beneath Yrel, dealing <c val="#TooltipNumbers"><d ref="Effect,YrelConsecrationDamage,Amount*12" player="1" precision="0" /></c> damage over <c val="#TooltipNumbers">6</c> seconds to enemies who enter the area.<n/><n/><img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C" width="20" height="22"/><c val="#TooltipQuest">Repeatable Quest: </c>Damage enemy Heroes with Consecration to increase its periodic damage by <c val="#TooltipNumbers"><d ref="Accumulator,YrelConsecrationAccumulator,Scale" precision="2" /></c>.<n/><n/><c val="#TooltipQuest">Reward (100 Stacks):</c> Consecration Slows enemies by <c val="#TooltipNumbers">15%</c> and heals Yrel for <c val="#TooltipNumbers">10%</c> of the damage dealt, increased to <c val="#TooltipNumbers">50%</c> against Heroes.<n/><n/><c val="#TooltipQuest">Reward (250 Stacks):</c> Gain <c val="#TooltipNumbers">Light of Karabor</c> and <c val="#TooltipNumbers">Aldor Peacekeeper</c> and apply their effects to Consecration.<n/><n/><c val="#TooltipQuest">Mythic Reward (500 Stacks):</c> Enemies that stay within Consecration's area for at least <c val="#TooltipNumbers">2.5</c> seconds are Rooted for <c val="#TooltipNumbers">2</c> seconds. This effect has a <c val="#TooltipNumbers">6</c> second cooldown per target.<n/><n/>Retain <c val="#TooltipNumbers">33%</c> of Quest progress after winning the game.
+Affix/SimpleDisplayText/YrelConsecration=<c val="#TooltipQuest">Quest: </c>Damage enemy Heroes with Consecration to increase its periodic damage.
 Affix/Tooltip/Append/YrelConsecration=
 Button/Name/YrelConsecration=Consecration
 Button/Tooltip/YrelConsecration=<c val="#TooltipQuest">Bonus Consecration Periodic Damage: <c val="#TooltipNumbers"><d ref="$BehaviorTokenCount:YrelConsecrationTokenCounter$*(Accumulator,YrelConsecrationAccumulator,Scale)" precision="0"/></c>
+
+Affix/Name/YrelMinorGiftoftheNaaru=Minor Gift of the Naaru
+Affix/Tooltip/YrelMinorGiftoftheNaaru=Gain <c val="#TooltipNumbers">Gift of the Naaru</c>.<n/><n/>Gift of the Naaru additionally heals the <c val="#TooltipNumbers">3</c> nearest lowest Health allied Minions, Mercenaries, and Summons.
+Affix/SimpleDisplayText/YrelMinorGiftoftheNaaru=Gain Gift of the Naaru and heal non-Heroes.
+Affix/Tooltip/Append/YrelMinorGiftoftheNaaru=
+
+Affix/Name/YrelHeavySwipe=Heavy Swipe
+Affix/Tooltip/YrelHeavySwipe=<c val="#TooltipGreen">+0.25s</c> Righteous Hammer Stun Duration
+Affix/SimpleDisplayText/YrelHeavySwipe=Increases Righteous Hammer's Stun duration.
+Affix/Tooltip/Append/YrelHeavySwipe=
+
+Affix/Name/BoltoftheStorm=Bolt of the Storm
+Affix/Tooltip/BoltoftheStorm=<c val="#TooltipNumbers">Cooldown: 70 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to teleport to a nearby location.
+Affix/SimpleDisplayText/BoltoftheStorm=<c val="dd5588">Active:</c> Activate to teleport to a nearby location.
+Affix/Tooltip/Append/BoltoftheStorm=
+
+Affix/Name/HardenedShield=Hardened Shield
+Affix/Tooltip/HardenedShield=<c val="#TooltipNumbers">Cooldown: 60 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to gain <c val="#TooltipNumbers">75</c> Armor for <c val="#TooltipNumbers">4</c> seconds, taking <c val="#TooltipNumbers">75%</c> less damage.
+Affix/SimpleDisplayText/HardenedShield=<c val="dd5588">Active:</c> Activate to gain Armor.
+Affix/Tooltip/Append/HardenedShield=
+
+Affix/Name/IceBlock=Ice Block
+Affix/Tooltip/IceBlock=<c val="#TooltipNumbers">Cooldown: 60 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to place yourself in Stasis and gain Invulnerability for <c val="#TooltipNumbers">3</c> seconds.
+Affix/SimpleDisplayText/IceBlock=<c val="dd5588">Active:</c> Activate to place yourself in Stasis and gain Invulnerability.
+Affix/Tooltip/Append/IceBlock=
+
+Affix/Name/ImposingPresence=Imposing Presence
+Affix/Tooltip/ImposingPresence=<c val="#TooltipNumbers">Cooldown: 20 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to slow the Attack Speed by <c val="#TooltipNumbers">50%</c> and Movement Speed by <c val="#TooltipNumbers">20%</c> of nearby Heroes and Summons for <c val="#TooltipNumbers">2.5</c> seconds.<n/><n/><c val="#AbilityPassive">Passive:</c> Heroes and Summons that attack your Hero have their Attack Speed slowed by <c val="#TooltipNumbers">20%</c> for <c val="#TooltipNumbers">2.5</c> seconds.
+Affix/SimpleDisplayText/ImposingPresence=<c val="dd5588">Active:</c> Activate to slow the Attack Speed and Movement Speed of nearby enemies.
+Affix/Tooltip/Append/ImposingPresence=
+
+Affix/Name/Rewind=Rewind
+Affix/Tooltip/Rewind=<c val="#TooltipNumbers">Cooldown: 60 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to reset the cooldowns of your Basic Abilities.
+Affix/SimpleDisplayText/Rewind=<c val="dd5588">Active:</c> Activate to reset the cooldowns of your Basic Abilities.
+Affix/Tooltip/Append/Rewind=
+
+Affix/Name/Envenom=Envenom
+Affix/Tooltip/Envenom=<c val="#TooltipNumbers">Cooldown: 60 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to poison an enemy Hero, dealing <c val="#TooltipNumbers"><d ref="Effect,EnvenomDamage,Amount*11" precision="0" /></c> damage over <c val="#TooltipNumbers">10</c> seconds.
+Affix/SimpleDisplayText/Envenom=<c val="dd5588">Active:</c> Activate to poison an enemy Hero, dealing damage.
+Affix/Tooltip/Append/Envenom=
+
+Affix/Name/Stoneskin=Stoneskin
+Affix/Tooltip/Stoneskin=<c val="#TooltipNumbers">Cooldown: 60 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to gain <c val="#TooltipNumbers">30%</c> of your maximum Health as a Shield for <c val="#TooltipNumbers">5</c> seconds.
+Affix/SimpleDisplayText/Stoneskin=<c val="dd5588">Active:</c> Activate to gain a Shield.
+Affix/Tooltip/Append/Stoneskin=
+
+Affix/Name/ShrinkRay=Shrink Ray
+Affix/Tooltip/ShrinkRay=<c val="#TooltipNumbers">Cooldown: 60 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to reduce the damage and Movement Speed of the target enemy Hero by <c val="#TooltipNumbers">50%</c> for <c val="#TooltipNumbers">4</c> seconds.
+Affix/SimpleDisplayText/ShrinkRay=<c val="dd5588">Active:</c> Activate to reduce the damage and Movement Speed of an enemy.
+Affix/Tooltip/Append/ShrinkRay=
+
+Affix/Name/ScoutingDrone=Scouting Drone
+Affix/Tooltip/ScoutingDrone=<c val="#TooltipNumbers">Cooldown: 45 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to place a Scouting Drone at the target location, granting vision and revealing a large area around it for <c val="#TooltipNumbers">45</c> seconds. This drone cannot be hidden and is killed by enemies with <c val="#TooltipNumbers">2</c> Basic Attacks.<n/><n/>Stores up to <c val="#TooltipNumbers">2</c> charges.
+Affix/SimpleDisplayText/ScoutingDrone=<c val="dd5588">Active:</c> Activate to place a Scouting Drone granting vision.
+Affix/Tooltip/Append/ScoutingDrone=
+
+Affix/Name/Sprint=Sprint
+Affix/Tooltip/Sprint=<c val="#TooltipNumbers">Cooldown: 60 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to gain <c val="#TooltipNumbers">75%</c> Movement Speed for <c val="#TooltipNumbers">3</c> seconds.
+Affix/SimpleDisplayText/Sprint=<c val="dd5588">Active:</c> Activate to gain Movement Speed.
+Affix/Tooltip/Append/Sprint=
+Abil/Name/AffixSprint=Sprint
+Button/Name/AffixSprint=Sprint
+Button/Tooltip/AffixSprint=Activate to gain <c val="#TooltipNumbers">75%</c> Movement Speed for <c val="#TooltipNumbers">3</c> seconds.
+Button/SimpleDisplayText/AffixSprint=Activate to gain Movement Speed.
 
 Affix/Name/MoreOptions=More Options
 Affix/Tooltip/MoreOptions=<c val="#TooltipGreen">+1</c> Option when selecting Boons or Curses.<n/><c val="#TooltipGreen">+2</c> Boon and Curse Rerolls.

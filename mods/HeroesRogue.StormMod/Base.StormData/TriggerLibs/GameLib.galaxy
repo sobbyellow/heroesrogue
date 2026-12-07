@@ -16440,7 +16440,7 @@ bool libGame_gt_RunAnimations_Func (bool testConds, bool runActions) {
 
         }
     }
-    libNtve_gf_WaitForTimer(libGame_gv_openTheGatesTimer, 13.0, false);
+    libNtve_gf_WaitForTimer(libGame_gv_openTheGatesTimer, 11.0, false);
     auto24B93EDA_ae = libGame_gv_townTownCount;
     lv_town = 1;
     for ( ; ( (auto24B93EDA_ai >= 0 && lv_town <= auto24B93EDA_ae) || (auto24B93EDA_ai < 0 && lv_town >= auto24B93EDA_ae) ) ; lv_town += auto24B93EDA_ai ) {
@@ -16465,6 +16465,13 @@ bool libGame_gt_RunAnimations_Func (bool testConds, bool runActions) {
             }
 
         }
+    }
+    // Open Hanamura gates
+    if (libCore_gv_mAPMapStringID == "Hanamura") {
+        ActorSend(ActorFromDoodad(DoodadFromId(788782792)), "Signal PlayBuild");
+        ActorSend(ActorFromDoodad(DoodadFromId(198501419)), "Signal PlayBuild");
+        ActorSend(ActorFromDoodad(DoodadFromId(1951309751)), "Signal PlayBuild");
+        ActorSend(ActorFromDoodad(DoodadFromId(627876878)), "Signal PlayBuild");
     }
     return true;
 }

@@ -27,12 +27,50 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CEffectSet>
   <CEffectSet id="YrelAvengingWrathImpactSet">
     <EffectArray value="YrelAvengingStompAddToken" />
+    <EffectArray value="YrelAvengingStompPullStunSet" />
   </CEffectSet>
   <CEffectSet id="YrelAvengingWrathLaunchMissileImpactSet">
     <EffectArray value="YrelAvengingStompVindicationCastSet" />
     <EffectArray value="YrelAvengingStompEmpoweredSet" />
     <EffectArray value="YrelAvengingStompRemoveFreeCastSet" />
   </CEffectSet>
+  
+  <CEffectSet id="YrelAvengingStompPullStunSet">
+    <Chance value="0" />
+    <ValidatorArray value="YrelHasAvengingStompFreeCastUsedOrHasAvengingStompDivinePurpose" />
+    <ValidatorArray value="TargetNotUnstoppable" />
+    <Marker>
+      <MatchFlags index="Id" value="1" />
+    </Marker>
+    <EffectArray value="HeroRemovePushPullDebuffs" />
+    <EffectArray value="HeroRemovePreventsMovement" />
+    <EffectArray value="YrelAvengingStompPullApplyBehavior" />
+    <EffectArray value="YrelAvengingStompPullStunApplyBehavior" />
+  </CEffectSet>
+  <CEffectApplyBehavior id="YrelAvengingStompPullApplyBehavior">
+    <Behavior value="YrelAvengingStompPull" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelAvengingStompPull" parent="PushPullParent">
+    <Duration value="0.1875" />
+    <Period value="0.0625" />
+    <Modification>
+      <MoveSpeedMaximum value="18" />
+      <MoveSpeedMinimum value="18" />
+    </Modification>
+    <InitialEffect value="YrelAvengingStompPullApplyForce" />
+    <PeriodicEffect value="YrelAvengingStompPullApplyForce" />
+  </CBehaviorBuff>
+  <CEffectApplyBehavior id="YrelAvengingStompPullStunApplyBehavior">
+    <Behavior value="YrelAvengingStompPullStun" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelAvengingStompPullStun" parent="StormStun">
+    <Duration value="0.5" />
+  </CBehaviorBuff>
+  <CEffectApplyForce id="YrelAvengingStompPullApplyForce">
+    <WhichLocation Effect="YrelAvengingWrathSearchArea" Value="TargetPoint" />
+    <WhichUnit Effect="YrelAvengingStompPullStunSet" />
+    <Amount value="-1" />
+  </CEffectApplyForce>
   
   <CEffectSet id="YrelAvengingStompVindicationCastSet">
     <Chance value="0" />
@@ -181,7 +219,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <ValidatorArray value="TargetIsHero" />
     <TokenId value="YrelAvengingStompTokenCounter" />
   </CEffectModifyTokenCount>
-  <CAccumulatorToken id="YrelAvengingStompAccumulator" parent="BaseAccumulator">
+  <CAccumulatorToken id="YrelAvengingStompAccumulator" parent="BaseTokenAccumulator">
     <ApplicationRule value="Add" />
     <TokenId value="YrelAvengingStompTokenCounter" />
     <Scale value="3" />
@@ -189,22 +227,32 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CBehaviorTokenCounter id="YrelAvengingStompTokenCounter" parent="StormQuestToken">
     <Face value="YrelAvengingStomp" />
     <Max value="65535" />
-    <ConditionalEvents Compare="GE" CompareValue="50">
+    <ConditionalEvents Compare="GE" CompareValue="40">
       <Event EventId="QuestMilestone" Effect="YrelAvengingStompToken1stMilestoneSet" />
     </ConditionalEvents>
-    <ConditionalEvents Compare="GE" CompareValue="150">
+    <ConditionalEvents Compare="GE" CompareValue="80">
       <Event EventId="QuestMilestone" Effect="YrelAvengingStompToken2ndMilestoneSet" />
+    </ConditionalEvents>
+    <ConditionalEvents Compare="GE" CompareValue="150">
+      <Event EventId="QuestMilestone" Effect="YrelAvengingStompToken3rdMilestoneSet" />
     </ConditionalEvents>
   </CBehaviorTokenCounter>
 
   <CEffectSet id="YrelAvengingStompToken1stMilestoneSet">
-    <EffectArray value="YrelAvengingStompToken1stMilestoneModifyPlayer" />
+    <EffectArray value="YrelAvengingStompUnstoppableModifyPlayer" />
+    <EffectArray value="YrelAvengingStompIncreasedRadiusModifyPlayer" />
   </CEffectSet>
   <CEffectSet id="YrelAvengingStompToken2ndMilestoneSet">
-    <EffectArray value="YrelAvengingStompToken2ndMilestoneModifyPlayer" />
+    <EffectArray value="YrelAvengingStompKnockbackStunModifyPlayer" />
   </CEffectSet>
-  <CEffectModifyPlayer id="YrelAvengingStompToken1stMilestoneModifyPlayer">
+  <CEffectSet id="YrelAvengingStompToken3rdMilestoneSet">
+    <EffectArray value="YrelAvengingStompVindicationModifyPlayer" />
+  </CEffectSet>
+
+  <CEffectModifyPlayer id="YrelAvengingStompUnstoppableModifyPlayer">
     <EffectArray Operation="Set" Reference="Effect,YrelAvengingStompUnstoppableApplyBehavior,Chance" Value="1" />
+  </CEffectModifyPlayer>
+  <CEffectModifyPlayer id="YrelAvengingStompIncreasedRadiusModifyPlayer">
     <EffectArray Operation="Multiply" Reference="Effect,YrelAvengingWrathSearchArea,AreaArray[0].Radius" Value="1.25" />
     <EffectArray Operation="Multiply" Reference="Actor,YrelAvengingWrathImpactGroundFX,Scale" Value="1.25" />
     <EffectArray Operation="Multiply" Reference="Actor,YrelAvengingWrathChannelCursorSplat,Scale" Value="1.25" />
@@ -214,8 +262,13 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <EffectArray Operation="Multiply" Reference="Actor,YrelAvengingWrathForceNotMaxCharge,Radius" Value="1.25" />
     <EffectArray Operation="Multiply" Reference="Actor,YrelAvengingWrathForceMaxCharge,Radius" Value="1.25" />
   </CEffectModifyPlayer>
-  <CEffectModifyPlayer id="YrelAvengingStompToken2ndMilestoneModifyPlayer">
+
+  <CEffectModifyPlayer id="YrelAvengingStompVindicationModifyPlayer">
     <EffectArray Operation="Set" Reference="Effect,YrelAvengingStompVindicationCastSet,Chance" Value="1" />
+  </CEffectModifyPlayer>
+
+  <CEffectModifyPlayer id="YrelAvengingStompKnockbackStunModifyPlayer">
+    <EffectArray Operation="Set" Reference="Effect,YrelAvengingStompPullStunSet,Chance" Value="1" />
   </CEffectModifyPlayer>
 
   <CEffectApplyBehavior id="YrelAvengingStompUnstoppableApplyBehavior">
@@ -260,12 +313,12 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <ValidatorArray value="TargetIsHero" />
     <TokenId value="YrelHammerofLightTokenCounter" />
   </CEffectModifyTokenCount>
-  <CAccumulatorToken id="YrelHammerofLightAccumulator" parent="BaseAccumulator">
+  <CAccumulatorToken id="YrelHammerofLightAccumulator" parent="BaseTokenAccumulator">
     <ApplicationRule value="Add" />
     <TokenId value="YrelHammerofLightTokenCounter" />
     <Scale value="3" />
   </CAccumulatorToken>
-  <CAccumulatorToken id="YrelHammerofLightAADamageAccumulator" parent="BaseAccumulator">
+  <CAccumulatorToken id="YrelHammerofLightAADamageAccumulator" parent="BaseTokenAccumulator">
     <ApplicationRule value="Add" />
     <TokenId value="YrelHammerofLightTokenCounter" />
     <Scale value="1" />
@@ -425,6 +478,22 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <TokenId value="YrelHammerofLightTokenCounter" />
   </CValidatorUnitCompareTokenCount>
 
+  <CEffectSet id="YrelDivinePurposeInitialSet">
+    <EffectArray value="YrelDivinePurposeMinorGiftOfTheNaaruSearchArea" />
+  </CEffectSet>
+
+  <CEffectEnumArea id="YrelDivinePurposeMinorGiftOfTheNaaruSearchArea">
+    <Chance value="0" />
+    <SearchFilters value="-;Heroic,Self,Neutral,Enemy,Structure,ImmuneToFriendlyAbilities,Missile,Item,Stasis,Dead,Hidden" />
+    <TargetSorts>
+      <SortArray value="TSLifeFraction" />
+      <SortArray value="TSDistance" />
+    </TargetSorts>
+    <AreaArray MaxCount="3" Effect="YrelDivinePurposeGiftOfTheNaaruCreateHealer">
+      <Radius value="8" />
+    </AreaArray>
+  </CEffectEnumArea>
+
   <CActorRange id="YrelHammerofLightRange">
     <Flags index="SuppressSaveLoad" value="1" />
     <Icon value="Assets\Textures\Blank.dds" />
@@ -465,7 +534,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <ValidatorArray value="TargetIsHero" />
     <TokenId value="YrelConsecrationTokenCounter" />
   </CEffectModifyTokenCount>
-  <CAccumulatorToken id="YrelConsecrationAccumulator" parent="BaseAccumulator">
+  <CAccumulatorToken id="YrelConsecrationAccumulator" parent="BaseTokenAccumulator">
     <ApplicationRule value="Add" />
     <TokenId value="YrelConsecrationTokenCounter" />
     <Scale value="0.2" />
@@ -518,7 +587,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
 
   <CEffectModifyPlayer id="YrelConsecrationLeechModifyPlayer">
     <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechFraction[Life]" Value="0.1" />
-    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechFlatModifierArray[0].Modifier" Value="0.65" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechFlatModifierArray[0].Modifier" Value="0.4" />
   </CEffectModifyPlayer>
 
   <CEffectModifyPlayer id="YrelConsecrationSlowModifyPlayer">
@@ -561,10 +630,18 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <RevealFlags index="Unfog" value="1" />
   </CEffectCreatePersistent>
   <CEffectSet id="YrelConsecrationPersistentSet">
+    <EffectArray value="YrelConsecrationLightOfKaraborSearch" />
+    <EffectArray value="YrelConsecrationLightOfKaraborSwitch" />
     <EffectArray value="YrelConsecrationSearch" />
     <EffectArray value="YrelConsecrationLightOfKaraborTokenReset" />
   </CEffectSet>
 
+  <CEffectEnumArea id="YrelConsecrationLightOfKaraborSearch">
+    <SearchFilters value="-;Player,Ally,Neutral,ImmuneToAOE,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
+    <AreaArray Effect="YrelConsecrationLightOfKaraborTokenAdd">
+      <Radius value="4" />
+    </AreaArray>
+  </CEffectEnumArea>
   <CEffectEnumArea id="YrelConsecrationSearch">
     <SearchFilters value="-;Player,Ally,Neutral,ImmuneToAOE,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
     <AreaArray Effect="YrelConsecrationImpactSet">
@@ -573,8 +650,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CEffectEnumArea>
 
   <CEffectSet id="YrelConsecrationImpactSet">
-    <EffectArray value="YrelConsecrationLightOfKaraborTokenAdd" />
-    <EffectArray value="YrelConsecrationLightOfKaraborSwitch" />
     <EffectArray value="YrelConsecrationAddToken" />
     <EffectArray value="YrelConsecrationDamage" />
     <EffectArray value="YrelConsecrationSlowApplyBehavior" />
@@ -605,7 +680,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <TokenId value="YrelConsecrationLightOfKaraborTokenCounter" />
   </CEffectModifyTokenCount>
   <CEffectModifyTokenCount id="YrelConsecrationLightOfKaraborTokenReset" parent="BaseEffectModifyTokenCount">
-    <ValidatorArray value="TargetIsHero" />
     <Chance value="0" />
     <TokenId value="YrelConsecrationLightOfKaraborTokenCounter" />
     <Operation value="Set" />
@@ -628,11 +702,11 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CEffectModifyPlayer>
   <CEffectModifyPlayer id="YrelConsecrationLightOfKarabor1TokensModifyPlayer">
     <WhichPlayer Value="Caster" />
-    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechMultiplicativeModifierArray[0].Modifier" Value="0.4" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechMultiplicativeModifierArray[0].Modifier" Value="0.35" />
   </CEffectModifyPlayer>
   <CEffectModifyPlayer id="YrelConsecrationLightOfKarabor2TokensModifyPlayer">
     <WhichPlayer Value="Caster" />
-    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechMultiplicativeModifierArray[0].Modifier" Value="0.8" />
+    <EffectArray Operation="Set" Reference="Effect,YrelConsecrationDamage,LeechMultiplicativeModifierArray[0].Modifier" Value="0.7" />
   </CEffectModifyPlayer>
   <CValidatorUnitCompareTokenCount id="YrelCasterHas1ConsecrationLightOfKaraborTokens">
     <WhichUnit Value="Caster" />

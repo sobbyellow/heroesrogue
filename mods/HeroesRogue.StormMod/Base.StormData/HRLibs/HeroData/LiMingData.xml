@@ -556,7 +556,8 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     </ArmorModification>
   </CBehaviorBuff>
 
-  <CAccumulatorToken id="LiMingCriticalPowerAccumulator" parent="BaseAccumulator">
+  <CAccumulatorToken id="LiMingCriticalPowerAccumulator" parent="BaseTokenAccumulator">
+    <MaxAccumulation value="100000" />
     <ApplicationRule value="Add" />
     <TokenId value="LiMingCriticalPowerTokenCounter" />
     <Scale value="0.015" />

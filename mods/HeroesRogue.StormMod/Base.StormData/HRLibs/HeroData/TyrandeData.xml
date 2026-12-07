@@ -140,13 +140,13 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <TokenId value="TyrandeSentinelShotDamageTokenCounter" />
   </CEffectModifyTokenCount>
   
-  <CAccumulatorToken id="TyrandeSentinelShotDamageAccumulator" parent="BaseAccumulator">
+  <CAccumulatorToken id="TyrandeSentinelShotDamageAccumulator" parent="BaseTokenAccumulator">
     <SourceEffect value="SentinelShotDamage" />
     <ApplicationRule value="Add" />
     <TokenId value="TyrandeSentinelShotDamageTokenCounter" />
     <Scale value="0.05" />
   </CAccumulatorToken>
-  <CAccumulatorToken id="TyrandeTheMarkAccumulator" parent="BaseAccumulator">
+  <CAccumulatorToken id="TyrandeTheMarkAccumulator" parent="BaseTokenAccumulator">
     <SourceEffect value="TyrandeHeroWeaponDamage" />
     <ApplicationRule value="Add" />
     <TokenId value="TyrandeTheMarkTokenCounter" />

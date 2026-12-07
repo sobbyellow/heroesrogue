@@ -258,9 +258,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
       <UnifiedMoveSpeedFactor value="0.5" />
     </Modification>
   </CBehaviorBuff>
-  <CBehaviorAbility id="AffixGladiatorsMedallion">
-    <Buttons Face="AffixGladiatorsMedallion" Type="AbilCmd" AbilCmd="AffixGladiatorsMedallion,Execute" />
-  </CBehaviorAbility>
   <CBehaviorBuff id="AffixChainedDownBehavior" parent="CarryBehaviorParent">
     <MaxStackCount value="4" />
   </CBehaviorBuff>
@@ -1367,7 +1364,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CBehaviorBuff id="AffixManaRegeneratorCarry" parent="CarryBehaviorParent">
     <DisableValidatorArray value="TargetIsManaUser" />
     <Modification>
-      <VitalRegenMultiplier index="Energy" value="1" />
+      <VitalRegenMultiplier index="Energy" value="1.5" />
     </Modification>
   </CBehaviorBuff>
   
@@ -1389,6 +1386,31 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Period value="0.5" />
     <InitialEffect value="AffixSlowWalkEffectSet" />
     <PeriodicEffect value="AffixSlowWalkEffectSet" />
+  </CBehaviorBuff>
+  
+  <CBehaviorAbility id="AffixGladiatorsMedallion">
+    <Buttons Face="AffixGladiatorsMedallion" Type="AbilCmd" AbilCmd="AffixGladiatorsMedallion,Execute" />
+  </CBehaviorAbility>
+  
+  <CBehaviorAbility id="AffixShrinkRay">
+    <Buttons Face="GenericShrinkRayTalent" Type="AbilCmd" AbilCmd="TalentBucketShrinkRay,Execute" />
+  </CBehaviorAbility>
+  
+  <CBehaviorAbility id="AffixScoutingDrone">
+    <Buttons Face="GenericScoutingDrone" Type="AbilCmd" AbilCmd="TalentScoutingDrone,Execute" />
+  </CBehaviorAbility>
+  
+  <CBehaviorAbility id="AffixSprintCarry">
+    <Buttons Face="AffixSprint" Type="AbilCmd" AbilCmd="AffixSprint,Execute" />
+  </CBehaviorAbility>
+
+  <CBehaviorBuff id="AffixSprint" parent="StormSprint">
+    <InfoIcon value="Assets\Textures\storm_ui_icon_talent_sprint.dds" />
+    <BuffFlags index="UpdateDurationWhileDisabled" value="1" />
+    <Duration value="3" />
+    <Modification>
+      <UnifiedMoveSpeedFactor value="0.75" />
+    </Modification>
   </CBehaviorBuff>
 
 </Catalog>
