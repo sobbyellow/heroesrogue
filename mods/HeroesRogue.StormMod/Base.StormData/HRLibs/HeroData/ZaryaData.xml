@@ -8,4 +8,24 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     </Modification>
   </CBehaviorBuff>
 
+  <CEffectCreateHealer id="ZaryaUnyieldingDefenderCreateHealer">
+    <Chance value="0" />
+    <RechargeVital value="Energy" />
+    <RechargeVitalFraction value="1" />
+  </CEffectCreateHealer>
+  <CEffectModifyUnit id="ZaryaUnyieldingDefenderParticleGrenadeModifyUnit">
+    <Chance value="0" />
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="ZaryaParticleGrenade,Execute" ChargeCountUse="-4" CooldownOperation="Set" />
+  </CEffectModifyUnit>
+  
+  <CAbilEffectInstant id="ZaryaUnyieldingDefender">
+    <Effect value="ZaryaUnyieldingDefenderSet" />
+  </CAbilEffectInstant>
+  <CEffectSet id="ZaryaUnyieldingDefenderSet">
+    <EffectArray value="ZaryaUnyieldingDefenderModifyUnit" />
+    <EffectArray value="ZaryaUnyieldingDefenderParticleGrenadeModifyUnit" />
+    <EffectArray value="ZaryaUnyieldingDefenderCreateHealer" />
+  </CEffectSet>
+
 </Catalog>

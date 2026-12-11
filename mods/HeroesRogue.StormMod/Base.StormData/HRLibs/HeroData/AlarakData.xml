@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+  
+  <CEffectSet id="AlarakLastLaughTeleportSet">
+    <EffectArray value="AlarakManicLaughApplyBehavior" />
+  </CEffectSet>
+  
+  <CEffectApplyBehavior id="AlarakManicLaughApplyBehavior">
+    <Chance value="0" />
+    <WhichUnit Value="Caster" />
+    <Behavior value="AlarakManicLaughBehavior" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="AlarakManicLaughBehavior">
+    <Duration value="4" />
+    <Modification>
+      <UnifiedMoveSpeedFactor value="0.2" />
+    </Modification>
+  </CBehaviorBuff>
+
+</Catalog>

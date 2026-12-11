@@ -845,7 +845,7 @@ text libHRGE_GetExtendedAffixTooltip(string instance, bool onlyShowWithAlt, bool
     bool showAltTooltip = false;
 
     // Total stacking values
-    if (((count > 0 && max != 1) || (count > 0 && libHRGE_AffixAlwaysAppendTooltip(instance))) && stackingValues) {
+    if (((count > 0 && max != 1) || libHRGE_AffixAlwaysAppendTooltip(instance)) && stackingValues) {
         if (libHRGE_pressingALT) {
             stackingTooltip += StringExternal("Affix/Tooltip/Append/" + instance);
         } else {
@@ -1821,10 +1821,10 @@ void libHRGE_UpdateAffixActiveAbilities() {
     int i;
     string instance;
     bool disabled;
-    unit playerUnit = libHRGE_GetPlayerHeroUnit(libHRGE_player);
     string behavior;
     string[7] actives;
     int activesIndex;
+    
     for (i = 1; i <= libHRGE_registeredAffixes; i += 1) {
         instance = libHRGE_GetAffixInstance(i);
         if (libHRGE_AffixIsActiveAbility(instance) && libHRGE_GetAffixCount(instance) > 0) {
@@ -1840,13 +1840,13 @@ void libHRGE_UpdateAffixActiveAbilities() {
                     actives[activesIndex] = behavior;
                 }
             }
-            if (UnitHasBehavior2(playerUnit, behavior)) {
-                UnitBehaviorRemove(playerUnit, behavior, 1);
+            if (libHRGE_PlayerHasBehavior(libHRGE_player, behavior)) {
+                libHRGE_RemovePlayerBehavior(libHRGE_player, behavior, 1, true);
             }
         }
     }
     for (i = 1; i <= activesIndex; i += 1) {
-        UnitBehaviorAdd(playerUnit, actives[i], playerUnit, 1);
+        libHRGE_AddPlayerBehavior(libHRGE_player, actives[i], 1, true);
     }
 }
 
@@ -1964,7 +1964,9 @@ void libHRGE_UpdateOwnedAffixesDialogItem(int slotIndex, int pageStart, int page
     cooldownLink = libHRGE_GetAffixCooldownLink(instance);
     playerUnit = libHRGE_GetPlayerHeroUnit(libHRGE_player);
     if (cooldownLink != null && cooldownLink != "") {
-        if (UnitGetCooldown(playerUnit, cooldownLink) > 0) {
+        if (UnitGetChargeUsed(playerUnit, cooldownLink) > 0 && UnitGetChargeRegen(playerUnit, cooldownLink) > 0) {
+            cooldownLabel = StringToText(FixedToString(UnitGetChargeRegen(playerUnit, cooldownLink), 0));
+        } else if (UnitGetCooldown(playerUnit, cooldownLink) > 0 && UnitGetChargeUsed(playerUnit, cooldownLink) <= 0 && UnitGetChargeRegen(playerUnit, cooldownLink) <= 0) {
             cooldownLabel = StringToText(FixedToString(UnitGetCooldown(playerUnit, cooldownLink), 0));
         } else {
             playerUnit = libHRGE_GetPlayerUnitWithBehavior(libHRGE_player, cooldownLink);
@@ -3585,8 +3587,14 @@ int libHRGE_RollAffix(int rarity, bool curse, int level, bool lockRarity) {
             } else {
                 eligibleWeights[slotAffixCount] = weight;
             }
-            if (libHRGE_AffixIsActiveAbility(instance) && libHRGE_GetAffixCount(instance) <= 0 && libHRGE_numOfActiveAbilBoons >= libHRGE_activeReducedWeightThreshhold) {
-                eligibleWeights[slotAffixCount] /= 4;
+            
+            if (libHRGE_AffixIsHeroExclusive(instance)) {
+                eligibleWeights[slotAffixCount] *= 4;
+            }
+
+            if (libHRGE_AffixIsActiveAbility(instance) && libHRGE_GetAffixCount(instance) <= 0 &&
+            libHRGE_numOfActiveAbilBoons >= libHRGE_activeReducedWeightThreshhold) {
+                eligibleWeights[slotAffixCount] /= ((libHRGE_numOfActiveAbilBoons + 1) - libHRGE_activeReducedWeightThreshhold) * 2;
             }
             totalWeight += eligibleWeights[slotAffixCount];
         }
@@ -5249,6 +5257,8 @@ bool libHRGE_IsHeroExcludedForAffix(string instance) {
     string heroSpecific = libHRGE_GetAffixHero(instance);
     string tag;
     int i;
+    bool positiveTag = false;
+    bool positiveTagPassed = false;
     if (heroSpecific != "" && heroSpecific != null) {
         if (heroSpecific == hero) {
             return false;
@@ -5263,13 +5273,24 @@ bool libHRGE_IsHeroExcludedForAffix(string instance) {
     }
     for (i = 1; i <= tagsCount; i += 1) {
         tag = StringCase(libHRGE_GetAffixHeroTags(instance, i), true);
+
         if (tag == "!" + libHRGE_affixUserTagAll) {
             return true;
-        } else if (StringSub(tag, 1, 1) == "!" && !libHRGE_HeroFailsTag(StringSub(tag, 2, StringLength(tag)), hero)) {
-            return true;
-        } else if (libHRGE_HeroFailsTag(tag, hero)) {
-            return true;
+        } else if (StringSub(tag, 1, 1) == "!") {
+            if (!libHRGE_HeroFailsTag(StringSub(tag, 2, StringLength(tag)), hero)) {
+                return true;
+            }
+        } else {
+            positiveTag = true;
+
+            if (!libHRGE_HeroFailsTag(tag, hero)) {
+                positiveTagPassed = true;
+            }
         }
+    }
+
+    if (positiveTag && !positiveTagPassed) {
+        return true;
     }
     return false;
 }

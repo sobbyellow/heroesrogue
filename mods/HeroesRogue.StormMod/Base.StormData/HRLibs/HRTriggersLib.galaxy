@@ -1866,7 +1866,6 @@ bool libHRGE_RingofMagicAffixAdded (bool testConds, bool runActions) {
 bool libHRGE_RingofMagicBehaviorChange (bool testConds, bool runActions) {
     unit eventUnit = EventUnit();
     int player = UnitGetOwner(eventUnit);
-    string cooldownLink;
     while ((UnitHasBehavior2(eventUnit, "AffixRingofMagicBehavior") == true)) {
         while ((UnitHasBehaviorWithCategoryFlag(eventUnit, c_behaviorCategoryTimeStop) == true) || libHRGE_gamePaused) {
             Wait(0.0625, c_timeGame);

@@ -24,6 +24,14 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <EffectArray value="WhitemaneGuidingLightApplyPermanentZealBehavior" />
   </CEffectSet>
 
+  <CEffectSet id="WhitemaneIntercessionInitialSet">
+    <EffectArray value="WhitemaneIntercessionApplyZeal" />
+  </CEffectSet>
+  <CEffectSet id="WhitemaneIntercessionApplyZeal">
+    <Chance value="0" />
+    <EffectArray value="WhitemaneZealApplyBehaviorSet" />
+  </CEffectSet>
+
   <CEffectApplyBehavior id="WhitemaneGuidingLightApplyPermanentZealBehavior">
     <ValidatorArray value="WhitemaneHasSearingLight" />
     <Behavior value="WhitemanePermanentZealBehavior" />

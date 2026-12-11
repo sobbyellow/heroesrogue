@@ -317,7 +317,74 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CBehaviorAbility id="AffixFaerieDragonEmeraldWindBehaviorAbility">
     <Buttons Face="FaerieDragonEmeraldWind" Type="AbilCmd" AbilCmd="FaerieDragonEmeraldWind,Execute" />
   </CBehaviorAbility>
+
+  <CAbilEffectInstant id="BrightwingPhaseOut">
+    <Effect value="BrightwingPhaseOutSet" />
+  </CAbilEffectInstant>
+  <CEffectSet id="BrightwingPhaseOutSet">
+    <EffectArray value="BrightwingPhaseOutApplyStasisBehavior" />
+    <EffectArray value="BrightwingPhaseOutCancelCooldownAdd" />
+    <EffectArray value="BrightwingBetterPhaseOutApplyStasisBehavior" />
+  </CEffectSet>
+
+  <CEffectRemoveBehavior id="BrightwingBetterPhaseOutRemoveStasisBehavior">
+    <WhichUnit Value="Caster" />
+    <BehaviorLink value="BrightwingBetterPhaseOutStasis" />
+  </CEffectRemoveBehavior>
+  <CEffectApplyBehavior id="BrightwingBetterPhaseOutApplyStasisBehavior">
+    <Chance value="0" />
+    <WhichUnit Value="Caster" />
+    <Behavior value="BrightwingBetterPhaseOutStasis" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="BrightwingBetterPhaseOutStasis" parent="BrightwingPhaseOutStasis">
+    <Duration value="1.5" />
+    <Modification>
+      <AbilLinkEnableArray value="BrightwingPhaseOutCancel" />
+    </Modification>
+  </CBehaviorBuff>
+  <CBehaviorAbility id="BrightwingPhaseOutItem">
+    <Buttons index="0" ShowValidator="BrightwingDoesNotHaveBetterPhaseOutStasis" />
+    <Buttons Face="BrightwingPhaseOutCancel" Type="AbilCmd" AbilCmd="BrightwingPhaseOutCancel,Execute" ShowValidator="BrightwingHasBetterPhaseOutStasis" />
+  </CBehaviorAbility>
+  <CEffectModifyUnit id="BrightwingPhaseOutCancelCooldownAdd">
+    <Chance value="0" />
+    <Cost Abil="BrightwingPhaseOutCancel,Execute" CooldownOperation="Set" CooldownTimeUse="0.5" />
+  </CEffectModifyUnit>
+  <CAbilEffectInstant id="BrightwingPhaseOutCancel">
+    <PrepEffect value="DismountDecloakCasterSet" />
+    <Effect value="BrightwingBetterPhaseOutRemoveStasisBehavior" />
+    <Cost>
+      <Cooldown TimeUse="0.5" />
+    </Cost>
+    <CmdButtonArray index="Execute" DefaultButtonFace="BrightwingPhaseOutCancel" />
+  </CAbilEffectInstant>
+
+  <CValidatorUnitCompareBehaviorCount id="BrightwingHasBetterPhaseOutStasis">
+    <WhichUnit Value="Caster" />
+    <Compare value="GT" />
+    <Behavior value="BrightwingBetterPhaseOutStasis" />
+  </CValidatorUnitCompareBehaviorCount>
+  <CValidatorUnitCompareBehaviorCount id="BrightwingDoesNotHaveBetterPhaseOutStasis">
+    <WhichUnit Value="Caster" />
+    <Behavior value="BrightwingBetterPhaseOutStasis" />
+  </CValidatorUnitCompareBehaviorCount>
   
+  <CButton id="BrightwingPhaseOutCancel" parent="StormButtonParent">
+    <Icon value="assets\textures\hud_btn_bg_ability_cancel.dds" />
+  </CButton>
+  
+  <CActorSimple id="BrightwingPhaseOutAnimStop">
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.On; ValidateUnit CasterNotTimeStopped" Send="Create" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.On; ValidateUnit CasterNotTimeStopped" Send="TimerSet 0.125000 IceBlockFrameDelay" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.Off; ValidateUnit CasterNotTimeStopped" Target="_Unit" Send="AnimSetPausedAll 0" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.Off; ValidateUnit CasterNotTimeStopped" Send="Destroy" />
+  </CActorSimple>
+  <CActorModel id="BrightwingPhaseOutFX">
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.On" Send="Create" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.On" Send="Create Brightwing_PhaseOut_Launch_Sound" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.Off" Send="AnimBracketStop BSD" />
+  </CActorModel>
+
   <CMoverMissile id="FaerieDragonArcaneFlareCloseFast">
     <MotionPhases>
       <Driver value="Ballistic" />
@@ -427,6 +494,10 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
 
   <CActorUnit id="HeroFaerieDragon">
     <On Terms="Effect.BrightwingPhaseShiftEnemyImpactSet.Stop; At Source" Send="Create FaerieDragon_PhaseShift_Launch" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.On" Send="SetOpacity 0.300000 0.125000 PhaseOut" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.Off" Send="ClearOpacity 0.125000 PhaseOut" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.On" Target="_Unit" Send="ModelMaterialApply BrightwingPhaseOutGlazeFX" />
+    <On Terms="Behavior.BrightwingBetterPhaseOutStasis.Off" Target="BrightwingPhaseOutGlazeFX" Send="AnimBracketStop BSD" />
   </CActorUnit>
   
   <CActorModel id="FaerieDragonPolymorphImpactModel">

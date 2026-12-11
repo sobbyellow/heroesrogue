@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+  
+  <CEffectCreateHealer id="RagnarosSubmergedInFlamesCreateHealer" parent="StormHealingSpell">
+    <SourceButtonFace value="RagnarosSubmerge" />
+    <RechargeVitalRate value="0" />
+  </CEffectCreateHealer>
+  <CBehaviorBuff id="RagnarosSubmergedInFlamesCarry" parent="CarryBehaviorParent">
+    <DamageResponse>
+      <Chance value="1" />
+      <Handled value="RagnarosSubmergedInFlamesSet" />
+      <TargetFilters value="-;Self,Stasis,Dead,Hidden,Invulnerable" />
+      <RequireEffectArray value="AlexstraszaCleansingFlameFireballDamage" />
+      <RequireEffectArray value="AlexstraszaFlameBuffetImpactBonusDamage" />
+      <RequireEffectArray value="AlexstraszaFlameBuffetDoTDamage" />
+      <RequireEffectArray value="FirebatIgniteDamage" />
+      <RequireEffectArray value="FirebatFlameStreamDamage" />
+      <RequireEffectArray value="FirebatOilSpillIgnitedDamage" />
+      <RequireEffectArray value="FirebatCombustionDamage" />
+      <RequireEffectArray value="FirebatFlameStreamCrossfireDamage" />
+      <RequireEffectArray value="AnubarakBurningBeetlesDamage" />
+      <RequireEffectArray value="AnubarakBurningBeetlesDamageBeetle" />
+      <RequireEffectArray value="AzmodanAllShallBurnMasterOfDestructionTalentDamage" />
+      <RequireEffectArray value="AzmodanAllShallBurnFinalExplosionDamage" />
+      <RequireEffectArray value="AzmodanAllShallBurnDamage" />
+      <RequireEffectArray value="ChenBreathOfFireRingOfFireTalentDamage" />
+      <RequireEffectArray value="ChenBreathOfFireDoTDamage" />
+      <RequireEffectArray value="ChenBreathOfFireDamage" />
+      <RequireEffectArray value="GallShadowflameSearingShadowsTalentDamage" />
+      <RequireEffectArray value="ChoMoltenBlockImpactDamage" />
+      <RequireEffectArray value="ChoConsumingBlazeDamage" />
+      <RequireEffectArray value="ChoConsumingBlazeInitialDamage" />
+      <RequireEffectArray value="GallShadowflameTalentEdgeOfMadnessCloseDamage" />
+      <RequireEffectArray value="GallShadowflameTalentEdgeOfMadnessMidDamage" />
+      <RequireEffectArray value="GallShadowflameDamage" />
+      <RequireEffectArray value="GallShadowflameGiantScorcherTalentDamage" />
+      <RequireEffectArray value="DeathwingCorrosiveBreathDamage" />
+      <RequireEffectArray value="DeathwingBrimstoneDamage" />
+      <RequireEffectArray value="DeathwingMoltenFlameDamage" />
+      <RequireEffectArray value="DeathwingIncinerateDamage" />
+      <RequireEffectArray value="DeathwingCataclysmDamage" />
+      <RequireEffectArray value="DeathwingCataclysmDoTDamage" />
+      <RequireEffectArray value="DeathwingIncinerateDoTDamage" />
+      <RequireEffectArray value="DeathwingLavaBurstExplosionDamage" />
+      <RequireEffectArray value="DeathwingLavaBurstBurnDamage" />
+      <RequireEffectArray value="DeathwingFirestormExplosionDamage" />
+      <RequireEffectArray value="DeathwingHeatWaveDamage" />
+      <RequireEffectArray value="DeathwingConflagrationExplosionDamage" />
+      <RequireEffectArray value="DeathwingConflagrationDoTDamage" />
+      <RequireEffectArray value="DeathwingSkyfallExplosionDamage" />
+      <RequireEffectArray value="DiabloFireStompHellfireDamage" />
+      <RequireEffectArray value="FireStompSoulsToTheFlameDamage" />
+      <RequireEffectArray value="FireStompReturnSoulsToTheFlameDamage" />
+      <RequireEffectArray value="FireStompDamage" />
+      <RequireEffectArray value="FireStompReturnDamage" />
+      <RequireEffectArray value="DiabloLightningBreathDamage" />
+      <RequireEffectArray value="GuldanFelFlameDamage" />
+      <RequireEffectArray value="HoggerLootHoardGarbageFireTalentDamage" />
+      <RequireEffectArray value="ImperiusSolarionsFireBlazeOfGloryExplosionDamage" />
+      <RequireEffectArray value="ImperiusSolarionsFireDamageOuter" />
+      <RequireEffectArray value="ImperiusValorousBrandBurnTheImpureDamage" />
+      <RequireEffectArray value="ImperiusMoltenArmorDamage" />
+      <RequireEffectArray value="ImperiusSolarionsFireDamageCenter" />
+      <RequireEffectArray value="HolyFireDamage" />
+      <RequireEffectArray value="KaelthasFlamestrikeBurnedFleshTalentDamage" />
+      <RequireEffectArray value="KaelthasFlamestrikeDamage" />
+      <RequireEffectArray value="KaelthasLivingBombDoTDamage" />
+      <RequireEffectArray value="KaelthasLivingBombExplosionDamage" />
+      <RequireEffectArray value="KaelthasLivingBombImpactDamage" />
+      <RequireEffectArray value="KaelthasPhoenixMissileDamage" />
+      <RequireEffectArray value="KaelthasPhoenixWeaponDamage" />
+      <RequireEffectArray value="KaelthasPhoenixWeaponSplashDamage" />
+      <RequireEffectArray value="KaelthasPyroblastDamage" />
+      <RequireEffectArray value="KaelthasPyroblastSplashDamage" />
+      <RequireEffectArray value="KaelthasSunfireEnchantmentDamage" />
+      <RequireEffectArray value="LeoricBurningDespairDamage" />
+      <RequireEffectArray value="MuradinBronzebeardRageDamage" />
+      <RequireEffectArray value="RexxarSpiritBondWildfireBearDamage" />
+      <RequireEffectArray value="NapalmStrikeFireDamage" />
+      <RequireEffectArray value="NapalmStrikeInitialDamage" />
+      <RequireEffectArray value="ButcherFurnaceBlastDamage" />
+      <RequireEffectArray value="CrusaderHolyFuryDamage" />
+      <RequireEffectArray value="WhitemanePurgeTheWickedInitialDamage" />
+      <RequireEffectArray value="WhitemanePurgeTheWickedDamage" />
+      <RequireEffectArray value="WhitemaneDivineReckoningDamage" />
+      <RequireEffectArray value="WhitemaneSearingLashDamage" />
+      <RequireEffectArray value="WhitemaneSearingLashSecondStrikeDamage" />
+      <Kind index="Basic" value="0" />
+    </DamageResponse>
+  </CBehaviorBuff>
+
+  <CEffectSet id="RagnarosSubmergedInFlamesSet" />
+
+</Catalog>

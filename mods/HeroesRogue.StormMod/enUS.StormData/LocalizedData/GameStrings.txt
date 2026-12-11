@@ -1151,7 +1151,7 @@ Affix/SimpleDisplayText/ThrallQuestsGalore=Gain Quest talents and retain Quest p
 Affix/Tooltip/Append/ThrallQuestsGalore=
 
 Affix/Name/ThrallFrostwolfFury=Frostwolf's Fury
-Affix/Tooltip/ThrallFrostwolfFury=Gain <c val="#TooltipNumbers">Frostwolf Pack</c>, <c val="#TooltipNumbers">Ancestral Wrath</c>, <c val="#TooltipNumbers">Frostwolf's Grace</c>, and <c val="#TooltipNumbers">Spirit Shield</c>.<n/><n/>Basic Attacks grant <c val="#TooltipNumbers">1</c> stack of Frostwolf Resilience.
+Affix/Tooltip/ThrallFrostwolfFury=Gain <c val="#TooltipNumbers">Mana Tide</c>, <c val="#TooltipNumbers">Ancestral Wrath</c>, <c val="#TooltipNumbers">Frostwolf's Grace</c>, and <c val="#TooltipNumbers">Spirit Shield</c>.<n/><n/>Basic Attacks grant <c val="#TooltipNumbers">1</c> stack of Frostwolf Resilience.
 Affix/SimpleDisplayText/ThrallFrostwolfFury=Gain Frostwolf Resilience talents.
 Affix/Tooltip/Append/ThrallFrostwolfFury=
 
@@ -1199,6 +1199,11 @@ Affix/Name/ThrallHealthyFrostwolf=Healthy Frostwolf
 Affix/Tooltip/ThrallHealthyFrostwolf=<c val="#TooltipGreen">+25%</c> <c val="747A84">(+25% per stack)</c> Frostwolf Resilience Healing
 Affix/SimpleDisplayText/ThrallHealthyFrostwolf=Increases Frostwolf Resilience's healing.
 Affix/Tooltip/Append/ThrallHealthyFrostwolf=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="Effect,ThrallFrostwolfResilienceCreateHealer,MultiplicativeModifierArray[ThrallHealthyFrostwolf].Modifier*100" precision="0"/>%</c> Healing
+
+Affix/Name/ThrallWindRush=Wind Rush
+Affix/Tooltip/ThrallWindRush=Gain <c val="#TooltipNumbers">Wind Rush</c>.<n/><n/>Frostwolf Resilience reduces the cooldown of Wind Rush by <c val="#TooltipNumbers">15</c> seconds.
+Affix/SimpleDisplayText/ThrallWindRush=Gain Wind Rush, Frostwolf Resilience reduces the cooldown.
+Affix/Tooltip/Append/ThrallWindRush=
 
 Affix/Name/LiMingTeleporter=Teleporter
 Affix/Tooltip/LiMingTeleporter=Gain <c val="#TooltipNumbers">Aether Walker</c>, <c val="#TooltipNumbers">Calamity</c>, <c val="#TooltipNumbers">Illusionist</c>, and <c val="#TooltipNumbers">Diamond Skin</c>.<n/><n/>Calamity deals <c val="#TooltipNumbers">50%</c> damage to non-Heroes.<n/><n/>Teleport:<n/><c val="#TooltipGreen">+100%</c> Range<n/><c val="#TooltipGreen">+2</c> Charges
@@ -1736,6 +1741,11 @@ Affix/Tooltip/AlexstraszaDeathBinder=Gain <c val="#TooltipNumbers">Life-Binder</
 Affix/SimpleDisplayText/AlexstraszaDeathBinder=Gain Life-Binder and Ritual of Life, deals damage to enemy Heroes.
 Affix/Tooltip/Append/AlexstraszaDeathBinder=
 
+Affix/Name/AlexstraszaPacified=Pacified
+Affix/Tooltip/AlexstraszaPacified=Gain <c val="#TooltipNumbers">Pacify</c>.<n/><n/>Healing a Stunned, Silenced, or Rooted ally resets the cooldown of Pacify.
+Affix/SimpleDisplayText/AlexstraszaPacified=Gain Pacify, reset cooldown when healing Stunned, Silenced, or Rooted ally.
+Affix/Tooltip/Append/AlexstraszaPacified=
+
 Affix/Name/AnaPoisonDart=Poison Dart
 Affix/Tooltip/AnaPoisonDart=Healing Dart deals <c val="#TooltipNumbers"><d ref="Effect,AnaPoisonDartDamage,Amount" /></c> damage when used on enemies.<n/><n/>Healing Dart pierces all enemies while Aim Down Sights is active.<n/><n/><S val="TooltipSubscript">Sharpshooter and Concentrated Doses increase damage.</S>
 Affix/SimpleDisplayText/AnaPoisonDart=Healing Dart deals damage to enemies.
@@ -1755,6 +1765,11 @@ Affix/Name/AnaKnockOut=Knock Out
 Affix/Tooltip/AnaKnockOut=<c val="#TooltipGreen">+1s</c> Sleep Dart Duration<n/><n/>Enemies cannot be woken up from Sleep Dart with damage for <c val="#TooltipNumbers">2</c> seconds.
 Affix/SimpleDisplayText/AnaKnockOut=Increases Sleep Dart's duration.
 Affix/Tooltip/Append/AnaKnockOut=
+
+Affix/Name/AnaDeadlyDose=Deadly Dose
+Affix/Tooltip/AnaDeadlyDose=Gain <c val="#TooltipNumbers">Debilitating Dart</c>.<n/><n/><c val="#TooltipGreen">+4s</c> Debilitating Dart Duration
+Affix/SimpleDisplayText/AnaDeadlyDose=Gain Debilitating Dart, increase Duration.
+Affix/Tooltip/Append/AnaDeadlyDose=
 
 Affix/Name/AnduinHolyLightForAll=Holy Light For All
 Affix/Tooltip/AnduinHolyLightForAll=Flash Heal deals <c val="#TooltipNumbers"><d ref="Effect,AnduinFlashHealDamage,Amount" /></c> damage when used on enemies. Flash Heal and Divine Star heal allied Minions, Mercenaries, and Summons.<n/><n/>Pursued By Grace heals the lowest Health nearby allied Minion, Mercenary, or Summon and deals <c val="#TooltipNumbers"><d ref="Effect,AnduinPursuedByGraceDamage,Amount" /></c> damage to the lowest Health nearby enemy in addition to healing allied Heroes.<n/><n/><S val="TooltipSubscript">Damage is affected by Evenhanded Blessings, Push Forward!, Renew, Enchanted Boots - Lion's Speed, and Inner Focus.</S>
@@ -1841,6 +1856,15 @@ Affix/Tooltip/BrightwingArcaneBarrage=<c val="#TooltipGreen">+30%</c> Arcane Fla
 Affix/SimpleDisplayText/BrightwingArcaneBarrage=Increases Arcane Flare's missile speed.
 Affix/Tooltip/Append/BrightwingArcaneBarrage=
 
+Affix/Name/BrightwingStablePhasing=Stable Phasing
+Affix/Tooltip/BrightwingStablePhasing=Gain <c val="#TooltipNumbers">Phase Out</c>.<n/><n/>Phase Out can be cancelled manually.<n/><n/>Phase Out:<n/><c val="#TooltipGreen">-10s</c> Cooldown<n/><c val="#TooltipGreen">+0.75s</c> Duration
+Affix/SimpleDisplayText/BrightwingStablePhasing=Gain Phase Out, increase duration and reduce cooldown.
+Affix/Tooltip/Append/BrightwingStablePhasing=
+Abil/Name/BrightwingPhaseOutCancel=Cancel Phase Out
+Button/Name/BrightwingPhaseOutCancel=Cancel Phase Out
+Button/Tooltip/BrightwingPhaseOutCancel=Cancel Phase Out early.
+Button/SimpleDisplayText/BrightwingPhaseOutCancel=Cancel Phase Out early.
+
 Affix/Name/DeckardPoisonousPotion=Potion of Poison
 Affix/Tooltip/DeckardPoisonousPotion=Healing Potions deal <c val="#TooltipNumbers"><d ref="Effect,DeckardPoisonousPotionDamage,Amount" /></c> damage to enemies.<n/><n/>Lesser Healing Potions deal <c val="#TooltipNumbers"><d ref="Effect,DeckardLesserPoisonousPotionDamage,Amount" /></c> damage to enemies.<n/><n/><S val="TooltipSubscript">Damage is affected by Rejuvenation Potion, Super Healing Potion, Mega Healing Potion, and Potion of Revival.</S>
 Affix/SimpleDisplayText/DeckardPoisonousPotion=Healing Potion deals damage to enemies.
@@ -1915,6 +1939,11 @@ Affix/Name/LiLiMarathon=Marathon
 Affix/Tooltip/LiLiMarathon=Gain <c val="#TooltipNumbers">Eager Adventurer</c>, <c val="#TooltipNumbers">Safety Sprint</c>, and <c val="#TooltipNumbers">Shake It Off</c>.<n/><n/><c val="#TooltipGreen">+2.5s</c> Fast Feet Duration
 Affix/SimpleDisplayText/LiLiMarathon=Gain Fast Feet talents, increases duration.
 Affix/Tooltip/Append/LiLiMarathon=
+
+Affix/Name/LiLiGoGo=Go Go!
+Affix/Tooltip/LiLiGoGo=Gain <c val="#TooltipNumbers">Let's Go!</c>.<n/><n/>Let's Go!:<n/><c val="#TooltipGreen">+300%</c> Cooldown Reduction from Fast Feet.<n/><c val="#TooltipGreen">+1s</c> Unstoppable Duration
+Affix/SimpleDisplayText/LiLiGoGo=Gain Let's Go!, increase cooldown reduction and duration.
+Affix/Tooltip/Append/LiLiGoGo=
 
 Affix/Name/LtMoralesStabilizerMedpacks=Stabilizer Medpacks
 Affix/Tooltip/LtMoralesStabilizerMedpacks=<c val="#TooltipGreen">-6</c> Healing Beam Energy Cost when used on non-Heroes.<n/><n/>Healing Beam can be used on allied Mercenaries and Summons.
@@ -2068,6 +2097,11 @@ Affix/Tooltip/UtherRetribution=<c val="#TooltipGreen">+12s</c> Eternal Vanguard 
 Affix/SimpleDisplayText/UtherRetribution=Gain new Abilities while in spirit form.
 Affix/Tooltip/Append/UtherRetribution=
 
+Affix/Name/UtherLendAHand=Lend a Hand
+Affix/Tooltip/UtherLendAHand=Gain <c val="#TooltipNumbers">Hand of Protection</c>.<n/><n/>Hand of Protection:<n/><c val="#TooltipGreen">+100%</c> Cooldown Reduction from Basic Attacks.<n/><c val="#TooltipGreen">+1s</c> Unstoppable Duration
+Affix/SimpleDisplayText/UtherLendAHand=Gain Hand of Protection, increase cooldown reduction and duration.
+Affix/Tooltip/Append/UtherLendAHand=
+
 Affix/Name/WhitemaneHolySmite=Holy Smite
 Affix/Tooltip/WhitemaneHolySmite=Desperate Plea can be used on enemies to deal <c val="#TooltipNumbers"><d ref="Effect,WhitemaneDesperatePleaDamage,Amount" /></c> damage and apply <c val="#WhitemaneZeal">Zeal</c> for <c val="#TooltipNumbers">8</c> seconds.<n/><n/>Enemies with <c val="#WhitemaneZeal">Zeal</c> are damaged for <c val="#TooltipNumbers">100%</c> of the damage Whitemane deals to Heroes.<n/><n/><S val="TooltipSubscript">Damage is affected by Ardent Zeal, Pity the Frail, Martyrdom, and Radiance.</S>
 Affix/SimpleDisplayText/WhitemaneHolySmite=Desperate Plea deals damage to enemies.
@@ -2103,6 +2137,11 @@ Affix/Tooltip/WhitemaneWhitemanesPunishment=Gain <c val="#TooltipNumbers">Scarle
 Affix/SimpleDisplayText/WhitemaneWhitemanesPunishment=Gain Scarlet Aegis and Scarlet Crusade, it deals damage to enemies.
 Affix/Tooltip/Append/WhitemaneWhitemanesPunishment=
 
+Affix/Name/WhitemaneIntercession=Intercession
+Affix/Tooltip/WhitemaneIntercession=Gain <c val="#TooltipNumbers">Intercession</c>.<n/><n/>Intercession applies <c val="#WhitemaneZeal">Zeal</c> to its target.<n/><n/>Intercession:<n/><c val="#TooltipGreen">-45s</c> Cooldown<n/><c val="#TooltipGreen">+1s</c> Unstoppable Duration
+Affix/SimpleDisplayText/WhitemaneIntercession=Gain Intercession, reduce cooldown and increase duration.
+Affix/Tooltip/Append/WhitemaneIntercession=
+
 Affix/Name/PrivateMedivac=Private Medivac
 Affix/Tooltip/PrivateMedivac=A Medivac arrives in the Hall of Storms and remains there for <c val="#TooltipNumbers">10</c> seconds when you respawn after death.<n/><n/>Immediately departs after you enter the Medivac to your last death location.<n/><n/>This effect has a cooldown of <c val="#TooltipNumbers">60</c> seconds.
 Affix/Tooltip/PrivateMedivac/Murky=A Medivac arrives in the Hall of Storms and remains there for <c val="#TooltipNumbers">10</c> seconds when you respawn after death.<n/><n/>Immediately departs after you enter the Medivac to your last death location.<n/><n/>This effect has a cooldown of <c val="#TooltipNumbers">60</c> seconds.<n/><n/>Does not trigger while an Egg is alive.
@@ -2124,6 +2163,11 @@ Affix/Tooltip/GazloweScrapYard=<c val="#TooltipGreen">+4</c> <c val="747A84">(+4
 Affix/SimpleDisplayText/GazloweScrapYard=Increases maximum Scrap.
 Affix/Tooltip/Append/GazloweScrapYard=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="Behavior,GazloweScrapYardCarry,Modification.VitalMaxArray[Energy]" /></c> Maximum Scrap
 
+Affix/Name/GazloweEZPZDimensionalRipper=EZ-PZ Dimensional Ripper
+Affix/Tooltip/GazloweEZPZDimensionalRipper=Gain <c val="#TooltipNumbers">EZ-PZ Dimensional Ripper</c>.<n/><n/>EZ-PZ Dimensional Ripper:<n/><c val="#TooltipGreen">+25%</c> Radius<n/><c val="#TooltipGreen">+35</c> Armor<n/><c val="#TooltipGreen">+1s</c> Duration<n/><n/><c val="#AbilityPassive">Passive:</c> Heroes and Summons that attack your Hero have their Attack Speed slowed by <c val="#TooltipNumbers">20%</c> for <c val="#TooltipNumbers">2.5</c> seconds.
+Affix/SimpleDisplayText/GazloweEZPZDimensionalRipper=Gain EZ-PZ Dimensional Ripper, increase Armor, duration, and radius.
+Affix/Tooltip/Append/GazloweEZPZDimensionalRipper=
+
 Affix/Name/SonyaSonyasFury=Sonya's Fury
 Affix/Tooltip/SonyaSonyasFury=<c val="#TooltipGreen">+25</c> <c val="747A84">(+25 per stack)</c> Maximum Fury
 Affix/SimpleDisplayText/SonyaSonyasFury=Increases maximum Fury.
@@ -2143,6 +2187,138 @@ Affix/Name/ZaryaCapacitor=Capacitor
 Affix/Tooltip/ZaryaCapacitor=<c val="#TooltipGreen">+10</c> <c val="747A84">(+10 per stack)</c> Maximum Energy
 Affix/SimpleDisplayText/ZaryaCapacitor=Increases maximum Energy.
 Affix/Tooltip/Append/ZaryaCapacitor=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="Behavior,ZaryaCapacitorCarry,Modification.VitalMaxArray[Energy]" /></c> Maximum Energy
+
+Affix/Name/ZaryaUnyieldingDefender=Unyielding Defender
+Affix/Tooltip/ZaryaUnyieldingDefender=Gain <c val="#TooltipNumbers">Unyielding Defender</c>.<n/><n/>Unyielding Defender also resets the cooldown of Particle Grenade and grants maximum Energy.
+Affix/SimpleDisplayText/ZaryaUnyieldingDefender=Gain Unyielding Defender, resets Particle Grenade and grants Energy.
+Affix/Tooltip/Append/ZaryaUnyieldingDefender=
+
+Affix/Name/ZeratulTwilightFalls=Twilight Falls
+Affix/Tooltip/ZeratulTwilightFalls=Gain <c val="#TooltipNumbers">Twilight Falls</c>.<n/><n/>Might of the Nerazim Abilities no longer deal less damage.
+Affix/SimpleDisplayText/ZeratulTwilightFalls=Gain Twilight Falls, removes damage penalty.
+Affix/Tooltip/Append/ZeratulTwilightFalls=
+
+Affix/Name/MeiSturdyIce=Sturdy Ice
+Affix/Tooltip/MeiSturdyIce=<c val="#TooltipGreen">+100%</c> Cryo-Freeze Shields.<n/><n/>Cryo-Freeze's Shields no longer decays.
+Affix/SimpleDisplayText/MeiSturdyIce=Increases Cryo-Freeze's Shields and removes decay.
+Affix/Tooltip/Append/MeiSturdyIce=
+
+Affix/Name/ArthasIceboundFortitude=Icebound Fortitude
+Affix/Tooltip/ArthasIceboundFortitude=Gain <c val="#TooltipNumbers">Icebound Fortitude</c>.<n/><n/>Icebound Fortitude:<n/><c val="#TooltipGreen">+50</c> Armor<n/><c val="#TooltipGreen">+1s</c> Duration
+Affix/SimpleDisplayText/ArthasIceboundFortitude=Gain Icebound Fortitude, increases Armor and duration.
+Affix/Tooltip/Append/ArthasIceboundFortitude=
+
+Affix/Name/GarroshDoubleUp=Double Up
+Affix/Tooltip/GarroshDoubleUp=Gain <c val="#TooltipNumbers">Double Up</c>.<n/><n/><c val="#AbilityPassive">Passive:</c> Armor Up grants <c val="#TooltipNumbers">1</c> Armor for every <c val="#TooltipNumbers">1%</c> of maximum Health missing.
+Affix/SimpleDisplayText/GarroshDoubleUp=Gain Double Up, Armor Up grants double Armor.
+Affix/Tooltip/Append/GarroshDoubleUp=
+
+Affix/Name/AnubarakTheTraitorKing=The Traitor King
+Affix/Tooltip/AnubarakTheTraitorKing=Gain <c val="#TooltipNumbers">The Traitor King</c>.<n/><n/>Doubles The Traitor King's passive bonuses.
+Affix/SimpleDisplayText/AnubarakTheTraitorKing=Gain The Traitor King, increases passive Spell Armor and maximum Health.
+Affix/Tooltip/Append/AnubarakTheTraitorKing=
+
+Affix/Name/ChoTwilightVeil=Twilight Veil
+Affix/Tooltip/ChoTwilightVeil=Gain <c val="#TooltipNumbers">Twilight Veil</c>.<n/><n/>Twilight Veil grants Stealth and Unrevealable for the duration.
+Affix/SimpleDisplayText/ChoTwilightVeil=Gain Twilight Veil, grants Stealth and Unrevealable.
+Affix/Tooltip/Append/ChoTwilightVeil=
+
+Affix/Name/ChoScorchingShell=Scorching Shell
+Affix/Tooltip/ChoScorchingShell=Gain <c val="#TooltipNumbers">Molten Block</c>.<n/><n/>Molten Block heals for <c val="#TooltipNumbers"><d ref="Effect,ChoMoltenBlockHeal,RechargeVitalRate" precision="0" /></c> per enemy hit, increased by <c val="#TooltipNumbers">150%</c> against enemy Heroes.<n/><n/><c val="#TooltipGreen">+100%</c> Molten Block Radius
+Affix/SimpleDisplayText/ChoScorchingShell=Gain Molten Block, increase radius and heal for damage dealt.
+Affix/Tooltip/Append/ChoScorchingShell=
+
+Affix/Name/RexxarHardenedSkin=Hardened Skin
+Affix/Tooltip/RexxarHardenedSkin=Gain <c val="#TooltipNumbers">Hardened Skin</c>.<n/><n/><c val="#TooltipGreen">-20s</c> Hardened Skin Cooldown
+Affix/SimpleDisplayText/RexxarHardenedSkin=Gain Hardened Skin, reduce its cooldown.
+Affix/Tooltip/Append/RexxarHardenedSkin=
+
+Affix/Name/RexxarPrimalIntimidation=Primal Intimidation
+Affix/Tooltip/RexxarPrimalIntimidation=Gain <c val="#TooltipNumbers">Primal Intimidation</c>.<n/><n/><c val="#TooltipGreen">+50%</c> Primal Intimidation Radius
+Affix/SimpleDisplayText/RexxarPrimalIntimidation=Gain Primal Intimidation, increase its radius.
+Affix/Tooltip/Append/RexxarPrimalIntimidation=
+
+Affix/Name/RexxarAngryMisha=Angry Misha
+Affix/Tooltip/RexxarAngryMisha=Gain <c val="#TooltipNumbers">Feign Death</c>.<n/><n/>Casting Feign Death triggers the effects of Bestial Wrath and Mend Pet.
+Affix/SimpleDisplayText/RexxarAngryMisha=Gain Feign Death, trigger Bestial Wrath and Mend Pet.
+Affix/Tooltip/Append/RexxarAngryMisha=
+
+Affix/Name/AlarakManicLaugh=Manic Laugh
+Affix/Tooltip/AlarakManicLaugh=Gain <c val="#TooltipNumbers">Last Laugh</c>.<n/><n/>After casting Last Laugh, increase Movement Speed by <c val="#TooltipNumbers">20%</c> and recharge Basic Abilities <c val="#TooltipNumbers">250%</c> faster for <c val="#TooltipNumbers">4</c> seconds.
+Affix/SimpleDisplayText/AlarakManicLaugh=Gain Last Laugh, increase Move Speed and recharge Basic Abilities faster.
+Affix/Tooltip/Append/AlarakManicLaugh=
+
+Affix/Name/AlarakReadTheFinePrint=Read the Fine Print
+Affix/Tooltip/AlarakReadTheFinePrint=Gain <c val="#TooltipNumbers">Hasty Bargain</c>.<n/><n/>Hasty Bargain no longer reduces Alarak's Sadism.
+Affix/SimpleDisplayText/AlarakReadTheFinePrint=Gain Hasty Bargain, no longer reduces Sadism.
+Affix/Tooltip/Append/AlarakReadTheFinePrint=
+
+Affix/Name/DiabloHellgate=Hellgate
+Affix/Tooltip/DiabloHellgate=Gain <c val="#TooltipNumbers">Hellgate</c>.<n/><n/>Stunning an enemy Hero with Shadow Charge or Overpower reduces the cooldown of Hellgate by <c val="#TooltipNumbers">15</c> seconds.
+Affix/SimpleDisplayText/DiabloHellgate=Gain Hellgate, Stunning enemy Heroes reduces the cooldown.
+Affix/Tooltip/Append/DiabloHellgate=
+
+Affix/Name/DiabloSoulArmor=Soul Armor
+Affix/Tooltip/DiabloSoulArmor=Gain <c val="#TooltipNumbers">Soul Shield</c>.<n/><n/>Soul Shield also grants <c val="#TooltipNumbers">25</c> plus <c val="#TooltipNumbers">50%</c> of Diablo's current Souls as Physical Armor.
+Affix/SimpleDisplayText/DiabloSoulArmor=Gain Soul Shield, also grants Physical Armor.
+Affix/Tooltip/Append/DiabloSoulArmor=
+
+Affix/Name/ETCStunningLightning=Stunning Lightning
+Affix/Tooltip/ETCStunningLightning=Gain <c val="#TooltipNumbers">Ride the Lightning</c>.<n/><n/>Ride the Lightning Stuns enemy Heroes for <c val="#TooltipNumbers">1.75</c> seconds.
+Affix/SimpleDisplayText/ETCStunningLightning=Gain Ride the Lightning, Stun enemy Heroes.
+Affix/Tooltip/Append/ETCStunningLightning=
+
+Affix/Name/SonyaIgnorePain=Painless Spin
+Affix/Tooltip/SonyaIgnorePain=Gain <c val="#TooltipNumbers">Ignore Pain</c>.<n/><n/>Hitting enemy Heroes with Whirlwind extends the duration of Ignore Pain by <c val="#TooltipNumbers">0.5</c> seconds and reduces its cooldown by <c val="#TooltipNumbers">0.5</c> seconds.
+Affix/SimpleDisplayText/SonyaIgnorePain=Gain Ignore Pain. Whirlwind extends duration and reduces cooldown.
+Affix/Tooltip/Append/SonyaIgnorePain=
+
+Affix/Name/TyraelDefenseOfTheAngels=Defense of the Angels
+Affix/Tooltip/TyraelDefenseOfTheAngels=Gain <c val="#TooltipNumbers">Defense of the Angels</c>.<n/><n/><c val="#TooltipGreen">+100%</c> Defense of the Angels Duration increase from Basic Attacks and Basic Abilities.
+Affix/SimpleDisplayText/TyraelDefenseOfTheAngels=Gain Defense Of The Angels and pause duration while Whirlwinding.
+Affix/Tooltip/Append/TyraelDefenseOfTheAngels=
+
+Affix/Name/ChromiePaused=Paused
+Affix/Tooltip/ChromiePaused=Gain <c val="#TooltipNumbers">Time Out</c>.<n/><n/>While in Stasis, all enemies have their Attack Speed and Movement Speed reduced by <c val="#TooltipNumbers">75%</c>.
+Affix/SimpleDisplayText/ChromiePaused=Gain Time Out, reduce Attack and Move Speed of all enemies.
+Affix/Tooltip/Append/ChromiePaused=
+
+Affix/Name/JainaImprovedIceBlock=Frozen Solid
+Affix/Tooltip/JainaImprovedIceBlock=Frostbite starts at <c val="#TooltipNumbers">12,000</c> stacks.<n/><n/>While in Stasis, nearby enemies are Chilled and take <c val="#TooltipNumbers"><d ref="Effect,JainaImprovedIceBlockDamage,Amount*2" precision="0" /></c> damage per second.
+Affix/SimpleDisplayText/JainaImprovedIceBlock=Gain Frostbite stacks, Chill and damage nearby enemies in Stasis.
+Affix/Tooltip/Append/JainaImprovedIceBlock=
+
+Affix/Name/JainaIceBlink=Ice Blink
+Affix/Tooltip/JainaIceBlink=Gain <c val="#TooltipNumbers">Ice Blink</c>.<n/><n/>For every second an enemy Hero is Chilled, reduce the cooldown of Ice Blink by <c val="#TooltipNumbers">2</c> seconds.
+Affix/SimpleDisplayText/JainaIceBlink=Gain Ice Blink, Chilled enemy Heroes reduce the cooldown.
+Affix/Tooltip/Append/JainaIceBlink=
+
+Affix/Name/KerriganPrimalZerg=Primal Zerg
+Affix/Tooltip/KerriganPrimalZerg=Gain <c val="#TooltipNumbers">Chrysalis</c>.<n/><n/>After exiting Chrysalis, increase the following stats by <c val="#TooltipNumbers">20%</c> for <c val="#TooltipNumbers">45</c> seconds:<n/>Attack Damage, Attack Range, Attack Speed, Maximum Health, Spell Power, Ability Recharge Rate, Lifesteal, Movement Speed, and Shields from Assimilation.
+Affix/SimpleDisplayText/KerriganPrimalZerg=Gain Chrysalis, gain increased stats after exiting Chrysalis.
+Affix/Tooltip/Append/KerriganPrimalZerg=
+Button/Name/KerriganPrimalZergBuff=Primal Zerg
+Button/Tooltip/KerriganPrimalZergBuff=<c val="#TooltipNumbers">20%</c> Attack Damage, Attack Range, Attack Speed, Maximum Health, Spell Power, Ability Recharge Rate, Lifesteal, Movement Speed, and Shields from Assimilation.
+
+Affix/Name/KerriganPsionicShift=Psionic Shift
+Affix/Tooltip/KerriganPsionicShift=Gain <c val="#TooltipNumbers">Psionic Shift</c>.<n/><n/>While Assimilation is active, Psionic Shift's cooldown recharges <c val="#TooltipNumbers">100%</c> faster.
+Affix/SimpleDisplayText/KerriganPsionicShift=Gain Psionic Shift, cooldown recharges faster while Assimilation is active.
+Affix/Tooltip/Append/KerriganPsionicShift=
+
+Affix/Name/RagnarosSubmergedInFlames=Submerged In Flames
+Affix/Tooltip/RagnarosSubmergedInFlames=Gain <c val="#TooltipNumbers">Submerge</c>.<n/><n/><c val="#AbilityPassive">Passive:</c> Ragnaros heals for <c val="#TooltipNumbers">50%</c> of the damage taken from the following Abilities:<n/>Flame Buffet, Cleansing Flame, Flame Stream, Ignited Oil Spill, Combustion, Pyromania, Burning Beetles, All Shall Burn, Breath of Fire, Consuming Blaze, Molten Block, Molten Flame, Incinerate, Heat Wave, Lava Burst, Cataclysm, Skyfall, Fire Stomp, Lightning Breath, Shadowflame, Fel Flame, Garbage Fire, Solarion's Fire, Molten Armor, Burn the Impure, Holy Fury, Flamestrike, Living Bomb, Phoenix, Pyroblast, Burning Despair, Bronzebeard Rage, Wildfire Bear, Napalm Strike, Furnace Blast, Holy Fire, Purge the Wicked, Divine Reckoning, and Searing Lash.
+Affix/SimpleDisplayText/RagnarosSubmergedInFlames=Gain Submerge, heal from fire damage taken.
+Affix/Tooltip/Append/RagnarosSubmergedInFlames=
+
+Affix/Name/ImperiusImpervious=Impervious
+Affix/Tooltip/ImperiusImpervious=Gain <c val="#TooltipNumbers">Impervious</c>.<n/><n/>Impervious:<n/><c val="#TooltipGreen">+75</c> Physical Armor<n/><c val="#TooltipGreen">+1s</c> Duration
+Affix/SimpleDisplayText/ImperiusImpervious=Gain Impervious, increases duration and Physical Armor.
+Affix/Tooltip/Append/ImperiusImpervious=
+
+Affix/Name/LeoricShroudoftheDeadKing=Shroud of the Dead King
+Affix/Tooltip/LeoricShroudoftheDeadKing=Gain <c val="#TooltipNumbers">Shroud of the Dead King</c>.<n/><n/><c val="#TooltipGreen">+1s</c> Shroud of the Dead King Duration
+Affix/SimpleDisplayText/LeoricShroudoftheDeadKing=Gain Shroud of the Dead King, increase duration.
+Affix/Tooltip/Append/LeoricShroudoftheDeadKing=
 
 Affix/Name/Weaken=Weaken
 Affix/Tooltip/Weaken=<c val="#TooltipGreen">-10%</c> <c val="747A84">(-10% per stack)</c> Starting Health for enemy Minions.
@@ -2165,11 +2341,27 @@ Button/Tooltip/YrelHammerofLight=<c val="#TooltipQuest">Bonus Righteous Hammer D
 Button/Tooltip/YrelHammerofLightAppender=<c val="#TooltipQuest">Bonus Basic Attack Damage: <c val="#TooltipNumbers"><d ref="$BehaviorTokenCount:YrelHammerofLightTokenCounter$*(Accumulator,YrelHammerofLightAADamageAccumulator,Scale)" precision="0"/></c>
 
 Affix/Name/YrelConsecration=Consecration
-Affix/Tooltip/YrelConsecration=Vindication empowered by Divine Purpose consecrates the land beneath Yrel, dealing <c val="#TooltipNumbers"><d ref="Effect,YrelConsecrationDamage,Amount*12" player="1" precision="0" /></c> damage over <c val="#TooltipNumbers">6</c> seconds to enemies who enter the area.<n/><n/><img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C" width="20" height="22"/><c val="#TooltipQuest">Repeatable Quest: </c>Damage enemy Heroes with Consecration to increase its periodic damage by <c val="#TooltipNumbers"><d ref="Accumulator,YrelConsecrationAccumulator,Scale" precision="2" /></c>.<n/><n/><c val="#TooltipQuest">Reward (100 Stacks):</c> Consecration Slows enemies by <c val="#TooltipNumbers">15%</c> and heals Yrel for <c val="#TooltipNumbers">10%</c> of the damage dealt, increased to <c val="#TooltipNumbers">50%</c> against Heroes.<n/><n/><c val="#TooltipQuest">Reward (250 Stacks):</c> Gain <c val="#TooltipNumbers">Light of Karabor</c> and <c val="#TooltipNumbers">Aldor Peacekeeper</c> and apply their effects to Consecration.<n/><n/><c val="#TooltipQuest">Mythic Reward (500 Stacks):</c> Enemies that stay within Consecration's area for at least <c val="#TooltipNumbers">2.5</c> seconds are Rooted for <c val="#TooltipNumbers">2</c> seconds. This effect has a <c val="#TooltipNumbers">6</c> second cooldown per target.<n/><n/>Retain <c val="#TooltipNumbers">33%</c> of Quest progress after winning the game.
+Affix/Tooltip/YrelConsecration=Vindication empowered by Divine Purpose consecrates the land beneath Yrel, dealing <c val="#TooltipNumbers"><d ref="Effect,YrelConsecrationDamage,Amount*13" player="1" precision="0" /></c> damage over <c val="#TooltipNumbers">6</c> seconds to enemies who enter the area.<n/><n/><img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C" width="20" height="22"/><c val="#TooltipQuest">Repeatable Quest: </c>Damage enemy Heroes with Consecration to increase its periodic damage by <c val="#TooltipNumbers"><d ref="Accumulator,YrelConsecrationAccumulator,Scale" precision="2" /></c>.<n/><n/><c val="#TooltipQuest">Reward (100 Stacks):</c> Consecration Slows enemies by <c val="#TooltipNumbers">15%</c> and heals Yrel for <c val="#TooltipNumbers">10%</c> of the damage dealt, increased to <c val="#TooltipNumbers">50%</c> against Heroes.<n/><n/><c val="#TooltipQuest">Reward (250 Stacks):</c> Gain <c val="#TooltipNumbers">Light of Karabor</c> and <c val="#TooltipNumbers">Aldor Peacekeeper</c> and apply their effects to Consecration.<n/><n/><c val="#TooltipQuest">Mythic Reward (500 Stacks):</c> Enemies that stay within Consecration's area for at least <c val="#TooltipNumbers">2.5</c> seconds are Rooted for <c val="#TooltipNumbers">2</c> seconds. This effect has a <c val="#TooltipNumbers">6</c> second cooldown per target.<n/><n/>Retain <c val="#TooltipNumbers">33%</c> of Quest progress after winning the game.
 Affix/SimpleDisplayText/YrelConsecration=<c val="#TooltipQuest">Quest: </c>Damage enemy Heroes with Consecration to increase its periodic damage.
 Affix/Tooltip/Append/YrelConsecration=
 Button/Name/YrelConsecration=Consecration
 Button/Tooltip/YrelConsecration=<c val="#TooltipQuest">Bonus Consecration Periodic Damage: <c val="#TooltipNumbers"><d ref="$BehaviorTokenCount:YrelConsecrationTokenCounter$*(Accumulator,YrelConsecrationAccumulator,Scale)" precision="0"/></c>
+Button/Tooltip/YrelConsecrationAppender=<c val="#TooltipQuest">Bonus Vindication Damage and Healing: <c val="#TooltipNumbers"><d ref="$BehaviorTokenCount:YrelConsecrationTokenCounter$*(Accumulator,YrelConsecrationVindicationAccumulator,Scale)" precision="0"/></c>
+
+Affix/Name/YrelVindicated=Vindicated
+Affix/Tooltip/YrelVindicated=<c val="#TooltipGreen">+10%</c> <c val="747A84">(+10% per stack)</c> Vindication and Consecration Damage
+Affix/SimpleDisplayText/YrelVindicated=Increases Vindication and Consecration damage.
+Affix/Tooltip/Append/YrelVindicated=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="Effect,YrelVindicationDamage,MultiplicativeModifierArray[YrelVindicated].Modifier*100" player="1" precision="0"/>%</c> Damage
+
+Affix/Name/YrelConcussion=Concussion
+Affix/Tooltip/YrelConcussion=<c val="#TooltipGreen">+10%</c> <c val="747A84">(+10% per stack)</c> Righteous Hammer Damage
+Affix/SimpleDisplayText/YrelConcussion=Increases Righteous Hammer's damage.
+Affix/Tooltip/Append/YrelConcussion=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="Effect,YrelRighteousHammerDamage,MultiplicativeModifierArray[YrelConcussion].Modifier*100" player="1" precision="0"/>%</c> Damage
+
+Affix/Name/YrelWrathful=Wrathful
+Affix/Tooltip/YrelWrathful=<c val="#TooltipGreen">+10%</c> <c val="747A84">(+10% per stack)</c> Avenging Wrath Damage
+Affix/SimpleDisplayText/YrelWrathful=Increases Avenging Wrath's damage.
+Affix/Tooltip/Append/YrelWrathful=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="Effect,YrelAvengingWrathDamage,MultiplicativeModifierArray[YrelWrathful].Modifier*100" player="1" precision="0"/>%</c> Damage
 
 Affix/Name/YrelMinorGiftoftheNaaru=Minor Gift of the Naaru
 Affix/Tooltip/YrelMinorGiftoftheNaaru=Gain <c val="#TooltipNumbers">Gift of the Naaru</c>.<n/><n/>Gift of the Naaru additionally heals the <c val="#TooltipNumbers">3</c> nearest lowest Health allied Minions, Mercenaries, and Summons.
@@ -2180,6 +2372,26 @@ Affix/Name/YrelHeavySwipe=Heavy Swipe
 Affix/Tooltip/YrelHeavySwipe=<c val="#TooltipGreen">+0.25s</c> Righteous Hammer Stun Duration
 Affix/SimpleDisplayText/YrelHeavySwipe=Increases Righteous Hammer's Stun duration.
 Affix/Tooltip/Append/YrelHeavySwipe=
+
+Affix/Name/YrelDivineRest=Divine Rest
+Affix/Tooltip/YrelDivineRest=Divine Purpose restores <c val="#TooltipNumbers">25</c> Mana.
+Affix/SimpleDisplayText/YrelDivineRest=Divine Purpose restores Mana.
+Affix/Tooltip/Append/YrelDivineRest=
+
+Affix/Name/YrelHolyFire=Holy Fire
+Affix/Tooltip/YrelHolyFire=Consecration grants <c val="#TooltipNumbers">10</c> Armor to allied Heroes and reduces the Armor of non-Structure enemies by <c val="#TooltipNumbers">10</c> within its area.
+Affix/SimpleDisplayText/YrelHolyFire=Consecration grants Armor to allies, reduces enemy Armor.
+Affix/Tooltip/Append/YrelHolyFire=
+
+Affix/Name/YrelPurposeful=Purposeful
+Affix/Tooltip/YrelPurposeful=Basic Attacks reduce the cooldown of Divine Purpose by <c val="#TooltipNumbers">1</c> second.<n/><n/><c val="#TooltipGreen">+100%</c> Divine Purpose Cooldown Reduction from being Stunned or Silenced while charging skills.
+Affix/SimpleDisplayText/YrelPurposeful=Basic Attacks reduce the cooldown of Divine Purpose.
+Affix/Tooltip/Append/YrelPurposeful=
+
+Affix/Name/YrelConcentratedVindication=Concentrated Vindication
+Affix/Tooltip/YrelConcentratedVindication=<c val="#TooltipGreen">+50%</c> Consecration Radius and Duration.<n/><n/>Consecration increases Vindication's damage and healing by <c val="#TooltipNumbers"><d ref="Accumulator,YrelConsecrationVindicationAccumulator,Scale" precision="1" /></c> per stack.
+Affix/SimpleDisplayText/YrelConcentratedVindication=Increases Consecration's radius and duration. Stacks affect Vindication's damage and healing.
+Affix/Tooltip/Append/YrelConcentratedVindication=
 
 Affix/Name/BoltoftheStorm=Bolt of the Storm
 Affix/Tooltip/BoltoftheStorm=<c val="#TooltipNumbers">Cooldown: 70 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to teleport to a nearby location.
@@ -2234,6 +2446,11 @@ Abil/Name/AffixSprint=Sprint
 Button/Name/AffixSprint=Sprint
 Button/Tooltip/AffixSprint=Activate to gain <c val="#TooltipNumbers">75%</c> Movement Speed for <c val="#TooltipNumbers">3</c> seconds.
 Button/SimpleDisplayText/AffixSprint=Activate to gain Movement Speed.
+
+Affix/Name/Cleanse=Cleanse
+Affix/Tooltip/Cleanse=<c val="#TooltipNumbers">Cooldown: 60 seconds</c> <c val="747A84">(-30s per stack)</c><n/><n/><c val="dd5588">Active:</c> Activate to make target ally Unstoppable for <c val="#TooltipNumbers">1</c> <c val="747A84">(+1s per stack)</c> second. Cannot be cast on yourself.
+Affix/SimpleDisplayText/Cleanse=<c val="dd5588">Active:</c> Activate to make an ally Unstoppable.
+Affix/Tooltip/Append/Cleanse=<n/><n/>Cooldown: <c val="#TooltipNumbers"><d ref="Abil,TalentCleanse,Cost[0].Cooldown.TimeUse" precision="2"/></c> seconds<n/>Unstoppable Duration: <c val="#TooltipNumbers"><d ref="Behavior,TalentCleanseBuff,Duration" precision="2"/></c> seconds
 
 Affix/Name/MoreOptions=More Options
 Affix/Tooltip/MoreOptions=<c val="#TooltipGreen">+1</c> Option when selecting Boons or Curses.<n/><c val="#TooltipGreen">+2</c> Boon and Curse Rerolls.

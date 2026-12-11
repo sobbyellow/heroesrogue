@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+  
+  <CEffectSet id="RexxarFeignDeathCastSet">
+    <EffectArray value="RexxarAngryMishaSet" />
+  </CEffectSet>
+  <CEffectSet id="RexxarAngryMishaSet">
+    <Chance value="0" />
+    <EffectArray value="RexxarMendPetFindMisha" />
+    <EffectArray value="RexxarBestialWrathCastSet" />
+  </CEffectSet>
+</Catalog>

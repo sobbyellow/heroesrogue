@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+  
+  
+  <CBehaviorBuff id="ChromieTimeOutBehavior">
+    <Period value="0.0625" />
+    <PeriodicEffect value="ChromieTimeOutBehaviorSearch" />
+  </CBehaviorBuff>
+
+  <CEffectEnumArea id="ChromieTimeOutBehaviorSearch">
+    <Chance value="0" />
+    <SearchFilters value="-;Player,Ally,Neutral,ImmuneToAOE,Missile,Item,Stasis,Dead,Hidden,Invulnerable,Unstoppable" />
+    <AreaArray Effect="ChromieTimeOutPausedApplyBehavior">
+      <Radius value="500" />
+    </AreaArray>
+  </CEffectEnumArea>
+
+  <CEffectApplyBehavior id="ChromieTimeOutPausedApplyBehavior" parent="StormSlowApply">
+    <Behavior value="ChromieTimeOutPaused" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="ChromieTimeOutPaused" parent="StormSlowParent">
+    <Duration value="0.125" />
+    <BuffFlags index="RefreshStack" value="1" />
+    <Modification>
+      <UnifiedMoveSpeedFactor value="-0.75" />
+      <AdditiveAttackSpeedFactor value="-0.75" />
+    </Modification>
+  </CBehaviorBuff>
+
+</Catalog>

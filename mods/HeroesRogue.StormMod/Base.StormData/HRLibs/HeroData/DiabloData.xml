@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+  <CEffectSet id="DiabloShadowChargeKnockbackTerrainImpactSet">
+    <EffectArray value="DiabloHellgateModifyCooldown" />
+  </CEffectSet>
+  <CEffectSet id="DiabloOverpowerInitialSet">
+    <EffectArray value="DiabloHellgateModifyCooldown" />
+  </CEffectSet>
+
+  <CEffectModifyUnit id="DiabloHellgateModifyCooldown">
+    <Chance value="0" />
+    <ValidatorArray value="TargetNotUnstoppable" />
+    <ValidatorArray value="TargetIsHero" />
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="DiabloHellgate,Execute" CooldownOperation="Add" CooldownTimeUse="-15" />
+  </CEffectModifyUnit>
+  
+  <CEffectSet id="DiabloSoulShieldInitialSet">
+    <EffectArray value="DiabloBlackSoulstoneSoulShieldApplyPhysicalArmorBehavior" />
+  </CEffectSet>
+  <CEffectApplyBehavior id="DiabloBlackSoulstoneSoulShieldApplyPhysicalArmorBehavior">
+    <Chance value="0" />
+    <WhichUnit Value="Caster" />
+    <Behavior value="DiabloSoulShieldPhysicalArmor" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="DiabloSoulShieldPhysicalArmor" parent="StormArmor">
+    <Duration value="4" />
+    <ArmorModification>
+      <ArmorSet index="Hero">
+        <ArmorMitigationTable index="Basic" value="25">
+          <AccumulatorArray value="DiabloBlackSoulstoneSoulShieldTalentAccumulator" />
+        </ArmorMitigationTable>
+      </ArmorSet>
+      <ArmorSet index="Merc">
+        <ArmorMitigationTable index="Basic" value="25">
+          <AccumulatorArray value="DiabloBlackSoulstoneSoulShieldTalentAccumulator" />
+        </ArmorMitigationTable>
+      </ArmorSet>
+      <ArmorSet index="Monster">
+        <ArmorMitigationTable index="Basic" value="25">
+          <AccumulatorArray value="DiabloBlackSoulstoneSoulShieldTalentAccumulator" />
+        </ArmorMitigationTable>
+      </ArmorSet>
+      <ArmorSet index="Summon">
+        <ArmorMitigationTable index="Basic" value="25">
+          <AccumulatorArray value="DiabloBlackSoulstoneSoulShieldTalentAccumulator" />
+        </ArmorMitigationTable>
+      </ArmorSet>
+      <ArmorSet index="Structure">
+        <ArmorMitigationTable index="Basic" value="25">
+          <AccumulatorArray value="DiabloBlackSoulstoneSoulShieldTalentAccumulator" />
+        </ArmorMitigationTable>
+      </ArmorSet>
+      <ArmorSet index="Minion">
+        <ArmorMitigationTable index="Basic" value="25">
+          <AccumulatorArray value="DiabloBlackSoulstoneSoulShieldTalentAccumulator" />
+        </ArmorMitigationTable>
+      </ArmorSet>
+    </ArmorModification>
+  </CBehaviorBuff>
+
+</Catalog>

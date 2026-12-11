@@ -6214,7 +6214,7 @@
             <String String="Thrall">
                 <Field Id="HeroSpecific" />
             </String>
-            <String String="ThrallFrostwolfPack">
+            <String String="ThrallMasteryManaTide">
                 <Field Id="TalentsAdd" />
             </String>
             <String String="ThrallAncestralWrath">
@@ -6442,6 +6442,29 @@
                 <Field Id="HeroSpecific" />
             </String>
             <String String="1 PerStackDelta Add Effect,ThrallFrostwolfResilienceCreateHealer,MultiplicativeModifierArray[ThrallHealthyFrostwolf].Modifier 0.25">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ThrallWindRush">
+            <String String="Assets/Textures/storm_ui_icon_talent_boltofthestorm.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Thrall">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="ThrallWindRush">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,ThrallWindRushModifyUnit,Chance 1">
                 <Field Id="CatalogModification" />
             </String>
             <Int Int="1">
@@ -9702,6 +9725,29 @@
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
+        <Instances Id="AlexstraszaPacified">
+            <String String="Assets/Textures/storm_ui_icon_alexstrasza_pacify.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Alexstrasza">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="AlexstraszaPacify">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Effect,AlexstraszaPacifyModifyCooldownHealed,Cost[0].Cooldown.TimeUse -30">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
         <Instances Id="AnaPoisonDart">
             <String String="Assets/Textures/storm_ui_icon_ana_healing_dart_b.dds">
                 <Field Id="Icon" />
@@ -9791,6 +9837,32 @@
                 <Field Id="CatalogModification" />
             </String>
             <String String="1 PerStackDelta Add Behavior,AnaSleepDart,Duration 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="AnaDeadlyDose">
+            <String String="Assets/Textures/storm_ui_icon_ana_debilitatingdart.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Ana">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="AnaDebilitatingDart">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,AnaDebilitatingDart,Duration 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,AnaDebilitatingDartSlow,Duration 1">
                 <Field Id="CatalogModification" Index="1" />
             </String>
             <Int Int="2">
@@ -10326,6 +10398,38 @@
                 <Field Id="CatalogModification" Index="2" />
             </String>
             <Int Int="3">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="BrightwingStablePhasing">
+            <String String="Assets/Textures/storm_ui_icon_brightwing_stasis.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="FaerieDragon">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="BrightwingPhaseOut">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,BrightwingPhaseOutApplyStasisBehavior,Chance 0">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Effect,BrightwingBetterPhaseOutApplyStasisBehavior,Chance 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStackDelta Add Abil,BrightwingPhaseOut,Cost.Cooldown.TimeUse -10">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <String String="1 Flat Set Effect,BrightwingPhaseOutCancelCooldownAdd,Chance 1">
+                <Field Id="CatalogModification" Index="3" />
+            </String>
+            <Int Int="4">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -10906,6 +11010,32 @@
             </String>
             <Int Int="1">
                 <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="LiLiGoGo">
+            <String String="Assets/Textures/storm_ui_icon_talent_cleanse.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="LiLi">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="LiLiLetsGo">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Multiply Effect,LiLiLetsGoFastFeetTalentModifyPlayerCooldown,Cost[0].Cooldown.TimeUse 4">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,TalentCleanseBuff,Duration 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
         <Instances Id="LtMoralesStabilizerMedpacks">
@@ -11763,6 +11893,32 @@
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
+        <Instances Id="UtherLendAHand">
+            <String String="Assets/Textures/storm_ui_icon_talent_cleanse.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Uther">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="UtherHandOfProtection">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,UtherHandOfProtectionBuff,Duration 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,UtherHandOfProtectionModifyUnit,Cost[0].CooldownTimeUse 2">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
         <Instances Id="WhitemaneHolySmite">
             <String String="Assets/Textures/storm_ui_icon_whitemane_desperation.dds">
                 <Field Id="Icon" />
@@ -11960,6 +12116,674 @@
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
+        <Instances Id="WhitemaneIntercession">
+            <String String="Assets/Textures/storm_ui_icon_whitemane_intercession.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Whitemane">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="WhitemaneIntercession">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Abil,WhitemaneIntercession,Cost.Cooldown.TimeUse -45">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,TalentCleanseBuff,Duration 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 Flat Set Effect,WhitemaneIntercessionApplyZeal,Chance 1">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <Int Int="3">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="AnubarakTheTraitorKing">
+            <String String="Assets/Textures/storm_ui_icon_talent_hardenedshield.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Anubarak">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="AnubarakTheTraitorKing">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,AnubarakTheTraitorKingPassiveBuff,ArmorModification.ArmorSet[Hero].ArmorMitigationTable[Ability] 20">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,AnubarakTheTraitorKingPassiveBuff,ArmorModification.ArmorSet[Merc].ArmorMitigationTable[Ability] 20">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,AnubarakTheTraitorKingPassiveBuff,ArmorModification.ArmorSet[Monster].ArmorMitigationTable[Ability] 20">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,AnubarakTheTraitorKingPassiveBuff,ArmorModification.ArmorSet[Summon].ArmorMitigationTable[Ability] 20">
+                <Field Id="CatalogModification" Index="3" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,AnubarakTheTraitorKingPassiveBuff,ArmorModification.ArmorSet[Structure].ArmorMitigationTable[Ability] 20">
+                <Field Id="CatalogModification" Index="4" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,AnubarakTheTraitorKingPassiveBuff,ArmorModification.ArmorSet[Minion].ArmorMitigationTable[Ability] 20">
+                <Field Id="CatalogModification" Index="5" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,AnubarakTheTraitorKingPassiveBuff,Modification.VitalMaxFractionArray[Life] 0.1">
+                <Field Id="CatalogModification" Index="6" />
+            </String>
+            <Int Int="7">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ChoTwilightVeil">
+            <String String="Assets/Textures/storm_ui_icon_talent_hardenedshield.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Cho">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="ChoTwilightVeil">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,ChoTwilightVeilUnrevealableApplyBehavior,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ChoScorchingShell">
+            <String String="Assets/Textures/storm_ui_icon_cho_moltenblock.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Cho">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="ChoTalentMoltenBlock">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Effect,ChoMoltenBlockHeal,RechargeVitalRate 0.04">
+                <Field Id="Scaling" />
+            </String>
+            <Int Int="1">
+                <Field Id="ScalingCount" />
+            </Int>
+            <String String="1 PerStackDelta Multiply Actor,ChoMoltenBlockBuff,Scale 2">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,ChoTalentMoltenBlockDamageSearch,AreaArray[0].Radius 2">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 Flat Set Effect,ChoMoltenBlockHeal,Chance 1">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <Int Int="3">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="RexxarHardenedSkin">
+            <String String="Assets/Textures/storm_ui_icon_talent_hardenedshield.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Rexxar">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="RexxarHardenedSkin">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Abil,RexxarHardenedSkin,Cost.Cooldown.TimeUse -20">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="RexxarPrimalIntimidation">
+            <String String="Assets/Textures/storm_ui_icon_talent_imposingpresence.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Rexxar">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="RexxarSpiritBondPrimalIntimidation">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Effect,TalentImposingPresenceActivatedSearch,AreaArray[0].Radius 2.5">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Multiply Actor,HeroGenericImposingPresenceCast,Scale 1.5">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="RexxarAngryMisha">
+            <String String="Assets/Textures/storm_ui_icon_rexxar_feigndeath.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Rexxar">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="RexxarFeignDeath">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,RexxarAngryMishaSet,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="DiabloHellgate">
+            <String String="Assets/Textures/storm_ui_icon_talent_boltofthestorm.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Diablo">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="DiabloHellgate">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,DiabloHellgateModifyCooldown,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="DiabloSoulArmor">
+            <String String="Assets/Textures/storm_ui_icon_talent_hardenedshield.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Diablo">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="DiabloSoulShield">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,DiabloBlackSoulstoneSoulShieldApplyPhysicalArmorBehavior,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ETCStunningLightning">
+            <String String="Assets/Textures/storm_ui_icon_talent_boltofthestorm.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="L90ETC">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="L90ETCRidetheLightning">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,ETCStunningLightningBehavior,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="SonyaIgnorePain">
+            <String String="Assets/Textures/storm_ui_icon_sonya_ignorepain.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Barbarian">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="BarbarianIgnorePain">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,SonyaWhirlwindIgnorePainModifyDuration,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Effect,SonyaWhirlwindIgnorePainReduceCooldown,Chance 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="TyraelDefenseOfTheAngels">
+            <String String="Assets/Textures/storm_ui_icon_talent_hardenedshield.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Tyrael">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="TyraelDefenseOfTheAngels">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Effect,TyraelDefenseoftheAngelsModifyDuration,Value 0.5">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Effect,TyraelDefenseoftheAngelsBasicAttackModifyDuration,Value 0.5">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ChromiePaused">
+            <String String="Assets/Textures/storm_ui_icon_chromie_timeblock.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Chromie">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="ChromieTimeOut">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,ChromieTimeOutBehaviorSearch,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="JainaImprovedIceBlock">
+            <String String="Assets/Textures/storm_ui_icon_talent_iceblock.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Jaina">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 Effect,JainaImprovedIceBlockDamage,Amount 0.04">
+                <Field Id="Scaling" />
+            </String>
+            <Int Int="1">
+                <Field Id="ScalingCount" />
+            </Int>
+            <String String="OncePerGame libHRGE_JainaImprovedIceBlockOncePerGame">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+            <String String="1 Flat Set Effect,JainaImprovedIceBlockDamageAoEApplyBehavior,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="JainaIceBlink">
+            <String String="Assets/Textures/storm_ui_icon_talent_boltofthestorm.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Jaina">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="JainaFrigidTransmission">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,JainaIceBlinkModifyUnit,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="KerriganPrimalZerg">
+            <String String="Assets/Textures/storm_ui_icon_kerrigan_chrysalis.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Kerrigan">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="KerriganChrysalis">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="UnitBehaviorChange libHRGE_KerriganPrimalZergUnitBehaviorChange KerriganPrimalZergBehavior">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+            <String String="1 Flat Set Effect,KerriganPrimalZergApplyBehavior,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="KerriganPsionicShift">
+            <String String="Assets/Textures/storm_ui_icon_talent_boltofthestorm.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Kerrigan">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="KerriganPsionicShift">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,KerriganPsionicShiftModifyUnit,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="RagnarosSubmergedInFlames">
+            <String String="Assets/Textures/storm_ui_icon_ragnaros_submerge.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Ragnaros">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="RagnarosSubmerge">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 RagnarosSubmergedInFlamesCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="OncePerGame libHRGE_RagnarosSubmergedInFlamesOncePerGame">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="AlarakReadTheFinePrint">
+            <String String="Assets/Textures/storm_ui_icon_alarak_hastybargain.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Alarak">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="AlarakHastyBargain">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,AlarakHastyBargainModifyHastyBargainTokenCounter,Chance 0">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ZeratulTwilightFalls">
+            <String String="Assets/Textures/storm_ui_icon_zeratul_mightofnerazim.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Zeratul">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="ZeratulTwilightFalls">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Multiply Effect,ZeratulCleaveMightOfTheNerazimTalentDamage,Amount 2">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,ZeratulSingularitySpikeMightOfTheNerazimDamage,Amount 2">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="MeiSturdyIce">
+            <String String="Assets/Textures/storm_ui_icon_mei_trait.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="MeiOW">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 PerStackDelta Multiply Behavior,MeiOWCryoFreezeShieldBuff,DamageResponse.ModifyLimit 2">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Effect,MeiOWCryoFreezeShieldBuffStackRemoveBehavior,Chance 0">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ArthasIceboundFortitude">
+            <String String="Assets/Textures/storm_ui_icon_talent_icebound_fortitude.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Arthas">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="ArthasIceboundFortitude">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,ArthasIceboundFortitudeCasterBehavior,Duration 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,ArthasIceboundFortitudeApplyCCReductionBehavior,Duration 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,ArthasIceboundFortitudeCasterBehavior,ArmorModification.AllArmorBonus 50">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <Int Int="3">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="GarroshDoubleUp">
+            <String String="Assets/Textures/storm_ui_icon_garrosh_armor_up.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Legendary">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Garrosh">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="GarroshArmorUpDoubleUp">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Multiply Accumulator,GarroshArmorUpHealthToArmor,Ratio 2">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Accumulator,GarroshArmorUpHealthToArmor,MaxAccumulation 75">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStackDelta Multiply Accumulator,GarroshArmorUpDoubleUpHealthToArmor,Ratio 2">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <Int Int="3">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ImperiusImpervious">
+            <String String="Assets/Textures/storm_ui_icon_imperius_item_02.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Imperius">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="ImperiusImpervious">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,ImperiusImperviousDurationController,Duration 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Behavior,ImperiusImperviousSpellArmor,ArmorModification.ArmorSet[Hero].ArmorMitigationTable[Basic] 75">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 Flat Set Behavior,ImperiusImperviousSpellArmor,ArmorModification.ArmorSet[Merc].ArmorMitigationTable[Basic] 75">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <String String="1 Flat Set Behavior,ImperiusImperviousSpellArmor,ArmorModification.ArmorSet[Monster].ArmorMitigationTable[Basic] 75">
+                <Field Id="CatalogModification" Index="3" />
+            </String>
+            <String String="1 Flat Set Behavior,ImperiusImperviousSpellArmor,ArmorModification.ArmorSet[Summon].ArmorMitigationTable[Basic] 75">
+                <Field Id="CatalogModification" Index="4" />
+            </String>
+            <String String="1 Flat Set Behavior,ImperiusImperviousSpellArmor,ArmorModification.ArmorSet[Structure].ArmorMitigationTable[Basic] 75">
+                <Field Id="CatalogModification" Index="5" />
+            </String>
+            <String String="1 Flat Set Behavior,ImperiusImperviousSpellArmor,ArmorModification.ArmorSet[Minion].ArmorMitigationTable[Basic] 75">
+                <Field Id="CatalogModification" Index="6" />
+            </String>
+            <Int Int="7">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="LeoricShroudoftheDeadKing">
+            <String String="Assets/Textures/storm_ui_icon_talent_hardenedshield.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Leoric">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="LeoricShroudoftheDeadKingTalent">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,LeoricShroudoftheDeadKingProtectedBuff,Duration 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
         <Instances Id="PrivateMedivac">
             <String String="Assets/Textures/storm_ui_icon_medic_medivacdropship_b.dds">
                 <Field Id="Icon" />
@@ -12032,6 +12856,47 @@
                 <Field Id="CatalogModification" />
             </String>
             <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="GazloweEZPZDimensionalRipper">
+            <String String="Assets/Textures/storm_ui_icon_talent_imposingpresence.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Tinker">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="TinkerMasteryEZPZDimensionalRipper">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 TalentImposingPresenceCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,GazloweDethLazorEZPZDimensionalRipperBehavior,ArmorModification.AllArmorBonus 35">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,GazloweDethLazorEZPZDimensionalRipperBehavior,Duration 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,GazloweDethLazorEZPZDimensionalRipperActivatedSearch,AreaArray[0].Radius 1.25">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <String String="1 PerStackDelta Multiply Actor,GazloweDethLazorEZPZDimensionalRipperCast,Scale 1.25">
+                <Field Id="CatalogModification" Index="3" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,GazloweDethLazorEZPZDimensionalRipperActivatedDebuff,Duration 1">
+                <Field Id="CatalogModification" Index="4" />
+            </String>
+            <Int Int="5">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -12142,6 +13007,32 @@
                 <Field Id="CatalogModification" />
             </String>
             <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ZaryaUnyieldingDefender">
+            <String String="Assets/Textures/storm_ui_icon_zarya_unyieldingdefender.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Zarya">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="ZaryaUnyieldingDefender">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,ZaryaUnyieldingDefenderCreateHealer,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Effect,ZaryaUnyieldingDefenderParticleGrenadeModifyUnit,Chance 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -12399,13 +13290,76 @@
             <Int Int="1">
                 <Field Id="QuestRetainCount" />
             </Int>
-            <String String="1 Flat Set Effect,YrelConsecrationSet,Chance 1">
+            <String String="1 Flat Set Effect,YrelConsecrationCastSet,Chance 1">
                 <Field Id="CatalogModification" />
             </String>
             <String String="1 Flat Set Effect,YrelAvengingWrathConsecrationSet,Chance 1">
                 <Field Id="CatalogModification" Index="1" />
             </String>
             <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelVindicated">
+            <Int Int="0">
+                <Field Id="Max" />
+            </Int>
+            <String String="Assets/Textures/storm_ui_icon_yrel_vindication.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 PerStack Set Effect,YrelVindicationDamage,MultiplicativeModifierArray[YrelVindicated].Modifier 0.1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStack Set Effect,YrelConsecrationDamage,MultiplicativeModifierArray[YrelVindicated].Modifier 0.1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelConcussion">
+            <Int Int="0">
+                <Field Id="Max" />
+            </Int>
+            <String String="Assets/Textures/storm_ui_icon_yrel_righteous_hammer.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 PerStack Set Effect,YrelRighteousHammerDamage,MultiplicativeModifierArray[YrelConcussion].Modifier 0.1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelWrathful">
+            <Int Int="0">
+                <Field Id="Max" />
+            </Int>
+            <String String="Assets/Textures/storm_ui_icon_yrel_avenging_wrath.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 PerStack Set Effect,YrelAvengingWrathDamage,MultiplicativeModifierArray[YrelWrathful].Modifier 0.1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -12449,6 +13403,116 @@
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
+        <Instances Id="YrelDivineRest">
+            <String String="Assets/Textures/storm_ui_icon_yrel_divine_purpose.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 Flat Set Effect,YrelDivinePurposeManaRestore,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelHolyFire">
+            <String String="Assets/Textures/affix_icon_yrel_consecration.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <User Type="Affix" Instance="YrelConsecration">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelConsecrationArmorReductionApplyBehavior,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Effect,YrelConsecrationArmorApplyBehavior,Chance 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelPurposeful">
+            <String String="Assets/Textures/storm_ui_icon_yrel_divine_purpose.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 Flat Set Effect,YrelPurposefulModifyCooldown,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Effect,DivinePurposeModifyCooldown,Cost[0].CooldownTimeUse -3">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelConcentratedVindication">
+            <String String="Assets/Textures/affix_icon_yrel_consecration.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Legendary">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <User Type="Affix" Instance="YrelConsecration">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 YrelConcentratedVindicationCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Actor,YrelConsecrationModel,Scale 0.775">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Effect,YrelConsecrationSearch,AreaArray[0].Radius 2">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStackDelta Add Effect,YrelConsecrationTrackingSearch,AreaArray[0].Radius 2">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <String String="1 PerStackDelta Add Effect,YrelConsecrationAllySearch,AreaArray[0].Radius 2">
+                <Field Id="CatalogModification" Index="3" />
+            </String>
+            <String String="1 PerStackDelta Add Effect,YrelConsecrationTrackingAllySearch,AreaArray[0].Radius 2">
+                <Field Id="CatalogModification" Index="4" />
+            </String>
+            <String String="1 PerStackDelta Add Effect,YrelConsecrationCreatePersistent,PeriodCount 6">
+                <Field Id="CatalogModification" Index="5" />
+            </String>
+            <String String="1 PerStackDelta Add Effect,YrelConsecrationTrackingCreatePersistent,PeriodCount 48">
+                <Field Id="CatalogModification" Index="6" />
+            </String>
+            <Int Int="7">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
         <Instances Id="BoltoftheStorm">
             <String String="Assets/Textures/storm_ui_icon_talent_boltofthestorm.dds">
                 <Field Id="Icon" />
@@ -12462,6 +13526,27 @@
             <String String="Abil/FlashoftheStorms">
                 <Field Id="CooldownLink" />
             </String>
+            <String String="Alarak">
+                <Field Id="HeroesExcluded" />
+            </String>
+            <String String="Diablo">
+                <Field Id="HeroesExcluded" Index="1" />
+            </String>
+            <String String="L90ETC">
+                <Field Id="HeroesExcluded" Index="2" />
+            </String>
+            <String String="Jaina">
+                <Field Id="HeroesExcluded" Index="3" />
+            </String>
+            <String String="Kerrigan">
+                <Field Id="HeroesExcluded" Index="4" />
+            </String>
+            <String String="Thrall">
+                <Field Id="HeroesExcluded" Index="5" />
+            </String>
+            <Int Int="6">
+                <Field Id="HeroesExcludedCount" />
+            </Int>
             <String String="GenericTalentFlashoftheStorms">
                 <Field Id="TalentsDisable" />
             </String>
@@ -12488,6 +13573,51 @@
             <String String="Abil/HardenedShield">
                 <Field Id="CooldownLink" />
             </String>
+            <String String="Tank">
+                <Field Id="HeroTags" />
+            </String>
+            <String String="Bruiser">
+                <Field Id="HeroTags" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="HeroTagsCount" />
+            </Int>
+            <String String="Anubarak">
+                <Field Id="HeroesExcluded" />
+            </String>
+            <String String="Cho">
+                <Field Id="HeroesExcluded" Index="1" />
+            </String>
+            <String String="Rexxar">
+                <Field Id="HeroesExcluded" Index="2" />
+            </String>
+            <String String="Barbarian">
+                <Field Id="HeroesExcluded" Index="3" />
+            </String>
+            <String String="Tyrael">
+                <Field Id="HeroesExcluded" Index="4" />
+            </String>
+            <String String="Diablo">
+                <Field Id="HeroesExcluded" Index="5" />
+            </String>
+            <String String="Arthas">
+                <Field Id="HeroesExcluded" Index="6" />
+            </String>
+            <String String="Garrosh">
+                <Field Id="HeroesExcluded" Index="7" />
+            </String>
+            <String String="Tinker">
+                <Field Id="HeroesExcluded" Index="8" />
+            </String>
+            <String String="Imperius">
+                <Field Id="HeroesExcluded" Index="9" />
+            </String>
+            <String String="Leoric">
+                <Field Id="HeroesExcluded" Index="10" />
+            </String>
+            <Int Int="11">
+                <Field Id="HeroesExcludedCount" />
+            </Int>
             <String String="GenericTalentHardenedShield">
                 <Field Id="TalentsDisable" />
             </String>
@@ -12514,6 +13644,33 @@
             <String String="Abil/TalentBucketIceBlock">
                 <Field Id="CooldownLink" />
             </String>
+            <String String="FaerieDragon">
+                <Field Id="HeroesExcluded" />
+            </String>
+            <String String="Cho">
+                <Field Id="HeroesExcluded" Index="1" />
+            </String>
+            <String String="Chromie">
+                <Field Id="HeroesExcluded" Index="2" />
+            </String>
+            <String String="Jaina">
+                <Field Id="HeroesExcluded" Index="3" />
+            </String>
+            <String String="Kerrigan">
+                <Field Id="HeroesExcluded" Index="4" />
+            </String>
+            <String String="Ragnaros">
+                <Field Id="HeroesExcluded" Index="5" />
+            </String>
+            <String String="Rexxar">
+                <Field Id="HeroesExcluded" Index="6" />
+            </String>
+            <String String="MeiOW">
+                <Field Id="HeroesExcluded" Index="7" />
+            </String>
+            <Int Int="8">
+                <Field Id="HeroesExcludedCount" />
+            </Int>
             <String String="GenericTalentIceBlock">
                 <Field Id="TalentsDisable" />
             </String>
@@ -12531,7 +13688,7 @@
             <String String="Assets/Textures/storm_ui_icon_talent_imposingpresence.dds">
                 <Field Id="Icon" />
             </String>
-            <String String="Rare">
+            <String String="Uncommon">
                 <Field Id="Rarity" />
             </String>
             <Int Int="1">
@@ -12540,6 +13697,15 @@
             <String String="Abil/TalentImposingPresence">
                 <Field Id="CooldownLink" />
             </String>
+            <String String="Rexxar">
+                <Field Id="HeroesExcluded" />
+            </String>
+            <String String="Tinker">
+                <Field Id="HeroesExcluded" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="HeroesExcludedCount" />
+            </Int>
             <String String="GenericTalentImposingPresence">
                 <Field Id="TalentsDisable" />
             </String>
@@ -12569,6 +13735,21 @@
             <String String="Abil/TalentRewind">
                 <Field Id="CooldownLink" />
             </String>
+            <String String="Alarak">
+                <Field Id="HeroesExcluded" />
+            </String>
+            <String String="Zarya">
+                <Field Id="HeroesExcluded" Index="1" />
+            </String>
+            <String String="Zeratul">
+                <Field Id="HeroesExcluded" Index="2" />
+            </String>
+            <String String="LostVikings">
+                <Field Id="HeroesExcluded" Index="3" />
+            </String>
+            <Int Int="4">
+                <Field Id="HeroesExcludedCount" />
+            </Int>
             <String String="GenericTalentRewind">
                 <Field Id="TalentsDisable" />
             </String>
@@ -12647,6 +13828,21 @@
             <String String="Abil/ShrinkRay">
                 <Field Id="CooldownLink" />
             </String>
+            <String String="Healer">
+                <Field Id="HeroTags" />
+            </String>
+            <Int Int="1">
+                <Field Id="HeroTagsCount" />
+            </Int>
+            <String String="Alexstrasza">
+                <Field Id="HeroesExcluded" />
+            </String>
+            <String String="Ana">
+                <Field Id="HeroesExcluded" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="HeroesExcludedCount" />
+            </Int>
             <String String="GenericTalentShrinkRay">
                 <Field Id="TalentsDisable" />
             </String>
@@ -12685,6 +13881,15 @@
             <Int Int="1">
                 <Field Id="BehaviorsAddCount" />
             </Int>
+            <String String="1 Flat Set Abil,TalentScoutingDrone,Range 6">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Actor,ScoutingDroneRangeSplat,Scale 6">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
         </Instances>
         <Instances Id="Sprint">
             <String String="Assets/Textures/storm_ui_icon_talent_sprint.dds">
@@ -12704,6 +13909,62 @@
             </String>
             <Int Int="1">
                 <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Cleanse">
+            <Int Int="2">
+                <Field Id="Max" />
+            </Int>
+            <String String="Assets/Textures/storm_ui_icon_talent_cleanse.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/TalentCleanse">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="Healer">
+                <Field Id="HeroTags" />
+            </String>
+            <Int Int="1">
+                <Field Id="HeroTagsCount" />
+            </Int>
+            <String String="LiLi">
+                <Field Id="HeroesExcluded" />
+            </String>
+            <String String="Uther">
+                <Field Id="HeroesExcluded" Index="1" />
+            </String>
+            <String String="Whitemane">
+                <Field Id="HeroesExcluded" Index="2" />
+            </String>
+            <Int Int="3">
+                <Field Id="HeroesExcludedCount" />
+            </Int>
+            <String String="GenericTalentCleanse">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 GenericCleanseItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 PerStackDeltaExclFirst Add Abil,TalentCleanse,Cost.Cooldown.TimeUse -30">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDeltaExclFirst Add Behavior,TalentCleanseBuff,Duration 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
     </CUser>

@@ -1,0 +1,14 @@
+include "HRLibs/HRTriggersLib"
+
+bool libHRGE_KerriganPrimalZergUnitBehaviorChange (bool testConds, bool runActions) {
+    unit eventUnit = EventUnit();
+    int player = UnitGetOwner(eventUnit);
+    while ((UnitHasBehavior2(eventUnit, "KerriganPrimalZergBehavior") == true)) {
+        while ((UnitHasBehaviorWithCategoryFlag(eventUnit, c_behaviorCategoryTimeStop) == true) || libHRGE_gamePaused) {
+            Wait(0.0625, c_timeGame);
+        }
+        libHRGE_ModifyAllCooldowns(eventUnit, -(0.2) / 16, true, true, false);
+        Wait(0.0625, c_timeGame);
+    }
+    return true;
+}

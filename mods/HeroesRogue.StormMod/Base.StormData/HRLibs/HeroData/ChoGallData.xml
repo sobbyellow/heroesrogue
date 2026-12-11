@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+  
+  <CEffectSet id="ChoTwilightVeilCastSet">
+    <EffectArray value="ChoTwilightVeilUnrevealableApplyBehavior" />
+  </CEffectSet>
+  <CEffectApplyBehavior id="ChoTwilightVeilUnrevealableApplyBehavior">
+    <Chance value="0" />
+    <Behavior value="ChoOgreHideTwilightVeilUnrevealable" />
+  </CEffectApplyBehavior>
+  
+  <CBehaviorBuff id="ChoOgreHideTwilightVeilUnrevealable" parent="StormUnrevealableCloak">
+    <Duration value="4" />
+  </CBehaviorBuff>
+
+  <CEffectSet id="ChoMoltenBlockImpactSet">
+    <EffectArray value="ChoMoltenBlockHeal" />
+  </CEffectSet>
+
+  <CEffectCreateHealer id="ChoMoltenBlockHeal" parent="StormSelfOnlyHealingSpell">
+    <Chance value="0" />
+    <ImpactUnit Value="Caster" />
+    <RechargeVitalRate value="14" />
+    <MultiplicativeModifierArray Validator="TargetIsHero" Modifier="1.5" Crit="1" />
+    <SourceButtonFace value="ChoMoltenBlock" />
+  </CEffectCreateHealer>
+
+</Catalog>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+
+  <CEffectSet id="L90ETCRidetheLightningImpactSet">
+    <EffectArray value="ETCStunningLightningBehavior" />
+  </CEffectSet>
+  <CEffectApplyBehavior id="ETCStunningLightningBehavior">
+    <ValidatorArray value="TargetNotUnstoppable" />
+    <Chance value="0" />
+    <Behavior value="ETCStunningLightning" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="ETCStunningLightning" parent="StormStun">
+    <Duration value="1.75" />
+  </CBehaviorBuff>
+
+</Catalog>

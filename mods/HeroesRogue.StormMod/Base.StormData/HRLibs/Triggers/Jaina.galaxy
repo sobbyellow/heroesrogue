@@ -1,0 +1,12 @@
+include "HRLibs/HRTriggersLib"
+
+const fixed libHRGE_JainaFrostbiteStacks = 12000;
+
+bool libHRGE_JainaImprovedIceBlockOncePerGame (bool testConds, bool runActions) {
+    unit playerUnit = libHRGE_GetPlayerHeroUnit(libHRGE_player);
+    fixed stacks = UnitGetTokenCount(playerUnit, "JainaFrostbiteTokenCounter");
+    if (stacks < libHRGE_JainaFrostbiteStacks) {
+        UnitSetTokenCount(playerUnit, "JainaFrostbiteTokenCounter", libHRGE_JainaFrostbiteStacks - stacks, playerUnit);
+    }
+    return true;
+}

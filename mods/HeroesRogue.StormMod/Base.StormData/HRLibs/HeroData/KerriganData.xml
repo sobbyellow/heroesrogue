@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+  <CEffectDamage id="KerriganWeaponDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganWeaponFuryOfTheSwarmDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganUltraliskChargeDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganImpalingBladesPainfulSpikesDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganPsionicShiftDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganPrimalGraspExplosionDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganPrimalGraspPullDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganRavageDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganUltraliskWeaponDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganMaelstromDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  <CEffectDamage id="KerriganImpalingBladesDamage">
+    <LeechFlatModifierArray index="PrimalZerg" Validator="KerriganHasPrimalZerg" Modifier="0.2" />
+  </CEffectDamage>
+  
+  <CBehaviorBuff id="KerriganChrysalisStasis">
+    <FinalEffect value="KerriganPrimalZergApplyBehavior" />
+  </CBehaviorBuff>
+  <CEffectApplyBehavior id="KerriganPrimalZergApplyBehavior">
+    <Chance value="0" />
+    <WhichUnit Value="Caster" />
+    <Behavior value="KerriganPrimalZergBehavior" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="KerriganPrimalZergBehavior" parent="StormDamageIncrease">
+    <InfoFlags index="Hidden" value="0" />
+    <BehaviorCategories index="BuffAbilityPower" value="1" />
+    <Duration value="45" />
+    <Modification>
+      <HealDealtAdditiveMultiplier index="Life" value="0.2" />
+      <HealDealtAdditiveMultiplier index="Shields" value="0.2" />
+      <DamageDealtFraction index="Ability" value="0.2" />
+      <DamageDealtFraction index="Basic" value="0.2" />
+      <WeaponRange value="0.4" />
+      <WeaponScanBonus value="0.4" />
+      <AdditiveAttackSpeedFactor value="0.2" />
+      <VitalMaxFractionArray index="Life" value="0.2" />
+      <VitalMaxFractionArray index="Shields" value="0.2" />
+      <UnifiedMoveSpeedFactor value="0.2" />
+      <VitalDamageLeechArray index="Life">
+        <KindArray index="Basic" value="0.2" />
+        <KindArray index="Ability" value="0.2" />
+      </VitalDamageLeechArray>
+    </Modification>
+    <Alignment value="Positive" />
+    <InfoIcon value="Assets\Textures\storm_ui_icon_kerrigan_chrysalis.dds" />
+    <Face value="KerriganPrimalZergBuff" />
+    <SortIndex value="99" />
+  </CBehaviorBuff>
+  
+  <CValidatorUnitCompareBehaviorCount id="KerriganHasPrimalZerg">
+    <WhichUnit Value="Caster" />
+    <Compare value="GT" />
+    <Behavior value="KerriganPrimalZergBehavior" />
+  </CValidatorUnitCompareBehaviorCount>
+  
+  <CButton id="KerriganPrimalZergBuff" parent="StormButtonParent">
+    <Icon value="Assets\Textures\storm_ui_icon_kerrigan_chrysalis.dds" />
+  </CButton>
+
+  <CBehaviorBuff id="KerriganAssimilationShield">
+    <Period value="0.25" />
+    <PeriodicEffect value="KerriganAssimilationPeriodicSet" />
+  </CBehaviorBuff>
+
+  <CEffectSet id="KerriganAssimilationPeriodicSet">
+    <EffectArray value="KerriganPsionicShiftModifyUnit" />
+  </CEffectSet>
+
+  <CEffectModifyUnit id="KerriganPsionicShiftModifyUnit">
+    <Chance value="0" />
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="KerriganPsionicShift,Execute" CooldownOperation="Add" CooldownTimeUse="-0.25" />
+  </CEffectModifyUnit>
+  
+
+</Catalog>

@@ -1,0 +1,16 @@
+include "HRLibs/HRTriggersLib"
+
+const fixed libHRGE_AlarakManicLaughModifier = 2.5;
+
+bool libHRGE_AlarakManicLaughUnitBehaviorChange (bool testConds, bool runActions) {
+    unit eventUnit = EventUnit();
+    int player = UnitGetOwner(eventUnit);
+    while ((UnitHasBehavior2(eventUnit, "AlarakManicLaughBehavior") == true)) {
+        while ((UnitHasBehaviorWithCategoryFlag(eventUnit, c_behaviorCategoryTimeStop) == true) || libHRGE_gamePaused) {
+            Wait(0.0625, c_timeGame);
+        }
+        libHRGE_ModifyAllCooldowns(eventUnit, -(libHRGE_AlarakManicLaughModifier) / 16, true, true, false);
+        Wait(0.0625, c_timeGame);
+    }
+    return true;
+}

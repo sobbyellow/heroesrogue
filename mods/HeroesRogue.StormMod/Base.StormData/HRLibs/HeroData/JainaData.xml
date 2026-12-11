@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+  
+  <CEffectSet id="JainaImprovedIceBlockCastSet">
+    <EffectArray value="JainaImprovedIceBlockDamageAoEApplyBehavior" />
+  </CEffectSet>
+
+  <CEffectApplyBehavior id="JainaImprovedIceBlockDamageAoEApplyBehavior">
+    <Chance value="0" />
+    <Behavior value="JainaImprovedIceBlockDamageAoE" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="JainaImprovedIceBlockDamageAoE">
+    <RemoveValidatorArray value="JainaCasterHasImprovedIceBlockOrIceColdActive" />
+    <Period value="0.5" />
+    <PeriodicEffect value="JainaImprovedIceBlockDamageAoESearch" />
+  </CBehaviorBuff>
+
+  <CEffectEnumArea id="JainaImprovedIceBlockDamageAoESearch">
+    <SearchFilters value="-;Self,Player,Ally,Neutral,ImmuneToAOE,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
+    <AreaArray Effect="JainaImprovedIceBlockDamageAoEImpactSet">
+      <Radius value="6" />
+    </AreaArray>
+    <RevealerParams Duration="0.75">
+      <RevealFlags index="Unfog" value="1" />
+    </RevealerParams>
+  </CEffectEnumArea>
+  <CEffectSet id="JainaImprovedIceBlockDamageAoEImpactSet">
+    <EffectArray value="JainaImprovedIceBlockDamage" />
+    <EffectArray value="JainaFrostbiteApplyChilledBehaviorSet" />
+    <EffectArray value="ApplyAbilityImpactReveal" />
+  </CEffectSet>
+  <CEffectDamage id="JainaImprovedIceBlockDamage" parent="StormSpell">
+    <MultiplicativeModifierArray index="JainaChilledBonusDamage" Validator="JainaTargetHasChilledDamageBonus" Modifier="0.5" Crit="1" />
+    <MultiplicativeModifierArray index="FrostMagePursuitBonus" Validator="JainaHas20TokensofFingersOfFrost" Modifier="0.1" />
+    <Amount value="48" />
+  </CEffectDamage>
+
+  <CValidatorCombine id="JainaCasterHasImprovedIceBlockOrIceColdActive">
+    <CombineArray value="JainaCasterHasImprovedIceBlockActive" />
+    <CombineArray value="JainaCasterHasIceColdActive" />
+  </CValidatorCombine>
+  
+  <CActorModel id="JainaImprovedIceBlockDamageModel" parent="JainaBlizzardZoneSplat">
+    <On index="3" Terms="" Send="" />
+    <On index="4" Terms="" Send="" />
+    <On index="5" Terms="" Send="" />
+    <On index="6" Terms="" Send="" />
+    <On index="7" Terms="" Send="" />
+    <On index="8" Terms="" Send="" />
+    <On Terms="Behavior.JainaImprovedIceBlockDamageAoE.On" Send="Create" />
+    <On Terms="Behavior.JainaImprovedIceBlockDamageAoE.Off" Send="AnimBracketStop BSD 0 1.000000 AsTimeScale" />
+    <On Terms="ActorCreation" Send="SetOpacity 0.3" />
+    <Scale value="2.4" />
+  </CActorModel>
+
+  <CBehaviorBuff id="JainaChilledSlow">
+    <Period value="0.25" />
+    <PeriodicEffect value="JainaChilledSlowPeriodicSet" />
+  </CBehaviorBuff>
+
+  <CEffectSet id="JainaChilledSlowPeriodicSet">
+    <EffectArray value="JainaIceBlinkModifyUnit" />
+  </CEffectSet>
+  
+  <CEffectModifyUnit id="JainaIceBlinkModifyUnit">
+    <Chance value="0" />
+    <ValidatorArray value="TargetIsHero" />
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="JainaFrigidTransmission,Execute" CooldownOperation="Add" CooldownTimeUse="-0.5" />
+  </CEffectModifyUnit>
+
+</Catalog>

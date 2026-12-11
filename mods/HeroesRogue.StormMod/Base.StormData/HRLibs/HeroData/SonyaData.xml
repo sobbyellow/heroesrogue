@@ -8,4 +8,23 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     </Modification>
   </CBehaviorBuff>
 
+  <CEffectSet id="BarbarianWhirlwindDamageSet">
+    <EffectArray value="SonyaWhirlwindIgnorePainModifyDuration" />
+    <EffectArray value="SonyaWhirlwindIgnorePainReduceCooldown" />
+  </CEffectSet>
+
+  <CEffectModifyBehaviorBuffDuration id="SonyaWhirlwindIgnorePainModifyDuration">
+    <ValidatorArray value="TargetIsHero" />
+    <WhichUnit Value="Caster" />
+    <Chance value="0" />
+    <Behavior value="BarbarianIgnorePain" />
+    <Value value="0.5" />
+  </CEffectModifyBehaviorBuffDuration>
+  <CEffectModifyUnit id="SonyaWhirlwindIgnorePainReduceCooldown">
+    <ValidatorArray value="TargetIsHero" />
+    <Chance value="0" />
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="BarbarianIgnorePain,Execute" CooldownOperation="Add" CooldownTimeUse="-0.5" />
+  </CEffectModifyUnit>
+
 </Catalog>

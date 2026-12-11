@@ -1,0 +1,59 @@
+include "HRLibs/HRTriggersLib"
+
+const fixed libHRGE_RagnarosSubmergedInFlamesModifier = 0.5;
+
+bool libHRGE_RagnarosDamageEffectIsFire(string effect) {
+    if (effect == "AlexstraszaCleansingFlameFireballDamage" || effect == "AlexstraszaFlameBuffetImpactBonusDamage" ||
+    effect == "AlexstraszaFlameBuffetDoTDamage" || effect == "FirebatIgniteDamage" || effect == "FirebatFlameStreamDamage"
+    || effect == "FirebatOilSpillIgnitedDamage" || effect == "FirebatCombustionDamage" || effect == "FirebatFlameStreamCrossfireDamage"
+    || effect == "AnubarakBurningBeetlesDamage" || effect == "AnubarakBurningBeetlesDamageBeetle" || effect == "AzmodanAllShallBurnMasterOfDestructionTalentDamage"
+    || effect == "AzmodanAllShallBurnFinalExplosionDamage" || effect == "AzmodanAllShallBurnDamage" || effect == "ChenBreathOfFireRingOfFireTalentDamage"
+    || effect == "ChenBreathOfFireDoTDamage" || effect == "ChenBreathOfFireDamage" || effect == "GallShadowflameSearingShadowsTalentDamage"
+    || effect == "ChoMoltenBlockImpactDamage" || effect == "ChoConsumingBlazeDamage" || effect == "ChoConsumingBlazeInitialDamage"
+    || effect == "GallShadowflameTalentEdgeOfMadnessCloseDamage" || effect == "GallShadowflameTalentEdgeOfMadnessMidDamage"
+    || effect == "GallShadowflameDamage" || effect == "GallShadowflameGiantScorcherTalentDamage" || effect == "DeathwingCorrosiveBreathDamage"
+    || effect == "DeathwingBrimstoneDamage" || effect == "DeathwingMoltenFlameDamage" || effect == "DeathwingIncinerateDamage"
+    || effect == "DeathwingCataclysmDamage" || effect == "DeathwingCataclysmDoTDamage" || effect == "DeathwingIncinerateDoTDamage"
+    || effect == "DeathwingLavaBurstExplosionDamage" || effect == "DeathwingLavaBurstBurnDamage" || effect == "DeathwingFirestormExplosionDamage"
+    || effect == "DeathwingHeatWaveDamage" || effect == "DeathwingConflagrationExplosionDamage" || effect == "DeathwingConflagrationDoTDamage"
+    || effect == "DeathwingSkyfallExplosionDamage" || effect == "DiabloFireStompHellfireDamage" || effect == "FireStompSoulsToTheFlameDamage"
+    || effect == "FireStompReturnSoulsToTheFlameDamage" || effect == "FireStompDamage" || effect == "FireStompReturnDamage"
+    || effect == "DiabloLightningBreathDamage" || effect == "GuldanFelFlameDamage" || effect == "HoggerLootHoardGarbageFireTalentDamage"
+    || effect == "ImperiusSolarionsFireBlazeOfGloryExplosionDamage" || effect == "ImperiusSolarionsFireDamageOuter"
+    || effect == "ImperiusValorousBrandBurnTheImpureDamage" || effect == "ImperiusMoltenArmorDamage" || effect == "ImperiusSolarionsFireDamageCenter"
+    || effect == "HolyFireDamage" || effect == "KaelthasFlamestrikeBurnedFleshTalentDamage" || effect == "KaelthasFlamestrikeDamage"
+    || effect == "KaelthasLivingBombDoTDamage" || effect == "KaelthasLivingBombExplosionDamage" || effect == "KaelthasLivingBombImpactDamage"
+    || effect == "KaelthasPhoenixMissileDamage" || effect == "KaelthasPhoenixWeaponDamage" || effect == "KaelthasPhoenixWeaponSplashDamage"
+    || effect == "KaelthasPyroblastDamage" || effect == "KaelthasPyroblastSplashDamage" || effect == "KaelthasSunfireEnchantmentDamage"
+    || effect == "LeoricBurningDespairDamage" || effect == "MuradinBronzebeardRageDamage" || effect == "RexxarSpiritBondWildfireBearDamage"
+    || effect == "NapalmStrikeFireDamage" || effect == "NapalmStrikeInitialDamage" || effect == "ButcherFurnaceBlastDamage"
+    || effect == "CrusaderHolyFuryDamage" || effect == "WhitemanePurgeTheWickedInitialDamage" || effect == "WhitemanePurgeTheWickedDamage"
+    || effect == "WhitemaneDivineReckoningDamage" || effect == "WhitemaneSearingLashDamage" || effect == "WhitemaneSearingLashSecondStrikeDamage") {
+        return true;
+    }
+    return false;
+}
+
+bool libHRGE_RagnarosSubmergedInFlamesOncePerGame (bool testConds, bool runActions) {
+    TriggerAddDamageEvent(TriggerCreate("libHRGE_RagnarosSubmergedInFlamesDamageTaken"), null, "HeroRagnaros", c_unitDamageTypeAny, c_unitDamageNonFatal, null);
+    return true;
+}
+bool libHRGE_RagnarosSubmergedInFlamesDamageTaken (bool testConds, bool runActions) {
+    unit ragnaros = EventUnit();
+    int player = UnitGetOwner(ragnaros);
+    fixed damage = (EventUnitDamageAmount() + EventUnitDamageBehaviorShield());
+    string effect = EventUnitDamageEffect();
+
+    if (testConds) {
+        if (!UnitHasBehavior2(ragnaros, "RagnarosSubmergedInFlamesCarry")) {
+            return false;
+        }
+        if (!libHRGE_RagnarosDamageEffectIsFire(effect)) {
+            return false;
+        }
+    }
+    libHRGE_CatalogReferenceModify("Effect,RagnarosSubmergedInFlamesCreateHealer,RechargeVitalRate", player, FixedToString(damage * libHRGE_RagnarosSubmergedInFlamesModifier, 2), c_upgradeOperationSet);
+    UnitCreateEffectUnit(ragnaros, "RagnarosSubmergedInFlamesCreateHealer", ragnaros);
+
+    return true;
+}

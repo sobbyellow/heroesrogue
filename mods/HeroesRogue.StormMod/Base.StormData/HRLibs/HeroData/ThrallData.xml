@@ -59,13 +59,19 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <EffectArray value="ApplyAbilityImpactReveal"/>
   </CEffectSet>
 
-  <CEffectCreateHealer id="ThrallFrostwolfResilienceCreateHealer" parent="StormSelfOnlyHealingSpell">
-      <ImpactUnit Value="Caster"/>
-      <RechargeVitalRate value="$ThrallFrostwolfResilienceHealAmount"/>
-      <SourceButtonFace value="ThrallFrostwolfResilience"/>
-      <MultiplicativeModifierArray index="MaelstromWeaponComplete" Validator="ThrallMaelstromWeaponPinnacleRewardReached" Modifier="$ThrallMaelstromWeaponFrostwolfResilienceHealingModifierPinnacle"/>
-      <MultiplicativeModifierArray index="ThrallHealthyFrostwolf" Modifier="0"/>
+  <CEffectCreateHealer id="ThrallFrostwolfResilienceCreateHealer">
+    <MultiplicativeModifierArray index="ThrallHealthyFrostwolf" Modifier="0"/>
   </CEffectCreateHealer>
+
+  <CEffectSet id="ThrallFrostwolfResilienceHealingSet">
+    <EffectArray value="ThrallWindRushModifyUnit"/>
+  </CEffectSet>
+  <CEffectSet id="ThrallFrostwolfResilienceManaTideTalentImpactSet">
+    <EffectArray value="ThrallWindRushModifyUnit"/>
+  </CEffectSet>
+  <CEffectSet id="ThrallFrostwolfsGraceImpactSet">
+    <EffectArray value="ThrallWindRushModifyUnit"/>
+  </CEffectSet>
 
   <CEffectEnumArea id="ThrallChainLightningCrashLightningTalentBounce1Search">
     <ImpactLocation Value="TargetPoint"/>
@@ -237,5 +243,12 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CBehaviorBuff id="ThrallChainLightningStun" parent="StormStun">
       <Duration value="0.25"/>
   </CBehaviorBuff>
+
+
+  <CEffectModifyUnit id="ThrallWindRushModifyUnit">
+    <Chance value="0" />
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="ThrallWindRush,Execute" CooldownOperation="Add" CooldownTimeUse="-15" />
+  </CEffectModifyUnit>
 
 </Catalog>

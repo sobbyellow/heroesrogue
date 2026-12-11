@@ -237,7 +237,10 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Chance value="0" />
     <ValidatorArray index="0" value="TargetNotDead" />
   </CEffectApplyBehavior>
-  
+
+  <CBehaviorBuff id="ShadowstalkerUnrevealable" parent="StormUnrevealableCloak">
+    <Duration value="4" />
+  </CBehaviorBuff>
   
   <CEffectApplyBehavior id="ApplyNightElfBondMalfurion">
     <Behavior value="NightElfBondMalfurion" />
