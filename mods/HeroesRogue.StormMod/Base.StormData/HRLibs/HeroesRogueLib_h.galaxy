@@ -22,6 +22,7 @@ const int libHRGE_maxEligibleAffixes = libHRGE_maxAffixes; // Maximum affixes th
 const int libHRGE_maxAffixSelection = 5;
 const int libHRGE_maxAffixTypes = 2;
 const int libHRGE_maxOptionDialogs = 20;
+const int libHRGE_maxSkinsDialogs = 9;
 const int libHRGE_maxAchievements = libHRGE_maxHeroes + 9;
 const int libHRGE_maxGeneralBehaviors = 1000;
 const int libHRGE_maxScalingTriggers = 1000;
@@ -30,6 +31,7 @@ const int libHRGE_affixTypeBoon     = 1;
 const int libHRGE_affixTypeCurse    = 2;
 
 const int libHRGE_activeReducedWeightThreshhold = 6;
+const int libHRGE_skinsRandomIndex = 1;
 
 // ============================================================
 // Rarity IDs
@@ -124,6 +126,7 @@ const string libHRGE_bankAchievements = "HRAchievements";
 
 const string libHRGE_bankSection = "Save Data";
 const string libHRGE_bankSectionSettings = "Settings";
+const string libHRGE_bankSectionSettingsSkins = "SkinSettings";
 const string libHRGE_bankSectionStats = "Stats";
 const string libHRGE_bankSectionAchievements = "Achievements";
 
@@ -151,6 +154,13 @@ const string libHRGE_eventPausedParam = "IsGamePaused";
 
 const int libHRGE_hotkeyALT = c_keyAlt;
 const int libHRGE_hotkeyReroll = c_keyR;
+
+// Picking boons/curses, used with CTRL
+const int libHRGE_hotkeyAffix1 = c_key1;
+const int libHRGE_hotkeyAffix2 = c_key2;
+const int libHRGE_hotkeyAffix3 = c_key3;
+const int libHRGE_hotkeyAffix4 = c_key4;
+const int libHRGE_hotkeyAffix5 = c_key5;
 
 const int libHRGE_milestoneRound = 5;
 const int libHRGE_winningRound = 10;
@@ -184,6 +194,8 @@ const string libHRGE_mythicCurse6 = "Eternal";
 // ============================================================
 
 const fixed libHRGE_globalTextWriteoutDuration = 1.0; 
+const fixed libHRGE_globalDialogTransparency = 85;
+
 const int libHRGE_affixItemTalentPreviewWidth = 64;
 const int libHRGE_affixItemTalentPreviewHeight = 64;
 const int libHRGE_affixItemTalentPreviewOffsetX = 145;
@@ -241,11 +253,11 @@ const int libHRGE_affixRerollButtonOffsetX = 0;
 const int libHRGE_affixRerollButtonOffsetY = 1005;
 const int libHRGE_affixRerollButtonWidth = 300;
 const int libHRGE_affixRerollButtonHeight = 100;
-const int libHRGE_affixRerollLabelWidth = 325;
+const int libHRGE_affixRerollLabelWidth = 340;
 const int libHRGE_affixRerollLabelHeight = 100;
 const int libHRGE_affixRerollLabelOffsetX = 0;
 const int libHRGE_affixRerollLabelOffsetY = 1060;
-const int libHRGE_affixBanLabelWidth = 325;
+const int libHRGE_affixBanLabelWidth = 340;
 const int libHRGE_affixBanLabelHeight = 100;
 const int libHRGE_affixBanLabelOffsetX = 0;
 const int libHRGE_affixBanLabelOffsetY = 1085;
@@ -293,6 +305,42 @@ const int libHRGE_ownedAffixesToggleButtonWidth = 80;
 const int libHRGE_ownedAffixesToggleButtonHeight = 80;
 const int libHRGE_ownedAffixesToggleButtonOffsetX = 40;
 const int libHRGE_ownedAffixesToggleButtonOffsetY = 35;
+const int libHRGE_skinsLabelWidth = 500;
+const int libHRGE_skinsLabelHeight = 50;
+const int libHRGE_skinsLabelOffsetX = 0;
+const int libHRGE_skinsLabelOffsetY = 50;
+const int libHRGE_skinsWarningLabelWidth = 600;
+const int libHRGE_skinsWarningLabelHeight = 100;
+const int libHRGE_skinsWarningLabelOffsetX = 0;
+const int libHRGE_skinsWarningLabelOffsetY = 150;
+const int libHRGE_skinsCloseButtonWidth = 250;
+const int libHRGE_skinsCloseButtonHeight = 95;
+const int libHRGE_skinsCloseButtonOffsetX = 0;
+const int libHRGE_skinsCloseButtonOffsetY = 500;
+const int libHRGE_skinsSubLabelWidth = 250;
+const int libHRGE_skinsSubLabelHeight = 50;
+const int libHRGE_skinsSubLabelOffsetX = -20;
+const int libHRGE_skinsSubLabelOffsetY = -55;
+const int libHRGE_skinsPulldownWidth = 300;
+const int libHRGE_skinsPulldownHeight = 60;
+const int libHRGE_skinsHeroPulldownOffsetX = -180;
+const int libHRGE_skinsHeroPulldownOffsetY = -240;
+const int libHRGE_skinsSkinPulldownOffsetX = 180;
+const int libHRGE_skinsSkinPulldownOffsetY = -240;
+const int libHRGE_skinsMountTypePulldownOffsetX = -340;
+const int libHRGE_skinsMountTypePulldownOffsetY = -120;
+const int libHRGE_skinsMountBasePulldownOffsetX = 0;
+const int libHRGE_skinsMountBasePulldownOffsetY = -120;
+const int libHRGE_skinsMountVariationPulldownOffsetX = 340;
+const int libHRGE_skinsMountVariationPulldownOffsetY = -120;
+const int libHRGE_skinsSprayPulldownOffsetX = -180;
+const int libHRGE_skinsSprayPulldownOffsetY = 0;
+const int libHRGE_skinsBannerPulldownOffsetX = 180;
+const int libHRGE_skinsBannerPulldownOffsetY = 0;
+const int libHRGE_skinsAnnouncerPulldownOffsetX = -180;
+const int libHRGE_skinsAnnouncerPulldownOffsetY = 120;
+const int libHRGE_skinsVoiceLinePulldownOffsetX = 180;
+const int libHRGE_skinsVoiceLinePulldownOffsetY = 120;
 const int libHRGE_optionsCogButtonWidth = 94;
 const int libHRGE_optionsCogButtonHeight = 94;
 const int libHRGE_optionsCogButtonOffsetX = 250;
@@ -308,7 +356,7 @@ const int libHRGE_optionsCheckboxSpacingY = 60;
 const int libHRGE_optionsSpacingX = 0;
 const int libHRGE_optionsSpacingY = 60;
 const int libHRGE_optionsButtonSpacingX = 0;
-const int libHRGE_optionsButtonSpacingY = 120;
+const int libHRGE_optionsButtonSpacingY = 80;
 const int libHRGE_optionsButtonWidth = 360;
 const int libHRGE_optionsButtonHeight = 94;
 const int libHRGE_optionsRestartFrameWidth = 700;
@@ -640,6 +688,20 @@ struct libHRGE_DialogOwnedAffixes {
     libHRGE_DialogOwnedAffixesItem[libHRGE_maxOwnedAffixesPerPage + 1] items;
 };
 
+struct libHRGE_DialogSkinsItem {
+    int label;
+    int pulldown;
+};
+
+struct libHRGE_DialogSkins {
+    int dialog;
+    int label;
+    int warningLabel;
+    int index;
+    int closeButton;
+    libHRGE_DialogSkinsItem[libHRGE_maxSkinsDialogs + 1] items;
+};
+
 struct libHRGE_DialogOptionsItem {
     int label;
     int button;
@@ -792,7 +854,6 @@ int libHRGE_boonsNextGame;
 int libHRGE_boonsQueued;
 int libHRGE_cursesNextGame;
 int libHRGE_cursesQueued;
-bool libHRGE_startingBoonsQueued;
 
 int libHRGE_ownedAffixesCurrentPage = 1;
 int libHRGE_ownedAffixesMaxPages;
@@ -838,6 +899,18 @@ int[libCore_gv_bALMaxPlayers + 1] libHRGE_syncBehaviorIndex;
 
 bool[libCore_gv_bALMaxPlayers + 1][libCore_gv_talents_MaxTiers_C + 1] libHRGE_allTalentsSelected;
 
+int libHRGE_skinsHeroIndex;
+int libHRGE_skinsSkinIndex;
+int libHRGE_skinsMountTypeIndex;
+int libHRGE_skinsMountBaseIndex;
+int libHRGE_skinsMountVariationIndex;
+int libHRGE_skinsSprayIndex;
+int libHRGE_skinsBannerIndex;
+int libHRGE_skinsAnnouncerIndex;
+int libHRGE_skinsVoiceLineIndex;
+
+bool libHRGE_disableSkinsOptionsChanged = true;
+
 // ============================================================
 // Queue
 // ============================================================
@@ -851,6 +924,10 @@ fixed libHRGE_processQueueTimeElapsed;
 bool libHRGE_selectButtonsEnabled;
 bool libHRGE_banButtonsEnabled;
 bool libHRGE_rerollButtonEnabled;
+
+bool[libHRGE_maxAffixTypes + 1][libCore_gv_bALMaxLevel + 1] libHRGE_affixAddedToQueue;
+bool libHRGE_mythicCurseAddedToQueue;
+bool libHRGE_milestoneAddedToQueue;
 
 // ============================================================
 // Other
@@ -890,6 +967,7 @@ int libHRGE_dialogControlOptionsSpeedUpDeath;
 int libHRGE_dialogControlOptionsSpeedUpGates;
 int libHRGE_dialogControlOptionsDisplayPicksBans;
 int libHRGE_dialogControlOptionsAlwaysShowExtendedTooltips;
+int libHRGE_dialogControlOptionsSkinsButton;
 int libHRGE_dialogControlOptionsAchievementsButton;
 int libHRGE_dialogControlOptionsRestartButton;
 int libHRGE_dialogControlOptionsReturnButton;
@@ -906,6 +984,19 @@ libHRGE_DialogOptions libHRGE_dialogGameoverExit;
 libHRGE_DialogAchievements libHRGE_dialogAchievements;
 libHRGE_DialogOptions libHRGE_dialogAchievementsReset;
 
+// Skins dialog
+libHRGE_DialogSkins libHRGE_dialogSkins;
+
+int libHRGE_dialogSkinsHeroPulldown;
+int libHRGE_dialogSkinsSkinPulldown;
+int libHRGE_dialogSkinsMountTypePulldown;
+int libHRGE_dialogSkinsMountBasePulldown;
+int libHRGE_dialogSkinsMountVariationPulldown;
+int libHRGE_dialogSkinsSprayPulldown;
+int libHRGE_dialogSkinsBannerPulldown;
+int libHRGE_dialogSkinsAnnouncerPulldown;
+int libHRGE_dialogSkinsVoiceLinePulldown;
+
 // ============================================================
 // Triggers
 // ============================================================
@@ -917,6 +1008,7 @@ trigger libHRGE_TestCommandTrigger;
 trigger libHRGE_ResetCommandTrigger;
 trigger libHRGE_GameOverCallbackTrigger;
 trigger libHRGE_MapInitLoadBankTrigger;
+trigger libHRGE_MapInitLoadBankSkinDataTrigger;
 trigger libHRGE_CurateHeroesTrigger;
 trigger libHRGE_PauseVLSKTrigger;
 trigger libHRGE_PauseMSHETrigger;
@@ -952,6 +1044,9 @@ trigger libHRGE_GeneralUnitCreatedTrigger;
 trigger libHRGE_GeneralUnitChangeOwnerTrigger;
 trigger libHRGE_ScalingTrigger;
 trigger libHRGE_OwnedAffixesToggleTrigger;
+trigger libHRGE_HeroLevelUpTrigger;
+trigger libHRGE_HeroSpawnedTrigger;
+trigger libHRGE_QueueHandlerTrigger;
 
 // ============================================================
 // DEBUG
@@ -1020,6 +1115,7 @@ int libHRGE_GetRolledAffixCount();
 bool libHRGE_IsAnyRolledAffixBannable();
 bool libHRGE_ShouldShowBefore(int affix1, int affix2);
 bool libHRGE_IsAffixSelectionDialogVisible();
+bool libHRGE_IsSkinsDialogVisible();
 bool libHRGE_IsOwnedAffixesDialogVisible();
 bool libHRGE_IsOptionsDialogVisible();
 bool libHRGE_IsGameoverDialogVisible();
@@ -1033,6 +1129,7 @@ int libHRGE_CreateDialogControlImageWithColor(int dialog, string image, int widt
 int libHRGE_CreateDialogControlButton(int dialog);
 int libHRGE_CreateDialogControlCheckbox(int dialog);
 int libHRGE_CreateDialogControlPulldown(int dialog);
+int libHRGE_CreateDialogControlPulldownWithProps(int dialog, int width, int height, int anchor, int offsetX, int offsetY);
 int libHRGE_CreateDialogControlLabel(int dialog, text label, string style, int width, int height, int anchor, int offsetX, int offsetY, color labelColor, bool writeOut);
 void libHRGE_SetDialogControlImage(int dialogControl, string image);
 void libHRGE_SetDialogControlText(int dialogControl, text dialogText);
@@ -1058,7 +1155,15 @@ void libHRGE_CreateGameoverDialog();
 void libHRGE_UpdateGameoverDialog();
 void libHRGE_ShowGameoverDialog(bool show);
 void libHRGE_ShowGameoverExitDialog(bool show);
+void libHRGE_UpdateAllDialogs();
+int libHRGE_CreateSkinsDialogLabel(text label, int offsetX, int offsetY);
+int libHRGE_CreateSkinsPulldown(text label, int offsetX, int offsetY);
+void libHRGE_CreateSkinsDialog();
+void libHRGE_UpdatePlayerSkin(bool skin, bool mount, bool spray, bool banner, bool announcer, bool voiceLine);
+void libHRGE_UpdateSkinsDialog(bool updateHero, bool updateSkins, bool updateMountType, bool updateMountBase, bool updateMountVar, bool updateSpray, bool updateBanner, bool updateAnnouncer, bool updateVoiceLine);
+void libHRGE_ShowSkinsDialog(bool show);
 void libHRGE_CreateOptionsDialog();
+void libHRGE_EnableOptionsDialogs(bool enabled);
 void libHRGE_UpdateOptionsDialog();
 void libHRGE_ShowOptionsDialog(bool show);
 void libHRGE_UpdateOptionsRestartDialog();
@@ -1084,6 +1189,7 @@ void libHRGE_CountOwnedAffixes();
 void libHRGE_DialogControlTriggers_Init();
 void libHRGE_SpeedUpDeathUnitDiedTrigger_Init();
 void libHRGE_SpeedUpTrigger_Init();
+bool libHRGE_OptionsDialogClickable();
 void libHRGE_SelectAllTalentsOnTier(int player, int tier);
 void libHRGE_SelectAllTalents(int player, int level, bool excludeHeroics);
 void libHRGE_DummyTalentChoicesFromTalentName(int lp_player, string talent); // Adds talent data to the player's index 0 talent choices.
@@ -1158,7 +1264,10 @@ fixed libHRGE_BankLoadValueFixed(string key);
 void libHRGE_BankSaveValueString(string key, string value);
 void libHRGE_BankSaveValueInt(string key, int value);
 void libHRGE_BankSaveValueFixed(string key, fixed value);
+void libHRGE_SaveBankSettingsSkinsItem(bank bankName, string key, int value);
+void libHRGE_SaveBankSettingsSkins();
 void libHRGE_SaveBankSettings();
+void libHRGE_LoadBankSettingsSkins(int heroIndex);
 void libHRGE_LoadBankSettings();
 void libHRGE_SaveBankAchievements();
 void libHRGE_LoadBankAchievements();
@@ -1179,16 +1288,20 @@ void libHRGE_ShowRolledAffixes();
 void libHRGE_RollForSlot(int slot);
 void libHRGE_RollAffixChoices(); // Rolls affixes and provides the player with the selection.
 void libHRGE_AdvanceQueue(); // Moves the queue forward by 1.
-void libHRGE_ProcessCurrentEntry();
 void libHRGE_SwapCurseToBoon();
 void libHRGE_SkipCurse();
-void libHRGE_ProcessQueue(); // Goes through the affix queue.
+void libHRGE_ResetLastSeenForAllAffixes();
 void libHRGE_EnqueueAffix(structref<libHRGE_QueuedAffix> request, int amountToQueue); // Add an affix request to the queue and then process it
 void libHRGE_Enqueue(int choiceCount, int amountToQueue, int rarity, int level, bool curse, bool lockRarity, bool rerollDisabled);
+void libHRGE_EnqueueOverride(int override);
 void libHRGE_QueueBoon(int rarity, int amountToQueue, bool rerollDisabled, bool lockRarity); // Queue a boon
 void libHRGE_QueueBoonWithChoiceCount(int choiceCount, int rarity, int amountToQueue, bool rerollDisabled, bool lockRarity); // Queue a boon with specified choice count.
 void libHRGE_QueueMythicCurse(int amountToQueue); // Queue a mythic curse
 void libHRGE_QueueCurse(int amountToQueue, bool rerollDisabled); // Queue a curse
+bool libHRGE_IsCurseSwappable();
+bool libHRGE_IsCurseSkippable();
+void libHRGE_ResetLastSeenForAllAffixes();
+void libHRGE_QueueHandler_Init();
 void libHRGE_RerollAffixes();
 void libHRGE_BanAffix(int selectionIndex);
 void libHRGE_SelectAffix(int selectionIndex);
@@ -1203,10 +1316,12 @@ void libHRGE_AddTestCommand(string command);
 void libHRGE_TestCommandTrigger_Init ();
 void libHRGE_Difficulty_Init();
 void libHRGE_ApplyDifficulty();
+bool libHRGE_IsBoonLevel(int level);
 bool libHRGE_IsCurseLevel(int level);
-bool libHRGE_IsQueueAffixNextGameLevel(int level); // Levels at which boons and curses will queue to the next game when not obtained in the current game.
-void libHRGE_BoonsCursesLevelUp_Init ();
-void libHRGE_SetupAffixes();
+void libHRGE_HeroLevelUp_Init ();
+void libHRGE_GameStartQueueBoons();
+void libHRGE_GameStartQueueCurses();
+void libHRGE_HeroSpawned_Init ();
 void libHRGE_PrintDialogPressedTrigger_Init();
 void libHRGE_UpdateTalentDialogs(int player, int tier);
 void libHRGE_MapInitLoadBankTrigger_Init ();

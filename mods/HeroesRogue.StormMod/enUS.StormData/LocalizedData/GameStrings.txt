@@ -305,6 +305,19 @@ Label/Name/GameoverExit=Are you sure you wish to exit?<n/><n/><c val="c52020">Al
 Label/Name/Normal=Normal
 Label/Name/Heroic=Heroic
 Label/Name/Mythic=Mythic
+Label/Name/Skins=Loadout
+Label/Name/SkinsHero=Hero
+Label/Name/SkinsSkin=Skin
+Label/Name/SkinsMountType=Mount Type
+Label/Name/SkinsMountBase=Mount Base
+Label/Name/SkinsMountVariation=Mount Variation
+Label/Name/SkinsSpray=Spray
+Label/Name/SkinsBanner=Banner
+Label/Name/SkinsAnnouncer=Announcer
+Label/Name/SkinsVoiceLine=Voice Line
+Label/Name/Random=Random
+Label/Name/SkinsWarning=<c val="TooltipRed">Warning: Changing Skins or Mounts may cause visual glitches until you respawn or get to the next game.</c>
+Skin/Name/Default=Default
 
 Message/AchievementsReset=<c val="FFDE36">All achievements have been reset!</c>
 Message/CurseToBoon=<c val="FFDE36">The next Curse you obtain will become a Boon!</c>
@@ -337,6 +350,9 @@ Message/TestCommand/CooldownNotFound=Could not find periodic trigger for affix ~
 Message/TestCommand/CooldownNotInit=Periodic trigger ~A~ not initialized yet.
 Message/TestCommand/Boon=Queues up a boon. Defaults to 1 with common rarity.<n/>boon [amount] [rarity]
 Message/TestCommand/Curse=Queues up a curse.<n/>curse [amount]
+Message/TestCommand/BoonQueued=Queued up ~A~x ~B~ boons.
+Message/TestCommand/CurseQueued=Queued up ~A~x curses.
+Message/TestCommand/ForceQueued=Queued up ~A~.
 Message/TestCommand/Add=Adds a boon/curse with the id. Amount defaults to 1.<n/>add | afx <affix> [ammount]
 Message/TestCommand/Remove=removes a boon/curse with the id.<n/>remove | rm <affix>
 Message/TestCommand/CouldNotFind=Could not find affix ~A~.
@@ -365,6 +381,7 @@ Button/Name/OwnedAffixes=Boons & Curses
 Button/Name/OwnedAffixesHide=Hide
 Button/Name/Reroll=Reroll
 Button/Name/OptionsAchievements=Achievements
+Button/Name/OptionsSkins=Change Loadout
 Button/Name/OptionsRestart=Restart the Run
 Button/Name/OptionsReturn=Return to Game
 Button/Name/Yes=Yes
