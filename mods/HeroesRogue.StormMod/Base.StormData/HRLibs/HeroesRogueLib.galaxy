@@ -2143,6 +2143,9 @@ int libHRGE_RollRandomHeroWithRole(int index, int team, int player, bool allowTa
         if (alreadyRolled) {
             continue;
         }
+        if (!libCore_gf_MetagameDoesPlayerHaveAccessToHero(player, i)) {
+            continue;
+        }
         if (!libAIAI_gf_HeroAIAIDifficultyLevelShouldUseHero(player, i)) {
             continue;
         }
