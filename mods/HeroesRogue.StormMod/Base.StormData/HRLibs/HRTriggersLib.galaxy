@@ -3009,3 +3009,11 @@ bool libHRGE_RecklessOncePerGame (bool testConds, bool runActions) {
 bool libHRGE_PayloadBoostersOncePerGame (bool testConds, bool runActions) {
     return true;
 }
+
+// ============================================================
+// Rapid Capture
+// ============================================================
+bool libHRGE_VolskayaRapidCaptureAffixAdded (bool testConds, bool runActions) {
+    TriggerExecute(TriggerCreate("libVLSK_VolskayaRapidCapture"), true, false);
+    return true;
+}

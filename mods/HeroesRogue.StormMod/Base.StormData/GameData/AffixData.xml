@@ -13881,10 +13881,10 @@
             <Int Int="1">
                 <Field Id="BehaviorsAddCount" />
             </Int>
-            <String String="1 Flat Set Abil,TalentScoutingDrone,Range 6">
+            <String String="1 Flat Set Abil,TalentScoutingDrone,Range 9">
                 <Field Id="CatalogModification" />
             </String>
-            <String String="1 Flat Set Actor,ScoutingDroneRangeSplat,Scale 6">
+            <String String="1 Flat Set Actor,ScoutingDroneRangeSplat,Scale 9">
                 <Field Id="CatalogModification" Index="1" />
             </String>
             <Int Int="2">
@@ -13965,6 +13965,35 @@
             </String>
             <Int Int="2">
                 <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="VolskayaRapidCapture">
+            <Int Int="100000">
+                <Field Id="Weight" />
+            </Int>
+            <String String="Assets/Textures/affix_icon_volskaya_rapid_capture.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="LevelMin" />
+            </Int>
+            <Int Int="4">
+                <Field Id="LevelMax" />
+            </Int>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <String String="Volskaya">
+                <Field Id="MapSpecific" />
+            </String>
+            <String String="AffixAdded libHRGE_VolskayaRapidCaptureAffixAdded">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
             </Int>
         </Instances>
     </CUser>

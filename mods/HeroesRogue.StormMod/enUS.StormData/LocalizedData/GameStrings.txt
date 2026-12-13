@@ -331,6 +331,7 @@ Label/Name/MapDragonShire=Dragon Shire
 Label/Name/MapHanamura=Hanamura Temple
 Label/Name/MapBattlefieldOfEternity=Battlefield of Eternity
 Label/Name/MapBraxisHoldout=Braxis Holdout
+Label/Name/MapVolskaya=Volskaya Foundry
 Label/Name/MapVersus=vs.
 
 Message/AchievementsReset=<c val="FFDE36">All achievements have been reset!</c>
@@ -382,8 +383,8 @@ Message/TestCommand/Teleport=Teleports the player to a point.<n/>teleport <x> <y
 Message/TestCommand/Teleported=Teleported player to ~A~.
 Message/TestCommand/Viking=Adding ~A~ to unit ~B~.
 Message/DebugEnabled=Debug mode enabled!
-Message/MapHandlerRunning=HR Map Handler is <c val="#TooltipGreen">running</c>.
-Message/MapHandlerNotRunning=HR Map Handler is <c val="#TooltipRed">no longer running</c>.
+Message/MapHandlerRunning=Map handler is <c val="#TooltipGreen">active</c>.
+Message/MapHandlerNotRunning=Map handler is <c val="#TooltipRed">no longer active</c>.
 
 Button/Name/ResetAchievements=Reset all achievements
 Button/Name/GameoverContinue=Continue into Endless
@@ -2423,7 +2424,7 @@ Affix/SimpleDisplayText/YrelPurposeful=Basic Attacks reduce the cooldown of Divi
 Affix/Tooltip/Append/YrelPurposeful=
 
 Affix/Name/YrelConcentratedVindication=Concentrated Vindication
-Affix/Tooltip/YrelConcentratedVindication=<c val="#TooltipGreen">+50%</c> Consecration Radius and Duration.<n/><n/>Consecration increases Vindication's damage and healing by <c val="#TooltipNumbers"><d ref="Accumulator,YrelConsecrationVindicationAccumulator,Scale" precision="1" /></c> per stack.
+Affix/Tooltip/YrelConcentratedVindication=<c val="#TooltipGreen">+50%</c> Consecration Radius and Duration.<n/><n/>Consecration increases Vindication's damage and healing by <c val="#TooltipNumbers"><d ref="Accumulator,YrelConsecrationVindicationAccumulator,Scale" precision="2" /></c> per stack.
 Affix/SimpleDisplayText/YrelConcentratedVindication=Increases Consecration's radius and duration. Stacks affect Vindication's damage and healing.
 Affix/Tooltip/Append/YrelConcentratedVindication=
 
@@ -2957,3 +2958,8 @@ Affix/Name/VileNests=Vile Nests
 Affix/Tooltip/VileNests=Toxic Nests summoned by <c val="#TooltipNumbers">Toxic Field</c> Slow by <c val="#TooltipNumbers">50%</c> for <c val="#TooltipNumbers">3</c> seconds.
 Affix/SimpleDisplayText/VileNests=Toxic Field Slows targets.
 Affix/Tooltip/Append/VileNests=
+
+Affix/Name/VolskayaRapidCapture=Rapid Capture
+Affix/Tooltip/VolskayaRapidCapture=<c val="#TooltipRed">+150%</c> Enemy Capture Point Capture Rate
+Affix/SimpleDisplayText/VolskayaRapidCapture=Increases enemy capture point capture rate.
+Affix/Tooltip/Append/VolskayaRapidCapture=

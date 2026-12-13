@@ -220,6 +220,7 @@ void libHRGE_MuteAllChannelsExcept(playergroup pg, bool mute, int except) {
 // ============================================================
 
 void libHRGE_SyncBehaviors(unit sourceUnit, unit targetUnit) {
+    bool debugPrintSyncs = false;
     int i;
     int player = UnitGetOwner(sourceUnit); 
     string behavior;
@@ -230,9 +231,9 @@ void libHRGE_SyncBehaviors(unit sourceUnit, unit targetUnit) {
     for (i = 1; i <= libHRGE_syncBehaviorIndex[player]; i += 1) { 
         behavior = libHRGE_syncBehaviors[player][i];
         if (behavior == "" || behavior == null || libHRGE_syncBehaviorsDisabled[player][i]) { continue; }
-        if (!UnitHasBehavior2(sourceUnit, behavior)) {
-            libHRGE_DisplayDebugMessage("Syncing " + behavior + " to unit " + UnitGetType(targetUnit) +
-                " for Player " + IntToString(player) + " but source does not have the behavior.");
+        if (!UnitHasBehavior2(sourceUnit, behavior) && debugPrintSyncs) {
+            libHRGE_DisplayDebugMessage("Syncing " + behavior + " to unit " + UnitGetType(targetUnit)
+                + " for Player " + IntToString(player) + " but source does not have the behavior.");
         }
         behaviorStacks = MaxI(1, UnitBehaviorCount(sourceUnit, behavior));
         behaviorDuration = UnitBehaviorDuration(sourceUnit, behavior);
@@ -240,8 +241,10 @@ void libHRGE_SyncBehaviors(unit sourceUnit, unit targetUnit) {
         if (UnitHasBehavior2(targetUnit, behavior) && UnitBehaviorCount(targetUnit, behavior) == UnitBehaviorCount(sourceUnit, behavior)) {
             continue;
         }
-        libHRGE_DisplayDebugMessage("Syncing " + IntToString(behaviorStacks) + "x " + behavior + " (" + 
-            FixedToString(behaviorDuration, 2) + "s)" + " to unit " + UnitGetType(targetUnit) + " for player " + IntToString(player) + ".");
+        if (debugPrintSyncs) {
+            libHRGE_DisplayDebugMessage("Syncing " + IntToString(behaviorStacks) + "x " + behavior + " ("
+                + FixedToString(behaviorDuration, 2) + "s)" + " to unit " + UnitGetType(targetUnit) + " for player " + IntToString(player) + ".");
+        }
         UnitBehaviorAdd(targetUnit, behavior, targetUnit, behaviorStacks);
         UnitBehaviorSetDuration(targetUnit, behavior, behaviorDuration);
     }
@@ -1558,6 +1561,13 @@ void libHRGE_ShowGameoverExitDialog(bool show) {
 }
 
 void libHRGE_UpdateAllDialogs() {
+    if (libHRGE_IsOwnedAffixesDialogVisible() || libHRGE_IsOptionsDialogVisible()) {
+        DialogSetTransparency(libHRGE_dialogMapSelection.dialog, libHRGE_globalDialogTransparency);
+        libHRGE_EnableMapSelectionDialogs(false);
+    } else {
+        DialogSetTransparency(libHRGE_dialogMapSelection.dialog, 0);
+        libHRGE_EnableMapSelectionDialogs(true);
+    }
     if (libHRGE_IsOwnedAffixesDialogVisible() || libHRGE_IsOptionsDialogVisible() || libHRGE_IsMapSelectionDialogVisible()) {
         libHRGE_EnableAffixSelectionDialogs(false);
         libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.titleLabel, false);
@@ -2010,6 +2020,12 @@ void libHRGE_ShowOptionsRestartDialog(bool show) {
     libHRGE_UpdateOptionsRestartDialog();
 }
 
+void libHRGE_EnableMapSelectionDialogs(bool enabled) {
+    int i;
+    for (i = 1; i <= libHRGE_maxMapSelection; i += 1) {
+        libHRGE_SetDialogControlEnabled(libHRGE_dialogMapSelection.maps[i].selectButton, enabled);
+    }
+}
 
 void libHRGE_CreateMapSelectionDialogItem(int index, int offsetX, int offsetY) {
     int i;
@@ -2722,12 +2738,13 @@ bool libHRGE_MapSelectionClickedTrigger_Func (bool testConds, bool runActions) {
     if (mapIndex >= libHRGE_mapMaxIndex) {
         mapIndex = 2;
     } else {
-        mapIndex += 1;
+        mapIndex = MaxI(2, mapIndex + 1);
     }
     libHRGE_map = mapIndex;
     GameSetNextMap(libHRGE_GetMapPathFromIndex(mapIndex));
     BankValueSetFromString(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedMap, libHRGE_maps[map].mapPath);
     BankValueSetFromString(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedReplaceMap, libHRGE_GetMapPathFromIndex(mapIndex));
+    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished, 0);
     BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero2, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamOrderIndex][2]);
     BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero3, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamOrderIndex][3]);
     BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero4, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamOrderIndex][4]);
@@ -3954,7 +3971,9 @@ void libHRGE_LoadBankAchievements() {
 void libHRGE_SaveBankMap() {
     bank bankMap = BankLoad(libHRGE_bankMap, libHRGE_player);
     BankValueSetFromInt(bankMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRunning, 0);
-    BankValueSetFromInt(bankMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished, 0);
+    if (!BankKeyExists(bankMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished)) {
+        BankValueSetFromInt(bankMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished, 0);
+    }
     BankSave(bankMap);
 }
 
@@ -7128,6 +7147,8 @@ void libHRGE_AddDefaultExcludedUnits(structref<libHRGE_Filter> filter) {
     libHRGE_AddExcludedUnitTypeFilter(filter, "AnubarakLocustSwarmMasteryBug");
     libHRGE_AddExcludedUnitTypeFilter(filter, "DocksTreasureChest");
     libHRGE_AddExcludedUnitTypeFilter(filter, "MedicMedivacDropship");
+    libHRGE_AddExcludedUnitTypeFilter(filter, "DryadWispUnit");
+    libHRGE_AddExcludedUnitTypeFilter(filter, "ScoutingDrone");
 }
 void libHRGE_InitFilters() {
     // ============================================================
@@ -7416,6 +7437,7 @@ void libHRGE_InitMaps() {
     libHRGE_RegisterMap("Hanamura", libHRGE_textureHanamuraTemple, "hanamuratemple.stormmap");
     libHRGE_RegisterMap("BattlefieldOfEternity", libHRGE_textureBattlefieldOfEternity, "battlefieldofeternity.stormmap");
     libHRGE_RegisterMap("BraxisHoldout", libHRGE_textureBraxisHoldout, "braxisholdout.stormmap");
+    libHRGE_RegisterMap("Volskaya", libHRGE_textureVolskaya, "volskayafoundry.stormmap");
 
     libHRGE_InitMaps_completed = true;
 }

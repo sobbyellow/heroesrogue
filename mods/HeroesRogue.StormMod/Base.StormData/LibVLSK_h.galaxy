@@ -241,3 +241,4 @@ timer libVLSK_pingDurationTimerGunner;
 // Library Initialization
 void libVLSK_InitVariables ();
 
+fixed[libCore_gv_bALMaxTeams + 1] libVLSK_captureSpeedModifier;
