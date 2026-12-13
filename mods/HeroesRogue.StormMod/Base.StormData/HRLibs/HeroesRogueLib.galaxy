@@ -4711,10 +4711,17 @@ bool libHRGE_MapHandler_Func (bool testConds, bool runActions) {
     bool handlerFinished = libHRGE_IntToBoolean(BankValueGetAsInt(hrMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished));
     BankReload(hrMap);
     BankWait(hrMap);
+
+    if (libHRGE_mapHandlerRunning != handlerRunning) {
+        if (handlerRunning) {
+            libHRGE_DisplayChatMessage(StringExternal("Message/MapHandlerRunning"));
+        } else {
+            libHRGE_DisplayChatMessage(StringExternal("Message/MapHandlerNotRunning"));
+        }
+    }
+
     libHRGE_mapHandlerRunning = handlerRunning;
     libHRGE_mapHandlerFinished = handlerFinished;
-
-    libHRGE_DisplayDebugMessage("MapHandler running?: " + libNtve_gf_ConvertBooleanToString(handlerRunning));
     
     return true;
 }
