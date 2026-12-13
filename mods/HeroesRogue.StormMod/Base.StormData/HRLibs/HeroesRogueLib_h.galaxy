@@ -20,12 +20,14 @@ const int libHRGE_maxOwnedAffixesPerPage = 90;
 const int libHRGE_maxQueue = 100;
 const int libHRGE_maxEligibleAffixes = libHRGE_maxAffixes; // Maximum affixes that can be eligible for a slot when rolling
 const int libHRGE_maxAffixSelection = 5;
+const int libHRGE_maxMapSelection = 3;
 const int libHRGE_maxAffixTypes = 2;
 const int libHRGE_maxOptionDialogs = 20;
 const int libHRGE_maxSkinsDialogs = 9;
 const int libHRGE_maxAchievements = libHRGE_maxHeroes + 9;
 const int libHRGE_maxGeneralBehaviors = 1000;
 const int libHRGE_maxScalingTriggers = 1000;
+const int libHRGE_maxMaps = 12;
 
 const int libHRGE_affixTypeBoon     = 1;
 const int libHRGE_affixTypeCurse    = 2;
@@ -123,10 +125,26 @@ const int libHRGE_catalogTypeString                      =   8;     // Sets cata
 const string libHRGE_bank = "HRSave";
 const string libHRGE_bankSettings = "HRSettings";
 const string libHRGE_bankAchievements = "HRAchievements";
+const string libHRGE_bankMap = "HRMap";
+
+const string libHRGE_bankSectionMap = "Map Data";
+const string libHRGE_bankKeyMapHandlerRunning = "HandlerRunning";
+const string libHRGE_bankKeyMapHandlerFinished = "HandlerFinished";
+const string libHRGE_bankKeyMapHandlerRequestedMap = "RequestedMap";
+const string libHRGE_bankKeyMapHandlerRequestedReplaceMap = "RequestedReplaceMap";
+const string libHRGE_bankKeyMapHandlerRequestedHero2 = "RequestedHero2";
+const string libHRGE_bankKeyMapHandlerRequestedHero3 = "RequestedHero3";
+const string libHRGE_bankKeyMapHandlerRequestedHero4 = "RequestedHero4";
+const string libHRGE_bankKeyMapHandlerRequestedHero5 = "RequestedHero5";
+const string libHRGE_bankKeyMapHandlerRequestedHero6 = "RequestedHero6";
+const string libHRGE_bankKeyMapHandlerRequestedHero7 = "RequestedHero7";
+const string libHRGE_bankKeyMapHandlerRequestedHero8 = "RequestedHero8";
+const string libHRGE_bankKeyMapHandlerRequestedHero9 = "RequestedHero9";
+const string libHRGE_bankKeyMapHandlerRequestedHero10 = "RequestedHero10";
 
 const string libHRGE_bankSection = "Save Data";
 const string libHRGE_bankSectionSettings = "Settings";
-const string libHRGE_bankSectionSettingsSkins = "SkinSettings";
+const string libHRGE_bankSectionSettingsSkins = "Skin Settings";
 const string libHRGE_bankSectionStats = "Stats";
 const string libHRGE_bankSectionAchievements = "Achievements";
 
@@ -175,6 +193,7 @@ const fixed libHRGE_disableHotkeysDuration = 0.375; // How long hotkeys such as 
 const fixed libHRGE_disableSelectionDuration = 0.375; // Disables affix selection for a short time to prevent misclicks
 const fixed libHRGE_disableBanDuration = 0.375; // Disables banning for a short time to prevent misclicks
 const fixed libHRGE_disableRerollDuration = 0.375; // Disables rerolling for a short time to prevent misclicks
+const fixed libHRGE_disableMapSelectionDuration = 0.375; // Disables rerolling for a short time to prevent misclicks
 
 const fixed libHRGE_mythicModifier = 0.04;
 const fixed libHRGE_mythicModifierXP = 0.02;
@@ -196,6 +215,43 @@ const string libHRGE_mythicCurse6 = "Eternal";
 const fixed libHRGE_globalTextWriteoutDuration = 1.0; 
 const fixed libHRGE_globalDialogTransparency = 85;
 
+const int libHRGE_mapSelectionSpacing = 520;
+const int libHRGE_mapSelectionTitleWidth = 1000;
+const int libHRGE_mapSelectionTitleHeight = 60;
+const int libHRGE_mapSelectionTitleOffsetX = 0;
+const int libHRGE_mapSelectionTitleOffsetY = 45;
+const int libHRGE_mapSelectionBGOffsetX = 0;
+const int libHRGE_mapSelectionBGOffsetY = -10;
+const int libHRGE_mapSelectionBGWidth = 525;
+const int libHRGE_mapSelectionBGHeight = 900;
+const int libHRGE_mapSelectionItemHeroIconSpacingX = 82;
+const int libHRGE_mapSelectionItemHeroIconSpacingY = 164;
+const int libHRGE_mapSelectionItemHeroIconWidth = 70;
+const int libHRGE_mapSelectionItemHeroIconHeight = 70;
+const int libHRGE_mapSelectionItemHeroIconOverlayWidth = 92;
+const int libHRGE_mapSelectionItemHeroIconOverlayHeight = 92;
+const int libHRGE_mapSelectionItemHeroIconOffsetX = 0;
+const int libHRGE_mapSelectionItemHeroIconOffsetY = 0;
+const int libHRGE_mapSelectionItemMapIconOffsetX = 0;
+const int libHRGE_mapSelectionItemMapIconOffsetY = -200;
+const int libHRGE_mapSelectionItemMapIconWidth = 400;
+const int libHRGE_mapSelectionItemMapIconHeight = 200;
+const int libHRGE_mapSelectionItemOffsetX = 0;
+const int libHRGE_mapSelectionItemOffsetY = 0;
+const int libHRGE_mapSelectionItemWidth = 400;
+const int libHRGE_mapSelectionItemHeight = 200;
+const int libHRGE_mapSelectionItemLabelWidth = 300;
+const int libHRGE_mapSelectionItemLabelHeight = 100;
+const int libHRGE_mapSelectionItemLabelOffsetX = 0;
+const int libHRGE_mapSelectionItemLabelOffsetY = -350;
+const int libHRGE_mapSelectionItemVersusLabelWidth = 100;
+const int libHRGE_mapSelectionItemVersusLabelHeight = 50;
+const int libHRGE_mapSelectionItemVersusLabelOffsetX = 0;
+const int libHRGE_mapSelectionItemVersusLabelOffsetY = 80;
+const int libHRGE_mapSelectionItemButtonWidth = 275;
+const int libHRGE_mapSelectionItemButtonHeight = 100;
+const int libHRGE_mapSelectionItemButtonOffsetX = 0;
+const int libHRGE_mapSelectionItemButtonOffsetY = 300;
 const int libHRGE_affixItemTalentPreviewWidth = 64;
 const int libHRGE_affixItemTalentPreviewHeight = 64;
 const int libHRGE_affixItemTalentPreviewOffsetX = 145;
@@ -455,6 +511,22 @@ const string libHRGE_textureAchievementHeroicOverlay = "Assets/Textures/Achievem
 const string libHRGE_textureAchievementMythicOverlay = "Assets/Textures/Achievements/icon_overlay_mythic.dds";
 const string libHRGE_textureTalentsPreview = "Assets/Textures/affix_ui_talents_preview.dds";
 const string libHRGE_textureUnlocksPreview = "Assets/Textures/affix_ui_unlocks_preview.dds";
+const string libHRGE_textureMapBackground = "Assets/Textures/map_bg.dds";
+const string libHRGE_textureBattlefieldOfEternity = "Assets/Textures/storm_ui_mapselection_battlefieldofeternity.dds";
+const string libHRGE_textureBlackheartsBay = "Assets/Textures/storm_ui_mapselection_blackheartsbay.dds";
+const string libHRGE_textureCursedHollow = "Assets/Textures/storm_ui_mapselection_cursedhollow.dds";
+const string libHRGE_textureDragonShire = "Assets/Textures/storm_ui_mapselection_dragonshire.dds";
+const string libHRGE_textureGardenOfTerror = "Assets/Textures/storm_ui_mapselection_gardenofterror.dds";
+const string libHRGE_textureHanamuraTemple = "Assets/Textures/storm_ui_mapselection_hanamura_rework.dds";
+const string libHRGE_textureHauntedMines = "Assets/Textures/storm_ui_mapselection_hauntedmines.dds";
+const string libHRGE_textureInfernalShrines = "Assets/Textures/storm_ui_mapselection_shrines.dds";
+const string libHRGE_textureSkyTemple = "Assets/Textures/storm_ui_mapselection_skytemple.dds";
+const string libHRGE_textureTombOfTheSpiderQueen = "Assets/Textures/storm_ui_mapselection_tombofthespiderqueen.dds";
+const string libHRGE_textureTowersOfDoom = "Assets/Textures/storm_ui_mapselection_towersofdoom.dds";
+const string libHRGE_textureBraxisHoldout = "Assets/Textures/storm_ui_mapselection_braxisholdout.dds";
+const string libHRGE_textureHeroSelf = "Assets/Textures/icon_overlay_self.dds";
+const string libHRGE_textureHeroAlly = "Assets/Textures/icon_overlay_ally.dds";
+const string libHRGE_textureHeroEnemy = "Assets/Textures/icon_overlay_enemy.dds";
 
 // ============================================================
 // Affix User Data
@@ -649,6 +721,22 @@ const int libHRGE_affixOperationUnitChangeOwner =   4;
 // Structs
 // ============================================================
 
+struct libHRGE_DialogMapSelectionItem {
+    int background;
+    int mapBackground;
+    int selectButton;
+    int vsLabel;
+    int[libCore_gv_bALMaxTeams + 1][libCore_gv_bALMaxPlayersOnATeam + 1] heroIcon;
+    int[libCore_gv_bALMaxTeams + 1][libCore_gv_bALMaxPlayersOnATeam + 1] heroIconOverlay;
+    int nameLabel;
+};
+
+struct libHRGE_DialogMapSelection {
+    int dialog;
+    int titleLabel;
+    libHRGE_DialogMapSelectionItem[libHRGE_maxMapSelection + 1] maps;
+};
+
 struct libHRGE_DialogAffixSelectionItem {
     int background;
     int affixBackground;
@@ -775,6 +863,14 @@ struct libHRGE_Achievement {
     int roundRequired;
 };
 
+struct libHRGE_Map {
+    string name;
+    string texture;
+    string mapPath;
+    bool hasRolled;
+    bool isDefault;
+};
+
 // ============================================================
 // Filters
 // ============================================================
@@ -877,7 +973,22 @@ bool libHRGE_pressingALT;
 
 int libHRGE_numOfActiveAbilBoons;
 
+// ============================================================
+// Map Data
+// ============================================================
+
+int libHRGE_map; // The current map.
 bool libHRGE_mapInit = false;
+
+int[libHRGE_maxMapSelection + 1] libHRGE_rolledMaps;
+int[libHRGE_maxMapSelection + 1][libCore_gv_bALMaxTeams + 1][libCore_gv_bALMaxPlayersOnATeam + 1] libHRGE_rolledHeroes;
+libHRGE_Map[libHRGE_maxMaps + 1] libHRGE_maps;
+int libHRGE_mapsIndex;
+int libHRGE_lastRegisteredMap;
+
+bool libHRGE_mapHandlerRunning;
+bool libHRGE_mapHandlerFinished;
+
 
 // ============================================================
 // Achievements Data
@@ -892,6 +1003,7 @@ int libHRGE_lastRegisteredAchievement;
 // ============================================================
 
 int libHRGE_playerSelectedHero; // The player's Hero index that was loaded from the Bank.
+int[libCore_gv_bALMaxPlayers + 1] libHRGE_playerHeroAI; // Pre-selected AI Heroes
 
 string[libCore_gv_bALMaxPlayers + 1][libHRGE_maxSyncBehaviors] libHRGE_syncBehaviors;
 bool[libCore_gv_bALMaxPlayers + 1][libHRGE_maxSyncBehaviors] libHRGE_syncBehaviorsDisabled;
@@ -933,8 +1045,6 @@ bool libHRGE_milestoneAddedToQueue;
 // Other
 // ============================================================
 
-int libHRGE_map; // The current map.
-
 int libHRGE_difficulty = libHRGE_difficultyNormal;
 
 int libHRGE_currentRun; // Number of the current run.
@@ -959,6 +1069,7 @@ bool[libHRGE_maxHeroes + 1] libHRGE_goldenHero;
 int libHRGE_dialogBackdrop;
 int libHRGE_dialogControlBackdrop;
 
+libHRGE_DialogMapSelection libHRGE_dialogMapSelection;
 libHRGE_DialogAffixSelection libHRGE_dialogAffixSelection;
 libHRGE_DialogOwnedAffixes libHRGE_dialogOwnedAffixes;
 libHRGE_DialogOptions libHRGE_dialogOptions;
@@ -1047,6 +1158,8 @@ trigger libHRGE_OwnedAffixesToggleTrigger;
 trigger libHRGE_HeroLevelUpTrigger;
 trigger libHRGE_HeroSpawnedTrigger;
 trigger libHRGE_QueueHandlerTrigger;
+trigger libHRGE_MapHandlerTrigger;
+trigger libHRGE_MapSelectionTrigger;
 
 // ============================================================
 // DEBUG
@@ -1119,6 +1232,7 @@ bool libHRGE_IsSkinsDialogVisible();
 bool libHRGE_IsOwnedAffixesDialogVisible();
 bool libHRGE_IsOptionsDialogVisible();
 bool libHRGE_IsGameoverDialogVisible();
+bool libHRGE_IsMapSelectionDialogVisible();
 bool libHRGE_IsGameoverExitDialogVisible();
 bool libHRGE_IsAchievementsDialogVisible();
 bool libHRGE_IntToBoolean(int value);
@@ -1168,9 +1282,18 @@ void libHRGE_UpdateOptionsDialog();
 void libHRGE_ShowOptionsDialog(bool show);
 void libHRGE_UpdateOptionsRestartDialog();
 void libHRGE_ShowOptionsRestartDialog(bool show);
+void libHRGE_CreateMapSelectionDialogItem(int index, int offsetX, int offsetY);
+void libHRGE_CreateMapSelectionDialog();
+void libHRGE_UpdateMapSelectionDialog();
+void libHRGE_ShowMapSelectionDialog(bool show);
+int libHRGE_RollMapForSlot(int slot);
+int libHRGE_RollRandomHeroWithRole(int index, int team, int player, bool allowTank, bool allowBruiser, bool allowRanged, bool allowMelee, bool allowHealer, bool allowSupport);
+int libHRGE_RollRandomHero(int index, int team, int player);
+void libHRGE_RollMapChoices();
 void libHRGE_CreateAffixSelectionDialogItem(int index, int offsetX, int offsetY);
 void libHRGE_CreateAffixSelectionDialog();
 void libHRGE_UpdateAffixSelectionPosDialogItem(int index, int offsetX, int offsetY);
+void libHRGE_EnableAffixSelectionDialogs(bool enabled);
 void libHRGE_UpdateAffixSelectionDialogItem(int index, int rolledCount);
 void libHRGE_UpdateAffixSelectionDialog();
 void libHRGE_ShowAffixSelectionDialogItem(int index, bool show);
@@ -1187,6 +1310,7 @@ void libHRGE_ShowOwnedAffixesDialogItem(int index, bool show);
 void libHRGE_ShowOwnedAffixesDialog(bool show);
 void libHRGE_CountOwnedAffixes();
 void libHRGE_DialogControlTriggers_Init();
+int libHRGE_GetMapSelectionButtonIndex(int dialogControl);
 void libHRGE_SpeedUpDeathUnitDiedTrigger_Init();
 void libHRGE_SpeedUpTrigger_Init();
 bool libHRGE_OptionsDialogClickable();
@@ -1273,16 +1397,21 @@ void libHRGE_SaveBankAchievements();
 void libHRGE_LoadBankAchievements();
 void libHRGE_SaveBank();
 void libHRGE_LoadBank();
+void libHRGE_LoadBankMap();
 void libHRGE_MigrateBankSection(string source, string sourceSection, string destination, string destinationSection);
 void libHRGE_MigrateBank(); // One-time migration from old to new storm banks
 void libHRGE_ResetBank();
 void libHRGE_ResetBankAchievements();
 void libHRGE_ResetBankSettings();
+void libHRGE_ResetBankMap();
 void libHRGE_GameOverCallbackTrigger_Init ();
 int libHRGE_RollRarity(int baseRarity, bool curse); // Roll rarity to upgrade.
 bool libHRGE_AffixAlreadyRolled(int affix);
 int libHRGE_RollAffix(int rarity, bool curse, int level, bool lockRarity); // Returns an affix that matches the criteria and all requirements.
 void libHRGE_ProcessQueueTimeElapsed_Init();
+bool libHRGE_IsAffixSelectionValid();
+bool libHRGE_IsBanningValid();
+bool libHRGE_IsRerollingValid();
 void libHRGE_ResetQueueTime();
 void libHRGE_ShowRolledAffixes();
 void libHRGE_RollForSlot(int slot);
@@ -1302,6 +1431,7 @@ bool libHRGE_IsCurseSwappable();
 bool libHRGE_IsCurseSkippable();
 void libHRGE_ResetLastSeenForAllAffixes();
 void libHRGE_QueueHandler_Init();
+void libHRGE_MapHandler_Init();
 void libHRGE_RerollAffixes();
 void libHRGE_BanAffix(int selectionIndex);
 void libHRGE_SelectAffix(int selectionIndex);
@@ -1336,7 +1466,7 @@ void libHRGE_UpdateAchievementTime(int achievement);
 void libHRGE_EvaluateAchievement(int achievement);
 void libHRGE_EvaluateAllAchievements();
 int libHRGE_LastRegisteredAchievement();
-int libHRGE_RegisterAchievement(string name, int achievementType);
+int libHRGE_RegisterAchievement(string name, int achievementType, string icon);
 void libHRGE_InitAchievements();
 string libHRGE_GetAffixInstance(int affix);
 int libHRGE_GetAffixIndex(string instance);
@@ -1455,9 +1585,12 @@ void libHRGE_ResolveScaling(int index, int player);
 void libHRGE_ScalingTriggers_Init();
 void libHRGE_GeneralTriggers_Init();
 void libHRGE_AddDefaultExcludedUnits(structref<libHRGE_Filter> filter);
+int libHRGE_RegisterMap(string name, string texture, string mapPath);
+int libHRGE_LastRegisteredMap();
 void libHRGE_InitDebugOptions();
 void libHRGE_InitFilters();
 void libHRGE_InitLibraries();
 void libHRGE_InitVariables();
+void libHRGE_InitMaps();
 void libHRGE_InitAffixes();
 void libHRGE_InitTriggers();
