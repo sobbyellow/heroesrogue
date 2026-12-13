@@ -1101,7 +1101,7 @@ unit libHRGE_GetPlayerDVaMech (int player) {
 
 bool libHRGE_AnyDialogVisible() {
     if (libHRGE_IsAffixSelectionDialogVisible() || libHRGE_IsOwnedAffixesDialogVisible() || libHRGE_IsOptionsDialogVisible() ||
-    libHRGE_IsGameoverDialogVisible() || libHRGE_IsAchievementsDialogVisible() || libHRGE_IsSkinsDialogVisible()) {
+    libHRGE_IsGameoverDialogVisible() || libHRGE_IsAchievementsDialogVisible() || libHRGE_IsSkinsDialogVisible() || libHRGE_IsMapSelectionDialogVisible()) {
         return true;
     }
     return false;
@@ -2090,7 +2090,7 @@ void libHRGE_ShowMapSelectionDialog(bool show) {
 }
 
 int libHRGE_RollMapForSlot(int slot) {
-    int failSafe = 100;
+    int failSafe = 1000;
     int random;
     while (failSafe > 0) {
         failSafe -= 1;
@@ -2141,6 +2141,9 @@ int libHRGE_RollRandomHeroWithRole(int index, int team, int player, bool allowTa
             }
         }
         if (alreadyRolled) {
+            continue;
+        }
+        if (!libAIAI_gf_HeroAIAIDifficultyLevelShouldUseHero(player, i)) {
             continue;
         }
         candidates += 1;
