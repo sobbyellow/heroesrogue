@@ -2767,6 +2767,7 @@ bool libHRGE_MapSelectionClickedTrigger_Func (bool testConds, bool runActions) {
     int map;
     int failSafe;
     int team;
+    int player;
     if (testConds) {
         if (buttonIndex == 0) {
             return false;
@@ -2775,9 +2776,6 @@ bool libHRGE_MapSelectionClickedTrigger_Func (bool testConds, bool runActions) {
             return false;
         }
     }
-    libHRGE_DisplayDebugMessage("Clicked " + libHRGE_maps[map].name);
-    TriggerEnable(libHRGE_MapHandlerTrigger, false);
-    TriggerEnable(libHRGE_MapSelectionTrigger, false);
 
     mapBank = BankLoad(libHRGE_bankMap, libHRGE_player);
 
@@ -2795,19 +2793,24 @@ bool libHRGE_MapSelectionClickedTrigger_Func (bool testConds, bool runActions) {
         BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished, 0);
         GameSetNextMap(libHRGE_GetMapPathFromIndex(mapIndex));
     } else {
+        TriggerEnable(libHRGE_MapHandlerTrigger, false);
         GameSetNextMap(libHRGE_GetMapPathFromIndex(libHRGE_map));
     }
+    TriggerEnable(libHRGE_MapSelectionTrigger, false);
+    libHRGE_DisplayDebugMessage("Clicked " + libHRGE_maps[map].name);
 
     for (i = 1; i <= libHRGE_maxMapSelection; i += 1) {
         libHRGE_SetDialogControlEnabled(libHRGE_dialogMapSelection.maps[i].selectButton, false);
     }
     for (i = 2; i <= libCore_gv_bALMaxPlayers; i += 1) {
         if (i >= 1 && i <= 5) {
+            player = i;
             team = libHRGE_teamOrderIndex;
-        } else {
+        } else if (i >= 6 && i <= 10) {
+            player = i - 5;
             team = libHRGE_teamChaosIndex;
         }
-        BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero + IntToString(i), libHRGE_rolledHeroes[buttonIndex][team][i]);
+        BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero + IntToString(i), libHRGE_rolledHeroes[buttonIndex][team][player]);
     }
 
     BankSave(mapBank);
