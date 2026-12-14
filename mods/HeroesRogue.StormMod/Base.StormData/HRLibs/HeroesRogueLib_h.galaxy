@@ -35,6 +35,9 @@ const int libHRGE_affixTypeCurse    = 2;
 const int libHRGE_activeReducedWeightThreshhold = 6;
 const int libHRGE_skinsRandomIndex = 1;
 
+const int libHRGE_maxTimeForMapManager = 60;
+const fixed libHRGE_mapManagerUpdateInterval = 2;
+
 // ============================================================
 // Rarity IDs
 // ============================================================
@@ -132,15 +135,7 @@ const string libHRGE_bankKeyMapHandlerRunning = "HandlerRunning";
 const string libHRGE_bankKeyMapHandlerFinished = "HandlerFinished";
 const string libHRGE_bankKeyMapHandlerRequestedMap = "RequestedMap";
 const string libHRGE_bankKeyMapHandlerRequestedReplaceMap = "RequestedReplaceMap";
-const string libHRGE_bankKeyMapHandlerRequestedHero2 = "RequestedHero2";
-const string libHRGE_bankKeyMapHandlerRequestedHero3 = "RequestedHero3";
-const string libHRGE_bankKeyMapHandlerRequestedHero4 = "RequestedHero4";
-const string libHRGE_bankKeyMapHandlerRequestedHero5 = "RequestedHero5";
-const string libHRGE_bankKeyMapHandlerRequestedHero6 = "RequestedHero6";
-const string libHRGE_bankKeyMapHandlerRequestedHero7 = "RequestedHero7";
-const string libHRGE_bankKeyMapHandlerRequestedHero8 = "RequestedHero8";
-const string libHRGE_bankKeyMapHandlerRequestedHero9 = "RequestedHero9";
-const string libHRGE_bankKeyMapHandlerRequestedHero10 = "RequestedHero10";
+const string libHRGE_bankKeyMapHandlerRequestedHero = "RequestedHero";
 
 const string libHRGE_bankSection = "Save Data";
 const string libHRGE_bankSectionSettings = "Settings";
@@ -232,6 +227,8 @@ const int libHRGE_mapSelectionItemHeroIconOverlayWidth = 92;
 const int libHRGE_mapSelectionItemHeroIconOverlayHeight = 92;
 const int libHRGE_mapSelectionItemHeroIconOffsetX = 0;
 const int libHRGE_mapSelectionItemHeroIconOffsetY = 0;
+const int libHRGE_mapSelectionItemHeroOnlyOffsetX = 0;
+const int libHRGE_mapSelectionItemHeroOnlyOffsetY = -160;
 const int libHRGE_mapSelectionItemMapIconOffsetX = 0;
 const int libHRGE_mapSelectionItemMapIconOffsetY = -200;
 const int libHRGE_mapSelectionItemMapIconWidth = 400;
@@ -321,7 +318,7 @@ const int libHRGE_settingsButtonWidth = 94;
 const int libHRGE_settingsButtonHeight = 94;
 const int libHRGE_settingsButtonOffsetX = 240;
 const int libHRGE_settingsButtonOffsetY = 0;
-const int libHRGE_runAndDifficultyLabelWidth = 200;
+const int libHRGE_runAndDifficultyLabelWidth = 350;
 const int libHRGE_runAndDifficultyLabelHeight = 25;
 const int libHRGE_runAndDifficultyLabelOffsetX = 15;
 const int libHRGE_runAndDifficultyLabelOffsetY = 15;
@@ -990,6 +987,8 @@ int libHRGE_lastRegisteredMap;
 bool libHRGE_mapHandlerRunning;
 bool libHRGE_mapHandlerFinished;
 
+bool libHRGE_mapSelectionPosMoved;
+
 
 // ============================================================
 // Achievements Data
@@ -1250,6 +1249,7 @@ void libHRGE_SetDialogControlImage(int dialogControl, string image);
 void libHRGE_SetDialogControlText(int dialogControl, text dialogText);
 void libHRGE_SetDialogControlColor(int dialogControl, color dialogColor);
 void libHRGE_SetDialogControlPosition(int dialogControl, int anchor, int offsetX, int offsetY);
+void libHRGE_AddDialogControlPosition(int dialogControl, int offsetX, int offsetY);
 void libHRGE_SetDialogControlEnabled(int dialogControl, bool enabled);
 void libHRGE_SetDialogControlVisible(int dialogControl, bool visible);
 void libHRGE_SetDialogVisible(int dialog, bool visible);
@@ -1286,12 +1286,13 @@ void libHRGE_ShowOptionsRestartDialog(bool show);
 void libHRGE_EnableMapSelectionDialogs(bool enabled);
 void libHRGE_CreateMapSelectionDialogItem(int index, int offsetX, int offsetY);
 void libHRGE_CreateMapSelectionDialog();
+void libHRGE_UpdateMapSelectionHeroDialogItem(int index, int team, int player, int offsetX, int offsetY);
 void libHRGE_UpdateMapSelectionDialog();
 void libHRGE_ShowMapSelectionDialog(bool show);
 int libHRGE_RollMapForSlot(int slot);
 int libHRGE_RollRandomHeroWithRole(int index, int team, int player, bool allowTank, bool allowBruiser, bool allowRanged, bool allowMelee, bool allowHealer, bool allowSupport);
 int libHRGE_RollRandomHero(int index, int team, int player);
-void libHRGE_RollMapChoices();
+void libHRGE_RollMapAndTeamChoices();
 void libHRGE_CreateAffixSelectionDialogItem(int index, int offsetX, int offsetY);
 void libHRGE_CreateAffixSelectionDialog();
 void libHRGE_UpdateAffixSelectionPosDialogItem(int index, int offsetX, int offsetY);

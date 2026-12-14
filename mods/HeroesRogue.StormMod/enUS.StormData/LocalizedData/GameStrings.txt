@@ -24,7 +24,7 @@ Param/Expression/Mythic=<n/><n/><c val="A84987">Round 1</c>: ~A~<n/><c val="A849
 Param/Expression/AffixGameoverStats1=<c val="#TooltipNumbers">~M~</c><n/>Total boons: <c val="#TooltipNumbers">~A~</c><n/>    - <c val="ffffff">Commons:</c> <c val="#TooltipNumbers">~C~</c><n/>    - <c val="00ff55">Uncommons:</c> <c val="#TooltipNumbers">~D~</c><n/>    - <c val="0070dd">Rares:</c> <c val="#TooltipNumbers">~E~</c><n/>    - <c val="a335ee">Epics:</c> <c val="#TooltipNumbers">~F~</c><n/>    - <c val="ff8000">Legendaries:</c> <c val="#TooltipNumbers">~G~</c><n/>    - <c val="e6cc80">Starters:</c> <c val="#TooltipNumbers">~H~</c><n/>    - <c val="01ffff">Milestones:</c> <c val="#TooltipNumbers">~I~</c><n/>Total curses: <c val="#TooltipNumbers">~B~</c><n/>    - <c val="c52020">Curses:</c> <c val="#TooltipNumbers">~J~</c><n/>    - <c val="9B2400">Challenges:</c> <c val="#TooltipNumbers">~K~</c><n/>    - <c val="A84987">Mythics:</c> <c val="#TooltipNumbers">~L~</c>
 Param/Expression/AffixGameoverStats2=Boon rerolls used: <c val="#TooltipNumbers">~A~</c><n/>Curse rerolls used: <c val="#TooltipNumbers">~B~</c><n/>Bans used: <c val="#TooltipNumbers">~C~</c><n/>Minions killed: <c val="#TooltipNumbers">~F~</c><n/>Mercenaries captured: <c val="#TooltipNumbers">~G~</c><n/>Regeneration globes: <c val="#TooltipNumbers">~H~</c><n/>Objectives won: <c val="#TooltipNumbers">~I~</c><n/>Objectives lost: <c val="#TooltipNumbers">~J~</c><n/>Curses skipped: <c val="#TooltipNumbers">~D~</c><n/>Curses swapped to boons: <c val="#TooltipNumbers">~E~</c><n/>Most common ally: <c val="#TooltipNumbers">~K~ (~M~)</c><n/>Most common enemy: <c val="#TooltipNumbers">~L~ (~N~)</c>
 Param/Expression/AffixGameoverStats3=Game time: <c val="#TooltipNumbers">~L~</c><n/>Siege damage dealt: <c val="#TooltipNumbers">~M~</c><n/>Hero damage dealt: <c val="#TooltipNumbers">~N~</c><n/>Spell damage: <c val="#TooltipNumbers">~B~</c><n/>Physical damage: <c val="#TooltipNumbers">~C~</c><n/>Total damage dealt: <c val="#TooltipNumbers">~A~</c><n/>Healing: <c val="#TooltipNumbers">~D~</c><n/>Damage taken: <c val="#TooltipNumbers">~E~</c><n/>Experience: <c val="#TooltipNumbers">~F~</c><n/>Takedowns: <c val="#TooltipNumbers">~G~</c><n/>Kills: <c val="#TooltipNumbers">~H~</c><n/>Assists: <c val="#TooltipNumbers">~I~</c><n/>Deaths: <c val="#TooltipNumbers">~J~</c><n/>KDA Ratio: <c val="#TooltipNumbers">~K~</c>
-Param/Expression/AchievementEarned=Earned the achievement: <c val="FFDE36">~A~~B~</c>
+Param/Expression/AchievementEarned=Earned the achievement: <c val="FFDE36">~A~ (~B~)</c>
 Param/Expression/InfoRun=Round ~A~ (~B~)
 Param/Expression/AffixTalentsPreview=<c val="#TooltipNumbers">Talents:</c>
 Param/Expression/AffixTalentTooltip=<n/><n/><c val="FFDE36">[~A~]:</c> ~B~
@@ -318,7 +318,8 @@ Label/Name/SkinsVoiceLine=Voice Line
 Label/Name/Random=Random
 Label/Name/SkinsWarning=<c val="TooltipRed">Warning: Changing Skins or Mounts may cause visual glitches until you respawn or get to the next game.</c>
 Skin/Name/Default=Default
-Label/Name/MapSelectionTitle=Pick the next Map!
+Label/Name/MapSelectionTitle=Pick the next Map and Teams!
+Label/Name/MapSelectionOnlyTeamsTitle=Pick the next Teams!
 Label/Name/MapCursedHollow=Cursed Hollow
 Label/Name/MapShrines=Infernal Shrines
 Label/Name/MapCrypts=Tomb of the Spider Queen

@@ -1159,6 +1159,14 @@ void libHRGE_SetDialogControlPosition(int dialogControl, int anchor, int offsetX
     if (dialogControl == c_invalidDialogControlId) { return; }
     DialogControlSetPosition(dialogControl, PlayerGroupAll(), anchor, offsetX, offsetY);
 }
+void libHRGE_AddDialogControlPosition(int dialogControl, int offsetX, int offsetY) {
+    int currentX;
+    int currentY;
+    if (dialogControl == c_invalidDialogControlId) { return; }
+    currentX = DialogControlGetOffsetX(dialogControl, libHRGE_player);
+    currentY = DialogControlGetOffsetY(dialogControl, libHRGE_player);
+    DialogControlSetPosition(dialogControl, PlayerGroupAll(), DialogControlGetAnchor(dialogControl, libHRGE_player), currentX + offsetX, currentY + offsetY);
+}
 void libHRGE_SetDialogControlEnabled(int dialogControl, bool enabled) {
     if (dialogControl == c_invalidDialogControlId) { return; }
     DialogControlSetEnabled(dialogControl, PlayerGroupAll(), enabled);
@@ -2065,28 +2073,65 @@ void libHRGE_CreateMapSelectionDialog() {
         libHRGE_CreateMapSelectionDialogItem(i, (-span / 2 + libHRGE_mapSelectionSpacing * (i - 1)) + libHRGE_mapSelectionItemOffsetX, libHRGE_mapSelectionItemOffsetY);
     }
 }
+void libHRGE_UpdateMapSelectionHeroDialogItem(int index, int team, int player, int offsetX, int offsetY) {
+    int heroIndex = libHRGE_rolledHeroes[index][team][player];
+    string hero = libHRGE_GetCatalogDefaultValue("Hero," + libCore_gf_GetHeroFromIndex(heroIndex) + ",HyperlinkId");
+    text heroTooltip;
+    if (hero == null || hero == "") {
+        hero = "None";
+        heroTooltip = StringToText("Random");
+    } else {
+        heroTooltip = StringToText(hero);
+    }
+    libHRGE_SetDialogControlImage(libHRGE_dialogMapSelection.maps[index].heroIcon[team][player], "Assets/Textures/Heroes/" + hero + ".dds");
+    libHRGE_SetDialogControlTooltip(libHRGE_dialogMapSelection.maps[index].heroIcon[team][player], heroTooltip);
+    libHRGE_AddDialogControlPosition(libHRGE_dialogMapSelection.maps[index].heroIcon[team][player], offsetX, offsetY);
+    libHRGE_AddDialogControlPosition(libHRGE_dialogMapSelection.maps[index].heroIconOverlay[team][player], offsetX, offsetY);
+}
 void libHRGE_UpdateMapSelectionDialog() {
     int i;
     int j;
     int map;
     int heroIndex;
     string hero;
+    bool mapHeroIconsMoved = false;
+    text heroTooltip;
+    int offsetX = 0;
+    int offsetY = 0;
 
     for (i = 1; i <= libHRGE_maxMapSelection; i += 1) {
-        map = libHRGE_rolledMaps[i];
-        libHRGE_SetDialogControlImage(libHRGE_dialogMapSelection.maps[i].mapBackground, libHRGE_maps[map].texture);
-        libHRGE_SetDialogControlText(libHRGE_dialogMapSelection.maps[i].nameLabel, StringExternal("Label/Name/Map" + libHRGE_maps[map].name));
+        if (libHRGE_mapHandlerRunning && libHRGE_rolledMaps[i] != -1) {
+            map = libHRGE_rolledMaps[i];
+            libHRGE_SetDialogControlImage(libHRGE_dialogMapSelection.maps[i].mapBackground, libHRGE_maps[map].texture);
+            libHRGE_SetDialogControlVisible(libHRGE_dialogMapSelection.maps[i].mapBackground, true);
+            libHRGE_SetDialogControlText(libHRGE_dialogMapSelection.maps[i].nameLabel, StringExternal("Label/Name/Map" + libHRGE_maps[map].name));
+            libHRGE_SetDialogControlText(libHRGE_dialogMapSelection.titleLabel, StringExternal("Label/Name/MapSelectionTitle"));
+        } else {
+            libHRGE_SetDialogControlImage(libHRGE_dialogMapSelection.maps[i].mapBackground, null);
+            libHRGE_SetDialogControlVisible(libHRGE_dialogMapSelection.maps[i].mapBackground, false);
+            libHRGE_SetDialogControlText(libHRGE_dialogMapSelection.maps[i].nameLabel, null);
+            libHRGE_SetDialogControlText(libHRGE_dialogMapSelection.titleLabel, StringExternal("Label/Name/MapSelectionOnlyTeamsTitle"));
+        }
+        if (!libHRGE_mapHandlerRunning && !libHRGE_mapSelectionPosMoved) {
+            libHRGE_AddDialogControlPosition(libHRGE_dialogMapSelection.maps[i].vsLabel, libHRGE_mapSelectionItemHeroOnlyOffsetX, libHRGE_mapSelectionItemHeroOnlyOffsetY);
+        } else if (libHRGE_mapHandlerRunning && libHRGE_rolledMaps[i] != -1 && libHRGE_mapSelectionPosMoved) {
+            libHRGE_AddDialogControlPosition(libHRGE_dialogMapSelection.maps[i].vsLabel, -libHRGE_mapSelectionItemHeroOnlyOffsetX, -libHRGE_mapSelectionItemHeroOnlyOffsetY);
+        }
         for (j = 1; j <= libCore_gv_bALMaxPlayersOnATeam; j += 1) {
-            heroIndex = libHRGE_rolledHeroes[i][libHRGE_teamOrderIndex][j];
-            hero = libHRGE_GetCatalogDefaultValue("Hero," + libCore_gf_GetHeroFromIndex(heroIndex) + ",HyperlinkId");
-            libHRGE_SetDialogControlImage(libHRGE_dialogMapSelection.maps[i].heroIcon[libHRGE_teamOrderIndex][j], "Assets/Textures/Heroes/" + hero + ".dds");
-            libHRGE_SetDialogControlTooltip(libHRGE_dialogMapSelection.maps[i].heroIcon[libHRGE_teamOrderIndex][j], StringToText(hero));
-            heroIndex = libHRGE_rolledHeroes[i][libHRGE_teamChaosIndex][j];
-            hero = libHRGE_GetCatalogDefaultValue("Hero," + libCore_gf_GetHeroFromIndex(heroIndex) + ",HyperlinkId");
-            libHRGE_SetDialogControlImage(libHRGE_dialogMapSelection.maps[i].heroIcon[libHRGE_teamChaosIndex][j], "Assets/Textures/Heroes/" + hero + ".dds");
-            libHRGE_SetDialogControlTooltip(libHRGE_dialogMapSelection.maps[i].heroIcon[libHRGE_teamChaosIndex][j], StringToText(hero));
+            if (!libHRGE_mapHandlerRunning && !libHRGE_mapSelectionPosMoved) {
+                mapHeroIconsMoved = true;
+                offsetX = libHRGE_mapSelectionItemHeroOnlyOffsetX;
+                offsetY = libHRGE_mapSelectionItemHeroOnlyOffsetY;
+            } else if (libHRGE_mapHandlerRunning && libHRGE_rolledMaps[i] != -1 && libHRGE_mapSelectionPosMoved) {
+                mapHeroIconsMoved = false;
+                offsetX = -libHRGE_mapSelectionItemHeroOnlyOffsetX;
+                offsetY = -libHRGE_mapSelectionItemHeroOnlyOffsetY;
+            }
+            libHRGE_UpdateMapSelectionHeroDialogItem(i, libHRGE_teamOrderIndex, j, offsetX, offsetY);
+            libHRGE_UpdateMapSelectionHeroDialogItem(i, libHRGE_teamChaosIndex, j, offsetX, offsetY);
         }
     }
+    libHRGE_mapSelectionPosMoved = mapHeroIconsMoved;
 
     libHRGE_UpdateAllDialogs();
 }
@@ -2201,7 +2246,7 @@ int libHRGE_RollRandomHero(int index, int team, int player) {
     return libHRGE_RollRandomHeroWithRole(index, team, player, false, true, false, true, false, true);
 }
 
-void libHRGE_RollMapChoices() {
+void libHRGE_RollMapAndTeamChoices() {
     int i;
     int j;
     for (i = 1; i <= libHRGE_maxMapSelection; i += 1) {
@@ -2721,47 +2766,59 @@ bool libHRGE_MapSelectionClickedTrigger_Func (bool testConds, bool runActions) {
     int mapIndex = libHRGE_GetCurrentMapPathIndex();
     int map;
     int failSafe;
+    int team;
     if (testConds) {
-        if (buttonIndex == 0 || libHRGE_rolledMaps[buttonIndex] == 0) {
+        if (buttonIndex == 0) {
+            return false;
+        }
+        if (libHRGE_mapHandlerRunning && libHRGE_rolledMaps[buttonIndex] == 0) {
             return false;
         }
     }
-    map = libHRGE_rolledMaps[buttonIndex];
     libHRGE_DisplayDebugMessage("Clicked " + libHRGE_maps[map].name);
+    TriggerEnable(libHRGE_MapHandlerTrigger, false);
+    TriggerEnable(libHRGE_MapSelectionTrigger, false);
+
     mapBank = BankLoad(libHRGE_bankMap, libHRGE_player);
+
+    if (libHRGE_mapHandlerRunning) {
+        map = libHRGE_rolledMaps[buttonIndex];
+
+        if (mapIndex >= libHRGE_mapMaxIndex) {
+            mapIndex = 2;
+        } else {
+            mapIndex = MaxI(2, mapIndex + 1);
+        }
+        libHRGE_map = mapIndex;
+        BankValueSetFromString(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedMap, libHRGE_maps[map].mapPath);
+        BankValueSetFromString(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedReplaceMap, libHRGE_GetMapPathFromIndex(mapIndex));
+        BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished, 0);
+        GameSetNextMap(libHRGE_GetMapPathFromIndex(mapIndex));
+    } else {
+        GameSetNextMap(libHRGE_GetMapPathFromIndex(libHRGE_map));
+    }
 
     for (i = 1; i <= libHRGE_maxMapSelection; i += 1) {
         libHRGE_SetDialogControlEnabled(libHRGE_dialogMapSelection.maps[i].selectButton, false);
     }
-    TriggerEnable(libHRGE_MapSelectionTrigger, false);
-
-    if (mapIndex >= libHRGE_mapMaxIndex) {
-        mapIndex = 2;
-    } else {
-        mapIndex = MaxI(2, mapIndex + 1);
+    for (i = 2; i <= libCore_gv_bALMaxPlayers; i += 1) {
+        if (i >= 1 && i <= 5) {
+            team = libHRGE_teamOrderIndex;
+        } else {
+            team = libHRGE_teamChaosIndex;
+        }
+        BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero + IntToString(i), libHRGE_rolledHeroes[buttonIndex][team][i]);
     }
-    libHRGE_map = mapIndex;
-    GameSetNextMap(libHRGE_GetMapPathFromIndex(mapIndex));
-    BankValueSetFromString(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedMap, libHRGE_maps[map].mapPath);
-    BankValueSetFromString(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedReplaceMap, libHRGE_GetMapPathFromIndex(mapIndex));
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished, 0);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero2, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamOrderIndex][2]);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero3, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamOrderIndex][3]);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero4, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamOrderIndex][4]);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero5, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamOrderIndex][5]);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero6, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamChaosIndex][1]);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero7, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamChaosIndex][2]);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero8, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamChaosIndex][3]);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero9, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamChaosIndex][4]);
-    BankValueSetFromInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero10, libHRGE_rolledHeroes[buttonIndex][libHRGE_teamChaosIndex][5]);
 
     BankSave(mapBank);
     libHRGE_SaveBank();
 
-    failSafe = 60;
-    while (!libHRGE_mapHandlerFinished) {
-        failSafe -= 1;
-        Wait(1, c_timeGame);
+    if (libHRGE_mapHandlerRunning) {
+        failSafe = libHRGE_maxTimeForMapManager;
+        while (!libHRGE_mapHandlerFinished) {
+            failSafe -= 1;
+            Wait(1, c_timeGame);
+        }
     }
     KickFromGame(PlayerGroupAll());
 
@@ -2812,6 +2869,8 @@ bool libHRGE_GameoverButtonsClickedTrigger_Func (bool testConds, bool runActions
     
     if (eventDialog == libHRGE_dialogGameover.continueButton && !libHRGE_IsGameoverExitDialogVisible()) {
         libHRGE_ShowGameoverDialog(false);
+        libHRGE_RollMapAndTeamChoices();
+        libHRGE_ShowMapSelectionDialog(true);
     } else if (eventDialog == libHRGE_dialogGameover.restartButton && !libHRGE_IsGameoverExitDialogVisible()) {
         libHRGE_ShowOptionsRestartDialog(true);
     } else if (eventDialog == libHRGE_dialogGameover.exitButton) {
@@ -4057,33 +4116,12 @@ void libHRGE_SaveBank() {
 }
 void libHRGE_LoadBankMap() {
     bank mapBank = BankLoad(libHRGE_bankMap, libHRGE_player);
+    int i;
 
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero2)) {
-        libHRGE_playerHeroAI[2] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero2);
-    }
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero3)) {
-        libHRGE_playerHeroAI[3] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero3);
-    }
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero4)) {
-        libHRGE_playerHeroAI[4] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero4);
-    }
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero5)) {
-        libHRGE_playerHeroAI[5] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero5);
-    }
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero6)) {
-        libHRGE_playerHeroAI[6] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero6);
-    }
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero7)) {
-        libHRGE_playerHeroAI[7] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero7);
-    }
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero8)) {
-        libHRGE_playerHeroAI[8] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero8);
-    }
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero9)) {
-        libHRGE_playerHeroAI[9] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero9);
-    }
-    if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero10)) {
-        libHRGE_playerHeroAI[10] =  BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero10);
+    for (i = 2; i <= libCore_gv_bALMaxPlayers; i += 1) {
+        if (BankKeyExists(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero + IntToString(i))) {
+            libHRGE_playerHeroAI[i] = BankValueGetAsInt(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero + IntToString(i));
+        }
     }
 }
 void libHRGE_LoadBank() {
@@ -4203,6 +4241,7 @@ bool libHRGE_GameOverCallbackTrigger_Func (bool testConds, bool runActions) {
     int i;
     int winningTeam = libGame_winningTeam;
     int mapIndex = libHRGE_GetCurrentMapPathIndex();
+    bank mapBank = BankLoad(libHRGE_bankMap, libHRGE_player);
 
     libHRGE_EvaluateAllAchievements();
 
@@ -4214,18 +4253,24 @@ bool libHRGE_GameOverCallbackTrigger_Func (bool testConds, bool runActions) {
         }
         GameSetNextMap(libHRGE_GetMapPathFromIndex(mapIndex));
         libHRGE_map = mapIndex;
+
+        BankKeyRemove(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedMap);
+        BankKeyRemove(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedReplaceMap);
+        for (i = 2; i <= libCore_gv_bALMaxPlayers; i += 1) {
+            BankKeyRemove(mapBank, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRequestedHero + IntToString(i));
+        }
+        BankSave(mapBank);
         
         if (libHRGE_currentRun == libHRGE_winningRound) {
             libHRGE_SetDialogControlText(libHRGE_dialogGameover.label, StringExternal("Label/Name/Victory"));
             libHRGE_SetDialogControlEnabled(libHRGE_dialogGameover.continueButton, true);
             libHRGE_SetDialogControlVisible(libHRGE_dialogGameover.continueButton, true);
             libHRGE_ShowGameoverDialog(true);
-        }
-        libHRGE_SaveBank();
-        if (libHRGE_mapHandlerRunning) {
-            libHRGE_RollMapChoices();
+        } else {
+            libHRGE_RollMapAndTeamChoices();
             libHRGE_ShowMapSelectionDialog(true);
         }
+        libHRGE_SaveBank();
     } else {
         libHRGE_SetDialogControlText(libHRGE_dialogGameover.label, StringExternal("Label/Name/GameOver"));
         libHRGE_SetDialogControlEnabled(libHRGE_dialogGameover.continueButton, false);
@@ -4734,6 +4779,7 @@ bool libHRGE_MapHandler_Func (bool testConds, bool runActions) {
     bank hrMap = BankLoad(libHRGE_bankMap, libHRGE_player);
     bool handlerRunning = libHRGE_IntToBoolean(BankValueGetAsInt(hrMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRunning));
     bool handlerFinished = libHRGE_IntToBoolean(BankValueGetAsInt(hrMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished));
+    bool updateDialog = false;
     BankReload(hrMap);
     BankWait(hrMap);
 
@@ -4743,17 +4789,19 @@ bool libHRGE_MapHandler_Func (bool testConds, bool runActions) {
         } else {
             libHRGE_DisplayChatMessage(StringExternal("Message/MapHandlerNotRunning"));
         }
+        updateDialog = true;
     }
-
     libHRGE_mapHandlerRunning = handlerRunning;
     libHRGE_mapHandlerFinished = handlerFinished;
-    
+    if (updateDialog && libHRGE_IsMapSelectionDialogVisible()) {
+        libHRGE_UpdateMapSelectionDialog();
+    }
+
     return true;
 }
 void libHRGE_MapHandler_Init() {
-    fixed mapHandlerInterval = 2.0;
     libHRGE_MapHandlerTrigger = TriggerCreate("libHRGE_MapHandler_Func");
-    TriggerAddEventTimePeriodic(libHRGE_MapHandlerTrigger, mapHandlerInterval, c_timeGame);
+    TriggerAddEventTimePeriodic(libHRGE_MapHandlerTrigger, libHRGE_mapManagerUpdateInterval, c_timeGame);
 }
 
 void libHRGE_RerollAffixes() {
@@ -5310,7 +5358,7 @@ bool libHRGE_TestCommandTrigger_Func (bool testConds, bool runActions) {
     } else if (chatMessage == "showgameover") {
         libHRGE_ShowGameoverDialog(!libHRGE_IsGameoverDialogVisible());
     } else if (chatMessage == "showmapselection") {
-        libHRGE_RollMapChoices();
+        libHRGE_RollMapAndTeamChoices();
         libHRGE_ShowMapSelectionDialog(!libHRGE_IsMapSelectionDialogVisible());
     } else if (chatMessage == "achievement") {
         libHRGE_GrantAchievement(libHRGE_GetAchievementId(argument1));
