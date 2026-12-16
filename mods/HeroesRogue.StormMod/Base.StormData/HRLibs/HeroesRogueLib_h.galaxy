@@ -142,6 +142,9 @@ const string libHRGE_bankSectionSettings = "Settings";
 const string libHRGE_bankSectionSettingsSkins = "Skin Settings";
 const string libHRGE_bankSectionStats = "Stats";
 const string libHRGE_bankSectionAchievements = "Achievements";
+const string libHRGE_bankKeyCurrentHero = "CurrentHero";
+const string libHRGE_bankKeyCurrentDifficulty = "CurrentDifficulty";
+const string libHRGE_bankKeyCurrentMap = "CurrentMap";
 
 const string libHRGE_bankOld = "PlayerSettings";
 const string libHRGE_bankSectionOld = "Affix Data";
@@ -160,6 +163,14 @@ const string libHRGE_eventAffixAddedParam3 = "AffixAddedInstance";
 
 const string libHRGE_eventPausedID = "GamePaused";
 const string libHRGE_eventPausedParam = "IsGamePaused";
+
+const string libHRGE_eventStartDelayedTimer = "StartDelayedTimer";
+const string libHRGE_eventStartDelayedTimerParam1 = "Timer";
+const string libHRGE_eventStartDelayedTimerParam2 = "Duration";
+const string libHRGE_eventStartDelayedTimerParam3 = "Delay";
+const string libHRGE_eventStartDelayedTimerParam4 = "Periodic";
+const string libHRGE_eventStartDelayedTimerParam5 = "Type";
+const string libHRGE_eventStartDelayedTimerParam6 = "TriggerOnStart";
 
 // ============================================================
 // Config
@@ -265,10 +276,10 @@ const int libHRGE_affixItemIconWidth = 165;
 const int libHRGE_affixItemIconHeight = 165;
 const int libHRGE_affixItemIconOffsetX = 0;
 const int libHRGE_affixItemIconOffsetY = 115;
-const int libHRGE_affixItemIconOverlayWidth = 221;
-const int libHRGE_affixItemIconOverlayHeight = 221;
+const int libHRGE_affixItemIconOverlayWidth = 210;
+const int libHRGE_affixItemIconOverlayHeight = 210;
 const int libHRGE_affixItemIconOverlayOffsetX = 0;
-const int libHRGE_affixItemIconOverlayOffsetY = 87;
+const int libHRGE_affixItemIconOverlayOffsetY = 92;
 const int libHRGE_affixItemNameWidth = 385;
 const int libHRGE_affixItemNameHeight = 100;
 const int libHRGE_affixItemNameOffsetX = 0;
@@ -651,7 +662,7 @@ const string libHRGE_affixUserTriggerQuest                      = "QUEST"; // Ru
 const string libHRGE_affixUserTriggerPeriodic                   = "PERIODIC"; // Runs periodically. Default: 0.0625s
 const string libHRGE_affixUserTriggerWin                        = "WIN"; // Executes when enemy core dies.
 const string libHRGE_affixUserTriggerPaused                     = "PAUSED"; // Executes when game is paused.
-const string libHRGE_affixUserTriggerTimer                      = "TIMER"; // Executes when timer runs out. Optional argument1 to start the timer with a duration, argument2 to make it periodic.
+const string libHRGE_affixUserTriggerTimer                      = "TIMER"; // Executes when timer runs out. Optional argument1 to start the timer with a duration, argument2 to make it periodic, argument3 to prevent it from running before gates open, argument4 to have it start on cooldown
 
 const string libHRGE_affixUserFilterAll                         = "ALL";
 const string libHRGE_affixUserFilterAITeammates                 = "AITEAMMATES";
@@ -1010,6 +1021,7 @@ bool[libCore_gv_bALMaxPlayers + 1][libHRGE_maxSyncBehaviors] libHRGE_syncBehavio
 int[libCore_gv_bALMaxPlayers + 1] libHRGE_syncBehaviorIndex;
 
 bool[libCore_gv_bALMaxPlayers + 1][libCore_gv_talents_MaxTiers_C + 1] libHRGE_allTalentsSelected;
+bool[libCore_gv_bALMaxPlayers + 1][libCore_gv_talents_MaxTiers_C + 1] libHRGE_noTalentsLeft;
 
 int libHRGE_skinsHeroIndex;
 int libHRGE_skinsSkinIndex;
@@ -1160,6 +1172,11 @@ trigger libHRGE_HeroSpawnedTrigger;
 trigger libHRGE_QueueHandlerTrigger;
 trigger libHRGE_MapHandlerTrigger;
 trigger libHRGE_MapSelectionTrigger;
+trigger libHRGE_TalentsHandlerLevelUpTrigger;
+trigger libHRGE_TalentsHandlerTalentGainedTrigger;
+trigger libHRGE_TalentsHandlerDisableTalentTrigger;
+trigger libHRGE_TalentsHandlerShowTalentTrigger;
+trigger libHRGE_StartDelayedTimerTrigger;
 
 // ============================================================
 // DEBUG
@@ -1236,6 +1253,7 @@ bool libHRGE_IsMapSelectionDialogVisible();
 bool libHRGE_IsGameoverExitDialogVisible();
 bool libHRGE_IsAchievementsDialogVisible();
 bool libHRGE_IntToBoolean(int value);
+bool libHRGE_StringToBoolean(string value);
 unit libHRGE_GetPlayerDVaMech(int player);
 bool libHRGE_AnyDialogVisible();
 int libHRGE_CreateDialogControlImage(int dialog, string image, int width, int height, int anchor, int offsetX, int offsetY, text tooltip);
@@ -1317,15 +1335,33 @@ int libHRGE_GetMapSelectionButtonIndex(int dialogControl);
 void libHRGE_SpeedUpDeathUnitDiedTrigger_Init();
 void libHRGE_SpeedUpTrigger_Init();
 bool libHRGE_OptionsDialogClickable();
+void libHRGE_ValidateTalents(int player);
+void libHRGE_TalentsHandler_Init();
+bool libHRGE_NoTalentsAvailableOnTier(int player, int tier);
 void libHRGE_SelectAllTalentsOnTier(int player, int tier);
 void libHRGE_SelectAllTalents(int player, int level, bool excludeHeroics);
 void libHRGE_DummyTalentChoicesFromTalentName(int lp_player, string talent); // Adds talent data to the player's index 0 talent choices.
 void libHRGE_AddTalent(int player, string talent); // Adds talent to player.
 void libHRGE_ShowTalent(string talent, bool show); // Hides/shows talent from talent selection.
+void libHRGE_SendEventShowTalent(string talent, bool show);
+void libHRGE_ShowTalentEvent(trigger t);
+string libHRGE_ShowTalentTalent ();
+bool libHRGE_ShowTalentShow ();
 void libHRGE_DisableTalent(string talent, bool disable);
+void libHRGE_SendEventDisableTalent(string talent, bool disable);
+void libHRGE_DisableTalentEvent(trigger t);
+string libHRGE_DisableTalentTalent ();
+bool libHRGE_DisableTalentDisable ();
 void libHRGE_CatalogSetForAllPlayers(int type, string entry, string path, string value); // Sets catalog for all players.
 void libHRGE_CatalogSetFixedForAllPlayers(int type, string entry, string path, fixed value); // Sets catalog for all players with fixed value.
 void libHRGE_CatalogModifyForAllPlayers(string reference, string value); // Modifies catalog for all players.
+void libHRGE_SendStartDelayedTimer (timer timerToDelay, fixed timerDuration, bool periodic, trigger triggerOnStart, int timerType, fixed delayAmount);
+timer libHRGE_EventDelayedTimer();
+fixed libHRGE_EventDelayedTimerDuration();
+fixed libHRGE_EventDelayedTimerDelay();
+bool libHRGE_EventDelayedTimerPeriodic();
+int libHRGE_EventDelayedTimerType();
+trigger libHRGE_EventDelayedTimerTriggerOnStart();
 void libHRGE_SendAffixAddedEvent (int affix, int amount);
 int libHRGE_EventAffix(); // Returns the triggering affix.
 int libHRGE_EventAffixCountAdded(); // Returns the stack count added for the triggering affix.
@@ -1340,6 +1376,7 @@ bool libHRGE_UnitIsMinion(unit unitVar);
 bool libHRGE_CampIsBoss(int unitType);
 bool libHRGE_UnitMatchesType(unit unitVar, structref<libHRGE_Filter> filter);
 bool libHRGE_UnitMatchesFilter(unit unitVar, structref<libHRGE_Filter> filter); // Check whether a unit matches the given filter.
+unitgroup libHRGE_UnitGroupFilter(structref<libHRGE_Filter> filter); // Returns a unit group matching the filters.
 void libHRGE_AddUnitBehaviorFilter(unit unitVar, string behavior, int stacks, structref<libHRGE_Filter> filter); // Add a behavior to a unit if it matches the filter.
 void libHRGE_UpdateUnitBehaviorFilter(unit unitVar, string behavior, int stacks, structref<libHRGE_Filter> filter); // Add a behavior to a unit if it matches the filter, and removes it if it doesn't.
 void libHRGE_SetUnitPropertyFilter(unit unitVar, int inProp, fixed value, structref<libHRGE_Filter> filter);
@@ -1398,6 +1435,7 @@ void libHRGE_LoadBankSettingsSkins(int heroIndex);
 void libHRGE_LoadBankSettings();
 void libHRGE_SaveBankAchievements();
 void libHRGE_LoadBankAchievements();
+void libHRGE_SaveBankCurrent();
 void libHRGE_SaveBank();
 void libHRGE_LoadBank();
 void libHRGE_LoadBankMap();
@@ -1577,6 +1615,7 @@ void libHRGE_ResolveTalents(int affix);
 void libHRGE_ResolveBehaviors(int affix, int addedCount);
 trigger libHRGE_GetOrCreateTrigger(string triggerName);
 void libHRGE_ResolveImmediateTriggers();
+void libHRGE_StartDelayedTimer_Init();
 void libHRGE_ResolveTriggers(int affix);
 void libHRGE_ResolveQuestTokens(int affix);
 int libHRGE_GetUpgradeOperation(string operation);

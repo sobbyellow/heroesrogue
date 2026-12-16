@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <DocInfo>
     <Icon>
-        <Value>Assets\Textures\ui_ingame_mapmechanic_loadscreen_hanamura_rework.dds</Value>
+        <Value>Storm_UI_Gamemode_MapSelect_Shrines.png</Value>
     </Icon>
     <MatchMakerTag>
         <Value>Hero</Value>
     </MatchMakerTag>
     <Dependencies>
-        <Value>bnet:Hanamura (Mod)/0.0/1074,file:Mods\HeroesMapMods\BattlegroundMapMods\Hanamura.StormMod</Value>
+        <Value>bnet:Infernal Shrines (Mod)/0.0/1295,file:Mods\heroesmapmods/battlegroundmapmods/infernalshrines.stormmod</Value>
     </Dependencies>
     <ModifiableDependencies>
         <Value>Mods/HeroesData.StormMod</Value>
-        <Value>Mods\heroesmapmods/battlegroundmapmods/overwatchdata.stormmod</Value>
+        <Value>Mods\heroesmapmods/battlegroundmapmods/heavenhell.stormmod</Value>
+        <Value>Mods\heroesmapmods/battlegroundmapmods/infernalshrinesdata.stormmod</Value>
+        <Value>Mods\heroesmapmods/battlegroundmapmods/infernalshrines.stormmod</Value>
     </ModifiableDependencies>
-    <Preload>
-        <Value>GameLink:Model;OverwatchBossRingOfFireModel</Value>
-    </Preload>
 </DocInfo>

@@ -3183,7 +3183,7 @@ void libMapM_gf_MMRavenCurseStart (int lp_cursedPlayerID) {
         if (unitVar == null) {
             break;
         }
-        if (UnitIsAlive(unitVar) == true && (UnitGetType(unitVar) == "TownCannonTowerL2" || UnitGetType(unitVar) == "TownCannonTowerL3" || UnitGetType(unitVar) == "TownCannonTowerL2Standalone" || UnitGetType(unitVar) == "TownCannonTowerL3Standalone")) {
+        if (UnitIsAlive(unitVar) == true && (UnitGetType(unitVar) == "TownCannonTowerL2" || UnitGetType(unitVar) == "TownCannonTowerL3" || UnitGetType(unitVar) == "TownCannonTowerL2Fortifications" || UnitGetType(unitVar) == "TownCannonTowerL3Fortifications" || UnitGetType(unitVar) == "TownCannonTowerL2Standalone" || UnitGetType(unitVar) == "TownCannonTowerL3Standalone")) {
             UnitBehaviorAdd(unitVar, "RavenLordsCurseStructures", unitVar, 1);
             UnitBehaviorSetDuration(unitVar, "RavenLordsCurseStructures", curseDuration);
             UnitBehaviorAdd(unitVar, "RavenLordsCurseStructuresWarning", unitVar, 1);

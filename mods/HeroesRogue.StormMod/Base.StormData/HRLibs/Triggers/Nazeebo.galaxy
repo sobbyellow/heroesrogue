@@ -11,16 +11,6 @@ fixed libHRGE_NazeeboMasterWebweaverChance = 0.5;
 string libHRGE_instanceNazeeboRitualofBoons = "NazeeboRitualofBoons";
 
 // ============================================================
-// Nazeebo - Add an empty talent when all talents on a tier are unavailable
-// ============================================================
-bool libHRGE_NazeeboTalent7 (bool testConds, bool runActions) {
-    libHRGE_NazeeboTalents[3] += 1;
-    if (libHRGE_NazeeboTalents[3] == 3) {
-        libHRGE_ShowTalent("DoNothing7", true);
-    }
-    return true;
-}
-// ============================================================
 // Diseased Zombies
 // ============================================================
 bool libHRGE_NazeeboDiseasedZombiesUnitDied (bool testConds, bool runActions) {

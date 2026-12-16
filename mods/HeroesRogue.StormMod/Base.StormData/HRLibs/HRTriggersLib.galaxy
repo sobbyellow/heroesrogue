@@ -734,210 +734,229 @@ void libHRGE_FortificationsCreateTower(string unitType, point location, fixed ro
         libHRGE_FortificationsSpawned[libHRGE_FortificationsTotal] = true;
         UnitCreate(1, unitType, c_unitCreateIgnorePlacement, libHRGE_teamChaos, location, rotation, null);
         tower = UnitLastCreated();
+        UnitSetPropertyFixed(tower, c_unitPropLifeMax, StringToFixed(CatalogReferenceGet("Unit," + unitType + ",LifeMax", 0)) * 0.5);
         UnitBehaviorAdd(tower, "AffixFortificationsTowerReveal", tower, 1);
         ActorSend(libNtve_gf_MainActorofUnit(tower), "Signal PlayBuild");
     }
 }
 bool libHRGE_FortificationsAffixAdded (bool testConds, bool runActions) {
+    string fortTower = "TownCannonTowerL2Fortifications";
+    string keepTower = "TownCannonTowerL3Fortifications";
     int count = libHRGE_EventAffixCount();
     libHRGE_FortificationsTotal = 0;
 
     if (libCore_gv_mAPMapStringID == "CursedHollow") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(133, 155), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(144, 140), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(134, 70), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(196, 117), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(198, 106), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(133, 155), 135);
+        libHRGE_FortificationsCreateTower(fortTower, Point(144, 140), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(134, 70), 225);
+        libHRGE_FortificationsCreateTower(keepTower, Point(196, 117), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(198, 106), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(143, 92), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(158, 139), 45);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(178, 76), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(143, 92), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(158, 139), 45);
+            libHRGE_FortificationsCreateTower(fortTower, Point(178, 76), 225);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(144, 123), 90);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(159, 85), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 79), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(144, 123), 90);
+            libHRGE_FortificationsCreateTower(fortTower, Point(159, 85), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(132, 79), 135);
         }
     } else if (libCore_gv_mAPMapStringID == "Shrines") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 165), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 122), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 74), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(199, 97), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(201, 86), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(132, 165), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(132, 122), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(132, 74), 225);
+        libHRGE_FortificationsCreateTower(keepTower, Point(199, 97), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(201, 86), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(171, 74), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(154, 75), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(151, 116), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(171, 74), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(154, 75), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(151, 116), 225);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(128, 37), 135);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(170, 116), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(136, 110), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(128, 37), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(170, 116), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(136, 110), 180);
         }
     } else if (libCore_gv_mAPMapStringID == "Crypts") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 115), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 83), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(192, 120), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(195, 108), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(132, 115), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(132, 83), 180);
+        libHRGE_FortificationsCreateTower(keepTower, Point(192, 120), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(195, 108), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(150, 84), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(144, 121), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(135, 151), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(150, 84), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(144, 121), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(135, 151), 225);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(166, 129), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(169, 84), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(170, 63), 135);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 45), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(166, 129), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(169, 84), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(170, 63), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(132, 45), 135);
         }
     } else if (libCore_gv_mAPMapStringID == "DragonShire") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(131, 157), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(135, 124), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(133, 76), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(193, 96), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(194, 86), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(131, 157), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(135, 124), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(133, 76), 225);
+        libHRGE_FortificationsCreateTower(keepTower, Point(193, 96), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(194, 86), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(155, 113), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(165, 76), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(134, 43), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(155, 113), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(165, 76), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(134, 43), 135);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(148, 124), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(139, 111), 135);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(152, 70), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(148, 124), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(139, 111), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(152, 70), 135);
         }
     } else if (libCore_gv_mAPMapStringID == "HauntedMines") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(146, 202), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(147, 168), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(154, 186), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(199, 186), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(205, 174), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(146, 202), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(147, 168), 135);
+        libHRGE_FortificationsCreateTower(fortTower, Point(154, 186), 180);
+        libHRGE_FortificationsCreateTower(keepTower, Point(199, 186), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(205, 174), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(131, 194), 90);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 175), 270);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(155, 61), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(131, 194), 90);
+            libHRGE_FortificationsCreateTower(fortTower, Point(132, 175), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(155, 61), 270);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(157, 85), 270);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(154, 42), 305);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(182, 179), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(157, 85), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(154, 42), 305);
+            libHRGE_FortificationsCreateTower(fortTower, Point(182, 179), 135);
         }
     } else if (libCore_gv_mAPMapStringID == "TowersOfDoom") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(153, 108), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(142, 78), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(144, 58), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(177, 124), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(168, 93), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(175, 64), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(153, 108), 135);
+        libHRGE_FortificationsCreateTower(fortTower, Point(142, 78), 135);
+        libHRGE_FortificationsCreateTower(fortTower, Point(144, 58), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(177, 124), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(168, 93), 180);
+        libHRGE_FortificationsCreateTower(keepTower, Point(175, 64), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(135, 24), 135);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(134, 121), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(135, 156), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(135, 24), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(134, 121), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(135, 156), 225);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(130, 75), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(161, 65), 305);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(164, 117), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(130, 75), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(161, 65), 305);
+            libHRGE_FortificationsCreateTower(fortTower, Point(164, 117), 225);
         }
     } else if (libCore_gv_mAPMapStringID == "HauntedWoods") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(135, 145), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(136, 74), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(165, 83), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(196, 117), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(204, 102), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(135, 145), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(136, 74), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(165, 83), 225);
+        libHRGE_FortificationsCreateTower(keepTower, Point(196, 117), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(204, 102), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(122, 127), 270);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(126, 89), 90);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(155, 136), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(122, 127), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(126, 89), 90);
+            libHRGE_FortificationsCreateTower(fortTower, Point(155, 136), 225);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(145, 127), 135);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(140, 94), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(147, 91), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(145, 127), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(140, 94), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(147, 91), 270);
         }
     } else if (libCore_gv_mAPMapStringID == "BlackheartsBay") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(139, 155), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(146, 109), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(147, 84), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(201, 110), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(200, 97), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(139, 155), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(146, 109), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(147, 84), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(201, 110), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(200, 97), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(140, 187), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(130, 87), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(168, 81), 45);
+            libHRGE_FortificationsCreateTower(fortTower, Point(140, 187), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(130, 87), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(168, 81), 45);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(180, 142), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(132, 124), 135);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(135, 47), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(180, 142), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(132, 124), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(135, 47), 135);
         }
     } else if (libCore_gv_mAPMapStringID == "ControlPoints") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(136, 136), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(139, 81), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(164, 91), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(194, 120), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(202, 106), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(136, 136), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(139, 81), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(164, 91), 225);
+        libHRGE_FortificationsCreateTower(keepTower, Point(194, 120), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(202, 106), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(134, 173), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(142, 119), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(133, 40), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(134, 173), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(142, 119), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(133, 40), 180);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(151, 138), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(167, 130), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(152, 86), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(151, 138), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(167, 130), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(152, 86), 135);
         }
     } else if (libCore_gv_mAPMapStringID == "Hanamura") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(170, 134), 180);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(148, 131), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(168, 104), 90);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(204, 133), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(205, 121), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(170, 134), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(148, 131), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(168, 104), 90);
+        libHRGE_FortificationsCreateTower(keepTower, Point(204, 133), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(205, 121), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(140, 142), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(139, 113), 315);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(184, 119), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(164, 67), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(140, 142), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(139, 113), 315);
+            libHRGE_FortificationsCreateTower(fortTower, Point(184, 119), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(164, 67), 180);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(161, 144), 270);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(187, 139), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(134, 185), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(138, 68), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(161, 144), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(187, 139), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(134, 185), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(138, 68), 180);
         }
     } else if (libCore_gv_mAPMapStringID == "BattlefieldOfEternity") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(154, 123), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(129, 109), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(148, 87), 45);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(196, 117), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(196, 99), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(154, 123), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(129, 109), 135);
+        libHRGE_FortificationsCreateTower(fortTower, Point(148, 87), 45);
+        libHRGE_FortificationsCreateTower(keepTower, Point(196, 117), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(196, 99), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(136, 44), 135);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(129, 165), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(172, 56), 135);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(160, 161), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(136, 44), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(129, 165), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(172, 56), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(160, 161), 270);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(137, 128), 225);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(134, 90), 180);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(159, 109), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(137, 128), 225);
+            libHRGE_FortificationsCreateTower(fortTower, Point(134, 90), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(159, 109), 180);
         }
     } else if (libCore_gv_mAPMapStringID == "BraxisHoldout") {
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(160, 130), 270);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(138, 110), 270);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(169, 94), 225);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(197, 119), 135);
-        libHRGE_FortificationsCreateTower("TownCannonTowerL3", Point(199, 105), 225);
+        libHRGE_FortificationsCreateTower(fortTower, Point(160, 130), 270);
+        libHRGE_FortificationsCreateTower(fortTower, Point(138, 110), 270);
+        libHRGE_FortificationsCreateTower(fortTower, Point(169, 94), 225);
+        libHRGE_FortificationsCreateTower(keepTower, Point(197, 119), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(199, 105), 225);
         if (count >= 2) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(127, 171), 270);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(142, 92), 90);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(136, 47), 90);
+            libHRGE_FortificationsCreateTower(fortTower, Point(127, 171), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(142, 92), 90);
+            libHRGE_FortificationsCreateTower(fortTower, Point(136, 47), 90);
         }
         if (count >= 3) {
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(172, 61), 270);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(172, 162), 90);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(164, 109), 0);
-            libHRGE_FortificationsCreateTower("TownCannonTowerL2", Point(140, 126), 0);
+            libHRGE_FortificationsCreateTower(fortTower, Point(172, 61), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(172, 162), 90);
+            libHRGE_FortificationsCreateTower(fortTower, Point(164, 109), 0);
+            libHRGE_FortificationsCreateTower(fortTower, Point(140, 126), 0);
+        }
+    } else if (libCore_gv_mAPMapStringID == "Volskaya") {
+        libHRGE_FortificationsCreateTower(fortTower, Point(139, 125), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(137, 82), 180);
+        libHRGE_FortificationsCreateTower(fortTower, Point(132, 27), 135);
+        libHRGE_FortificationsCreateTower(keepTower, Point(196, 102), 158);
+        libHRGE_FortificationsCreateTower(keepTower, Point(196, 91), 225);
+        if (count >= 2) {
+            libHRGE_FortificationsCreateTower(fortTower, Point(129, 169), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(151, 123), 270);
+            libHRGE_FortificationsCreateTower(fortTower, Point(168, 76), 225);
+        }
+        if (count >= 3) {
+            libHRGE_FortificationsCreateTower(fortTower, Point(144, 67), 135);
+            libHRGE_FortificationsCreateTower(fortTower, Point(177, 108), 180);
+            libHRGE_FortificationsCreateTower(fortTower, Point(176, 81), 225);
         }
     }
     return true;
@@ -1093,11 +1112,6 @@ bool libHRGE_ToxicFieldAffixAdded (bool testConds, bool runActions) {
 bool libHRGE_ToxicFieldTimerElapsed (bool testConds, bool runActions) {
     int i;
     point randPoint;
-    if (testConds) {
-        if (!libHRGE_GateIsOpen()) {
-            return false;
-        }
-    }
     for (i = 1; i <= libHRGE_ToxicFieldCount; i += 1) {
         randPoint = RegionRandomPoint(RegionEntireMap());
         if (PointPathingPassable(randPoint)) {
@@ -1561,6 +1575,9 @@ bool libHRGE_ConvenientPortals (bool testConds, bool runActions) {
     } else if (libCore_gv_mAPMapStringID == "BraxisHoldout") {
         topPortal = Point(119.12, 160.94);
         bottomPortal = Point(128.59, 55.37);
+    } else if (libCore_gv_mAPMapStringID == "Volskaya") {
+        topPortal = Point(123.92, 150.00);
+        bottomPortal = Point(123.98, 40.67);
     }
 
     UnitCreate(1, "MedivhPortalCreation", c_unitCreateIgnorePlacement, libHRGE_teamOrder, topPortal, 0, null);
@@ -2152,7 +2169,7 @@ void libHRGE_AffixPurificationProtocolCastBeam() {
             beamUnit = UnitGroupUnit(UnitGroup("ArtanisSpearofAdunPurifierBeamInvisibleTrackingUnit", UnitGetOwner(casterUnit), RegionEntireMap(), null, 0), 1);
             libNtve_gf_SendActorMessageToUnit(beamUnit, "SetMinimapVisibility 1");
             libNtve_gf_SendActorMessageToUnit(beamUnit, "SetMinimapVisibilityAlways 1");
-            libNtve_gf_SendActorMessageToUnit(beamUnit, "MinimapIcon Assets/Textures/affix_minimap_icon_red_circle.dds");
+            libNtve_gf_SendActorMessageToUnit(beamUnit, "MinimapIcon Assets/Textures/affix_minimap_icon_purifier_beam.dds");
             libNtve_gf_SendActorMessageToUnit(beamUnit, "MinimapIconScale 0.4");
             applied = true;
             break;
@@ -3015,5 +3032,78 @@ bool libHRGE_PayloadBoostersOncePerGame (bool testConds, bool runActions) {
 // ============================================================
 bool libHRGE_VolskayaRapidCaptureAffixAdded (bool testConds, bool runActions) {
     TriggerExecute(TriggerCreate("libVLSK_VolskayaRapidCapture"), true, false);
+    return true;
+}
+
+// ============================================================
+// Micro Transactions
+// ============================================================
+bool libHRGE_MicroTransactionsOncePerGame (bool testConds, bool runActions) {
+    TriggerAddEventUnitOrder(TriggerCreate("libHRGE_MicroTransactionsUnitOrder"), null, null);
+    return true;
+}
+bool libHRGE_MicroTransactionsUnitOrder (bool testConds, bool runActions) {
+    unit eventUnit = EventUnit();
+    int player = UnitGetOwner(eventUnit);
+    order eventOrder = EventUnitOrder();
+    if (testConds) {
+        if (player != libHRGE_player) {
+            return false;
+        }
+        if (!UnitTypeTestAttribute(UnitGetType(eventUnit), c_unitAttributeHeroic)) {
+            return false;
+        }
+    }
+    if (OrderGetAbilityCommand(eventOrder) == AbilityCommand("move", 0)) {
+        libHRGE_microTransactionsCounter += 1;
+    } else {
+        libHRGE_microTransactionsCounter += 8;
+    }
+    if (libHRGE_microTransactionsCounter >= 8) {
+        libHRGE_AddUnitPropertyFixed(eventUnit, c_unitPropEnergy, -1);
+        libHRGE_microTransactionsCounter = 0;
+    }
+    return true;
+}
+
+// ============================================================
+// Orbital Strike
+// ============================================================
+
+bool libHRGE_OrbitalStrikeTimerElapsed (bool testConds, bool runActions) {
+    fixed precisionStrikeDelay = StringToFixed(CatalogReferenceGet("Effect,PrecisionStrikeWarningCreatePersistent,ExpireDelay", libHRGE_teamChaos));
+    unit randUnit = UnitGroupRandomUnit(UnitGroupFilter(null, c_playerAny, libHRGE_UnitGroupFilter(libHRGE_filterAllAllies), UnitFilter(0, 0, 0, (1 << (c_targetFilterStasis - 32)) | (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterInvulnerable - 32)) | (1 << (c_targetFilterBenign - 32))), 0), c_unitCountAlive);
+    point currentPos = UnitGetPosition(randUnit);
+    point goalPos = UnitGetGoalPosition(randUnit);
+    fixed speed = UnitGetPropertyFixed(randUnit, c_unitPropMovementSpeedCurrent, c_unitPropCurrent);
+    fixed distance = DistanceBetweenPoints(currentPos, goalPos);
+    point targetPos;
+
+    if (speed > 0 && distance > 0) {
+        targetPos = PointInterpolate(currentPos, goalPos, (speed * precisionStrikeDelay) / distance);
+    } else {
+        targetPos = currentPos;
+    }
+    
+    UnitCreateEffectPoint(libGame_gv_teams[libHRGE_teamChaosIndex].lv_core, "NovaPrecisionStrikeInitialSet", targetPos);
+    libHRGE_DisplayDebugMessage("Casting Precision Strike on: " + UnitGetType(randUnit) + " at point " + libNtve_gf_ConvertPointToString(targetPos));
+    
+    return true;
+}
+
+// ============================================================
+// Vertigo
+// ============================================================
+bool libHRGE_VertigoTimerElapsed (bool testConds, bool runActions) {
+    CameraPan(libHRGE_player, RegionRandomPoint(RegionEntireMap()), 0, 0, 0, false);
+    return true;
+}
+
+// ============================================================
+// Camera Lock
+// ============================================================
+bool libHRGE_CameraLockOncePerGame (bool testConds, bool runActions) {
+    CameraForceFollowUnitGroup(libHRGE_player, true);
+    CameraLockInput(libHRGE_player, true);
     return true;
 }

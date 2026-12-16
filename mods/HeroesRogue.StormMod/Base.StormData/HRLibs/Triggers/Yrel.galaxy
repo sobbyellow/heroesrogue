@@ -8,13 +8,7 @@ bool libHRGE_YrelConsecrationAddVindicationTalents (bool testConds, bool runActi
             return false;
         }
     }
-    if (!PlayerHasTalent(player, "YrelVindicationLightOfKarabor")) {
-        libHRGE_AddTalent(player, "YrelVindicationLightOfKarabor");
-        SetTalentEnabled("YrelVindicationLightOfKarabor", false);
-    }
-    if (!PlayerHasTalent(player, "YrelVindicationAldorPeacekeeper")) {
-        libHRGE_AddTalent(player, "YrelVindicationAldorPeacekeeper");
-        SetTalentEnabled("YrelVindicationAldorPeacekeeper", false);
-    }
+    libHRGE_AddTalent(player, "YrelVindicationLightOfKarabor");
+    libHRGE_AddTalent(player, "YrelVindicationAldorPeacekeeper");
     return true;
 }

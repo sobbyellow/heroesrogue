@@ -366,12 +366,6 @@
             <Int Int="1">
                 <Field Id="BehaviorsAddCount" />
             </Int>
-            <String String="AffixAdded libHRGE_NazeeboTalent7">
-                <Field Id="Trigger" />
-            </String>
-            <Int Int="1">
-                <Field Id="TriggerCount" />
-            </Int>
         </Instances>
         <Instances Id="NazeeboDebilitatingSpiders">
             <String String="Assets/Textures/storm_ui_icon_nazeebo_corpsespider.dds">
@@ -631,10 +625,7 @@
             <String String="UnitDied libHRGE_NazeeboZombieHandlerUnitDied">
                 <Field Id="Trigger" Index="1" />
             </String>
-            <String String="AffixAdded libHRGE_NazeeboTalent7">
-                <Field Id="Trigger" Index="2" />
-            </String>
-            <Int Int="3">
+            <Int Int="2">
                 <Field Id="TriggerCount" />
             </Int>
             <String String="1 Flat Set Unit,WitchDoctorZombieWallDeadRushTalentUnit,LifeRegenRate 0">
@@ -1110,13 +1101,10 @@
             <Int Int="3">
                 <Field Id="TalentsAddCount" />
             </Int>
-            <String String="AffixAdded libHRGE_NazeeboTalent7">
+            <String String="PlayerEffectUsed libHRGE_NazeeboToadMasterMilestone WitchDoctorPlagueofToadsPandemicTalentCompletionModifyPlayer">
                 <Field Id="Trigger" />
             </String>
-            <String String="PlayerEffectUsed libHRGE_NazeeboToadMasterMilestone WitchDoctorPlagueofToadsPandemicTalentCompletionModifyPlayer">
-                <Field Id="Trigger" Index="1" />
-            </String>
-            <Int Int="2">
+            <Int Int="1">
                 <Field Id="TriggerCount" />
             </Int>
             <String String="1 PerStackDelta Add Behavior,WitchDoctorPlagueofToadsGuardianToadsArmorIncrease,ArmorModification.AllArmorBonus 10">
@@ -1621,7 +1609,7 @@
             <String String="HeroLevelUp libHRGE_CursedLevelUp">
                 <Field Id="Trigger" Index="1" />
             </String>
-            <String String="Timer libHRGE_CursedTimerElapsed">
+            <String String="Timer libHRGE_CursedTimerElapsed -1">
                 <Field Id="Trigger" Index="2" />
             </String>
             <Int Int="3">
@@ -1650,13 +1638,13 @@
             <Int Int="2">
                 <Field Id="BehaviorsAddCount" />
             </Int>
-            <String String="12 Flat Set Effect,WizardMinionWeaponDamage,AttributeFactor[Structure] 20">
+            <String String="12 PerStackDelta Add Effect,WizardMinionWeaponDamage,AttributeFactor[Structure] 20">
                 <Field Id="CatalogModification" />
             </String>
-            <String String="12 Flat Multiply Unit,WizardMinion,LifeStart 2">
+            <String String="12 PerStackDelta Multiply Unit,WizardMinion,LifeStart 1.5">
                 <Field Id="CatalogModification" Index="1" />
             </String>
-            <String String="12 Flat Multiply Unit,WizardMinion,LifeMax 2">
+            <String String="12 PerStackDelta Multiply Unit,WizardMinion,LifeMax 1.5">
                 <Field Id="CatalogModification" Index="2" />
             </String>
             <Int Int="3">
@@ -2804,7 +2792,7 @@
             <String String="AffixAdded libHRGE_ToxicFieldAffixAdded">
                 <Field Id="Trigger" />
             </String>
-            <String String="Timer libHRGE_ToxicFieldTimerElapsed 1 1">
+            <String String="Timer libHRGE_ToxicFieldTimerElapsed 1 1 1">
                 <Field Id="Trigger" Index="1" />
             </String>
             <Int Int="2">
@@ -3681,7 +3669,7 @@
             <String String="Assets/Textures/affix_icon_spintowin_a.dds">
                 <Field Id="Icon" />
             </String>
-            <String String="Legendary">
+            <String String="Epic">
                 <Field Id="Rarity" />
             </String>
             <String String="LostVikings">
@@ -3919,12 +3907,6 @@
             <Int Int="1">
                 <Field Id="BehaviorsAddCount" />
             </Int>
-            <String String="AffixAdded libHRGE_IllidanTalent16">
-                <Field Id="Trigger" />
-            </String>
-            <Int Int="1">
-                <Field Id="TriggerCount" />
-            </Int>
             <String String="1 Flat Set Effect,IllidanBurningBladesApplyBehavior,Chance 1">
                 <Field Id="CatalogModification" />
             </String>
@@ -3956,12 +3938,6 @@
             </String>
             <Int Int="4">
                 <Field Id="TalentsAddCount" />
-            </Int>
-            <String String="AffixAdded libHRGE_IllidanTalent16">
-                <Field Id="Trigger" />
-            </String>
-            <Int Int="1">
-                <Field Id="TriggerCount" />
             </Int>
             <String String="1 Flat Set Abil,IllidanDive,Range 500">
                 <Field Id="CatalogModification" />
@@ -4186,12 +4162,6 @@
             </String>
             <Int Int="1">
                 <Field Id="TalentsAddCount" />
-            </Int>
-            <String String="AffixAdded libHRGE_IllidanTalent16">
-                <Field Id="Trigger" />
-            </String>
-            <Int Int="1">
-                <Field Id="TriggerCount" />
             </Int>
             <String String="1 PerStackDelta Add Abil,IllidanSweepingStrike,Cost[0].Charge.CountMax 1">
                 <Field Id="CatalogModification" />
@@ -6173,12 +6143,6 @@
             <Int Int="5">
                 <Field Id="TalentsAddCount" />
             </Int>
-            <String String="DoNothing">
-                <Field Id="TalentsShow" />
-            </String>
-            <Int Int="1">
-                <Field Id="TalentsShowCount" />
-            </Int>
             <String String="OncePerGame libHRGE_ThrallQuestsGaloreExecuteOncePerGame">
                 <Field Id="Trigger" />
             </String>
@@ -7139,7 +7103,7 @@
             <Int Int="1">
                 <Field Id="BehaviorsAddCount" />
             </Int>
-            <String String="Timer libHRGE_VeryBadBargainTimerElapsed 60 1">
+            <String String="Timer libHRGE_VeryBadBargainTimerElapsed 60 1 1">
                 <Field Id="Trigger" />
             </String>
             <Int Int="1">
@@ -7147,7 +7111,7 @@
             </Int>
         </Instances>
         <Instances Id="PurificationProtocol">
-            <String String="Assets/Textures/storm_ui_icon_artanis_purifierbeam.dds">
+            <String String="Assets/Textures/affix_icon_purification_protocol.dds">
                 <Field Id="Icon" />
             </String>
             <String String="Rare">
@@ -7195,7 +7159,16 @@
             <String String="12 Flat Set Behavior,ArtanisSpearofAdunPurifierBeamMoveSearch,Duration 0">
                 <Field Id="CatalogModification" Index="3" />
             </String>
-            <Int Int="4">
+            <String String="12 PerStackDelta Multiply Effect,ArtanisSpearofAdunPurifierBeamSearch,AreaArray[0].Radius 2">
+                <Field Id="CatalogModification" Index="4" />
+            </String>
+            <String String="12 PerStackDelta Multiply Actor,ArtanisSpearofAdunPurifierBeamContinuous,Scale 2">
+                <Field Id="CatalogModification" Index="5" />
+            </String>
+            <String String="12 PerStackDelta Multiply Unit,ArtanisSpearofAdunPurifierBeamInvisibleTrackingUnit,Speed 0.5">
+                <Field Id="CatalogModification" Index="6" />
+            </String>
+            <Int Int="7">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -9340,6 +9313,35 @@
             </String>
             <Int Int="2">
                 <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="NoHearthstone">
+            <String String="Assets/Textures/affix_icon_hearthstone.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <User Type="Affix" Instance="LesserHearthstone">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 HearthstonePermanentDisableAbilityBuff">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 YrelBubbleHearthItem">
+                <Field Id="BehaviorsRemove" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsRemoveCount" />
             </Int>
         </Instances>
         <Instances Id="ARAM">
@@ -13138,7 +13140,7 @@
             <String String="Assets/Textures/affix_icon_reckless.dds">
                 <Field Id="Icon" />
             </String>
-            <String String="Epic">
+            <String String="Legendary">
                 <Field Id="Rarity" />
             </String>
             <Int Int="1">
@@ -13400,6 +13402,59 @@
                 <Field Id="CatalogModification" />
             </String>
             <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelWideSwing">
+            <String String="Assets/Textures/storm_ui_icon_yrel_righteous_hammer.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 PerStackDelta Multiply Actor,YrelRighteousHammerChannelGuide,Scale 1.15">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Multiply Actor,YrelRighteousHammerChannelGuideRegionArc,Radius 1.15">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStackDelta Multiply Actor,YrelRighteousHammerCastGuide,Scale 1.15">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <String String="1 PerStackDelta Multiply Actor,YrelRighteousHammerCastGuideRegionArc,Radius 1.15">
+                <Field Id="CatalogModification" Index="3" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,YrelRighteousHammerSearchAreaParent,AreaArray[0].Radius 1.15">
+                <Field Id="CatalogModification" Index="4" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,YrelRighteousHammerSearchAreaLeft,AreaArray[0].Radius 1.15">
+                <Field Id="CatalogModification" Index="5" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,YrelRighteousHammerSearchAreaCenter,AreaArray[0].Radius 1.15">
+                <Field Id="CatalogModification" Index="6" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,YrelRighteousHammerSearchAreaRight,AreaArray[0].Radius 1.15">
+                <Field Id="CatalogModification" Index="7" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,YrelRighteousHammerSearchAreaLeftBehind,AreaArray[0].Radius 1.15">
+                <Field Id="CatalogModification" Index="8" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,YrelRighteousHammerSearchAreaCenterBehind,AreaArray[0].Radius 1.15">
+                <Field Id="CatalogModification" Index="9" />
+            </String>
+            <String String="1 PerStackDelta Multiply Effect,YrelRighteousHammerSearchAreaRightBehind,AreaArray[0].Radius 1.15">
+                <Field Id="CatalogModification" Index="10" />
+            </String>
+            <String String="1 PerStackDelta Multiply Actor,YrelRighteousHammerCastFX,Scale 1.15">
+                <Field Id="CatalogModification" Index="11" />
+            </String>
+            <String String="1 PerStackDelta Multiply Actor,YrelHammerofLightRangeSplat,Scale 1.15">
+                <Field Id="CatalogModification" Index="12" />
+            </String>
+            <Int Int="13">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -13990,6 +14045,104 @@
                 <Field Id="MapSpecific" />
             </String>
             <String String="AffixAdded libHRGE_VolskayaRapidCaptureAffixAdded">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="MicroTransactions">
+            <String String="Assets/Textures/affix_icon_micro_transactions.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <String String="Mana">
+                <Field Id="HeroTags" />
+            </String>
+            <Int Int="1">
+                <Field Id="HeroTagsCount" />
+            </Int>
+            <String String="OncePerGame libHRGE_MicroTransactionsOncePerGame">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="OrbitalStrike">
+            <String String="Assets/Textures/storm_ui_icon_nova_orbitalstrike.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <String String="12 Effect,PrecisionStrikeDamage,Amount 0.04">
+                <Field Id="Scaling" />
+            </String>
+            <Int Int="1">
+                <Field Id="ScalingCount" />
+            </Int>
+            <String String="Timer libHRGE_OrbitalStrikeTimerElapsed 15 1 1">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Vertigo">
+            <String String="Assets/Textures/affix_icon_vertigo.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Legendary">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <User Type="Affix" Instance="CameraLock">
+                <Field Id="AffixesExcluded" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesExcludedCount" />
+            </Int>
+            <String String="Timer libHRGE_VertigoTimerElapsed 30 1 1 1">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="CameraLock">
+            <String String="Assets/Textures/affix_icon_camera_lock.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Legendary">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <String String="LostVikings">
+                <Field Id="HeroesExcluded" />
+            </String>
+            <Int Int="1">
+                <Field Id="HeroesExcludedCount" />
+            </Int>
+            <User Type="Affix" Instance="Vertigo">
+                <Field Id="AffixesExcluded" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesExcludedCount" />
+            </Int>
+            <String String="OncePerGame libHRGE_CameraLockOncePerGame">
                 <Field Id="Trigger" />
             </String>
             <Int Int="1">

@@ -6,10 +6,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <WeaponArray Link="ThrallHeroWeaponRanged"/>
   </CUnit>
 
-  <CHero id="Thrall">
-    <TalentTreeArray Talent="DoNothing" Tier="1" Column="4" />
-  </CHero>
-
   <CEffectModifyUnit id="ThrallModifyWeaponCooldown">
       <Weapon Weapon="ThrallHeroWeaponRanged" CooldownOperation="Max" CooldownAmount="0.25"/>
   </CEffectModifyUnit>

@@ -2,7 +2,7 @@
 // 
 // Generated Map Script
 // 
-// Name:   Hanamura Temple
+// Name:   Infernal Shrines
 // 
 //==================================================================================================
 include "TriggerLibs/NativeLib"
@@ -11,12 +11,12 @@ include "TriggerLibs/GameLib"
 include "TriggerLibs/MapMechanicsLib"
 include "TriggerLibs/AILib"
 include "TriggerLibs/UILib"
+include "TriggerLibs/StartingExperienceLib"
 include "TriggerLibs/SoundLib"
 include "TriggerLibs/GameDataHelperLib"
 include "TriggerLibs/SupportLib"
-include "LibOVER"
-include "LibMHmu"
-include "LibNPLD"
+include "LibMLHH"
+include "LibMSHE"
 include "LibTryMeMode"
 include "HRLibs/HeroesRogueLib"
 
@@ -30,522 +30,69 @@ void InitLibs () {
     libMapM_InitLib();
     libAIAI_InitLib();
     libUIUI_InitLib();
+    libStEx_InitLib();
     libSond_InitLib();
     libGDHL_InitLib();
     libSprt_InitLib();
-    libOVER_InitLib();
-    libMHmu_InitLib();
-    libNPLD_InitLib();
+    libMLHH_InitLib();
+    libMSHE_InitLib();
     libHRGE_InitLib();
     libTRYM_InitLib();
 }
 
 //--------------------------------------------------------------------------------------------------
-// Global Function Declarations
+// Global Variables
 //--------------------------------------------------------------------------------------------------
-void gf_HookupGlobalVariables ();
-void gf_HookupLaneData ();
-void gf_HookupJungleCreepData ();
-void gf_HookupRegionData ();
-void gf_HookupTownData ();
-void gf_HookupPayloadData ();
+timer[3] gv_demonChainsTimer;
+timer[3] gv_demonBaseTimer;
+timer[3] gv_demonChainsResetTimer;
+timer[3] gv_demonBaseResetTimer;
+bool[3] gv_demonChainsResetting;
+bool[3] gv_demonBaseResetting;
+
+void InitGlobals () {
+    int init_i;
+
+    for (init_i = 0; init_i <= 2; init_i += 1) {
+        gv_demonChainsTimer[init_i] = TimerCreate();
+    }
+    for (init_i = 0; init_i <= 2; init_i += 1) {
+        gv_demonBaseTimer[init_i] = TimerCreate();
+    }
+    for (init_i = 0; init_i <= 2; init_i += 1) {
+        gv_demonChainsResetTimer[init_i] = TimerCreate();
+    }
+    for (init_i = 0; init_i <= 2; init_i += 1) {
+        gv_demonBaseResetTimer[init_i] = TimerCreate();
+    }
+}
 
 //--------------------------------------------------------------------------------------------------
 // Trigger Variables
 //--------------------------------------------------------------------------------------------------
 trigger gt_InitializeMap;
-trigger gt_HookupElevatorVariables;
-
-//--------------------------------------------------------------------------------------------------
-// Global Functions
-//--------------------------------------------------------------------------------------------------
-void gf_HookupGlobalVariables () {
-    // Automatic Variable Declarations
-    // Implementation
-    libCore_gv_mAPMapStringID = "Hanamura";
-    libGame_gv_teams[libGame_gv_teamOrderIndex_C].lv_core = UnitFromId(210);
-    libGame_gv_teams[libGame_gv_teamChaosIndex_C].lv_core = UnitFromId(14);
-    libCore_gv_mAPOrderBaseRegion = RegionFromId(22);
-    libCore_gv_mAPChaosBaseRegion = RegionFromId(14);
-    libCore_gv_mAPMapSoundtrack[0] = "MX_Hanamura_Intro";
-    libCore_gv_mAPMapSoundtrack[1] = "MX_Hanamura_LVL_1";
-    libCore_gv_mAPMapSoundtrack[2] = "MX_Hanamura_LVL_10";
-    libCore_gv_mAPMapSoundtrack[3] = "MX_Hanamura_LVL_20";
-}
-
-void gf_HookupLaneData () {
-    // Variable Declarations
-    int lv_structureCount;
-    int lv_waypointCount;
-
-    // Automatic Variable Declarations
-    // Variable Initialization
-
-    // Implementation
-    libGame_gv_laneCount += 1;
-    lv_structureCount = 0;
-    lv_waypointCount = 0;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_laneName = StringExternal("Param/Value/55B57A74");
-    libGame_gv_laneData[libGame_gv_laneCount].lv_laneNamePreset = libGame_ge_LaneNamePresets_Top;
-    lv_structureCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_orderStructures[lv_structureCount] = UnitFromId(210);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_chaosStructures[lv_structureCount] = UnitFromId(346);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_structureCount = lv_structureCount;
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(537);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(540);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(579);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(166);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_heroMinChaosWaypointIndex = lv_waypointCount;
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(580);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(910);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(383);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(551);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(168);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(911);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(171);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(581);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(66);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1971502824);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1657602571);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(216822087);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(967135017);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1552323393);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(659089194);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(233021355);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1958762497);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_heroMaxOrderWaypointIndex = lv_waypointCount;
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1451244226);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(80);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(538);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypointCount = lv_waypointCount;
-
-    libGame_gv_laneCount += 1;
-    lv_structureCount = 0;
-    lv_waypointCount = 0;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_laneName = StringExternal("Param/Value/3D4242A8");
-    libGame_gv_laneData[libGame_gv_laneCount].lv_laneNamePreset = libGame_ge_LaneNamePresets_Bottom;
-    lv_structureCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_orderStructures[lv_structureCount] = UnitFromId(210);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_chaosStructures[lv_structureCount] = UnitFromId(346);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_structureCount = lv_structureCount;
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(537);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(536);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(822);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(823);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_heroMinChaosWaypointIndex = lv_waypointCount;
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(824);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(148);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(825);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(34);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(37);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(149);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(112);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(59);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(60);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(308525523);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1007309718);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1688743119);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(888963815);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1194979642);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(625479800);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1908278894);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(142255059);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_heroMaxOrderWaypointIndex = lv_waypointCount;
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1089099403);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(542);
-    lv_waypointCount += 1;
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(538);
-    libGame_gv_laneData[libGame_gv_laneCount].lv_waypointCount = lv_waypointCount;
-
-}
-
-void gf_HookupJungleCreepData () {
-    // Variable Declarations
-    int lv_jungleCamp;
-
-    // Automatic Variable Declarations
-    // Variable Initialization
-
-    // Implementation
-    lv_jungleCamp += 1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_SiegeCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(2054289883);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(1981770269);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(806433678);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderLeashRegion = RegionFromId(9);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCapturePointSplatModel = "OWHanaMercCampRingSplat";
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderCampTypeMinimapTitle = StringExternal("Param/Value/3B178793");
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_SiegeCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_SiegeCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderSuppressActiveLanerCounter = true;
-    lv_jungleCamp += 1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_SiegeCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(848911549);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(403493884);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(872072017);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderLeashRegion = RegionFromId(5);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCapturePointSplatModel = "OWHanaMercCampRingSplat";
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderCampTypeMinimapTitle = StringExternal("Param/Value/D3278D20");
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_SiegeCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_SiegeCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderSuppressActiveLanerCounter = true;
-
-    lv_jungleCamp += 1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(1122542638);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(1122542638);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderLeashRegion = RegionFromId(18);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCapturePointSplatModel = "OWHanaMercCampRingSplat";
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(148);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(148);
-    lv_jungleCamp += 1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(1923560415);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(1923560415);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderLeashRegion = RegionFromId(20);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCapturePointSplatModel = "OWHanaMercCampRingSplat";
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp1;
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(659089194);
-    libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(659089194);
-
-    if ((libMHmu_gv_hanamuraUseVisionCamps == true)) {
-        lv_jungleCamp += 1;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(1031735511);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(1085509394);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(1105828571);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(171386710);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderLeashRegion = RegionFromId(11);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCapturePointSplatModel = "OWHanaMercCampRingSplat";
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMinimapIcon = "Assets\\Textures\\storm_ui_minimapicon_watchtower.dds";
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderCampTypeMinimapTitle = StringExternal("Param/Value/FF3383AB");
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMinimapIconScale = 1.0;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderSuppressActiveLanerCounter = true;
-        lv_jungleCamp += 1;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(795524778);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(471545607);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(804137922);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(1155605029);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderLeashRegion = RegionFromId(10);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCapturePointSplatModel = "OWHanaMercCampRingSplat";
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMinimapIcon = "Assets\\Textures\\storm_ui_minimapicon_watchtower.dds";
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderCampTypeMinimapTitle = StringExternal("Param/Value/105D64E6");
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMinimapIconScale = 1.0;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderSuppressActiveLanerCounter = true;
-
-    }
-    else {
-        lv_jungleCamp += 1;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(1031735511);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(1085509394);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(1105828571);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(171386710);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[4] = PointFromId(1611828114);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderLeashRegion = RegionFromId(11);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCapturePointSplatModel = "OWHanaMercCampRingSplat";
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderCampTypeMinimapTitle = StringExternal("Param/Value/BD9E89FF");
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(581);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(581);
-        lv_jungleCamp += 1;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(795524778);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(471545607);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(804137922);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(1155605029);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderSpawnPoints[4] = PointFromId(1830006371);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataDefenderLeashRegion = RegionFromId(10);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCapturePointSplatModel = "OWHanaMercCampRingSplat";
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_defenderCampTypeMinimapTitle = StringExternal("Param/Value/D5FA9CAE");
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp3;
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(60);
-        libMapM_gv_jungleCreepCamps[lv_jungleCamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(60);
-
-    }
-    libMapM_gv_jungleNumberOfCreepCamps = lv_jungleCamp;
-}
-
-void gf_HookupRegionData () {
-    // Automatic Variable Declarations
-    // Implementation
-    libMapM_gf_MapSetRepulseRegion(libGame_gv_teamOrderIndex_C, RegionFromId(4), PointFromId(24), PointFromId(15), PointFromId(41), null);
-    libMapM_gf_MapSetRepulseRegion(libGame_gv_teamChaosIndex_C, RegionFromId(8), PointFromId(40), PointFromId(394), PointFromId(623), null);
-    libMapM_gf_MapSetSafeRegion(libGame_gv_teamOrderIndex_C, RegionFromId(4));
-    libMapM_gf_MapSetSafeRegion(libGame_gv_teamChaosIndex_C, RegionFromId(8));
-}
-
-void gf_HookupTownData () {
-    // Variable Declarations
-    int lv_lane;
-    int lv_town;
-    int[3][4][3] lv_townIndexes;
-    int lv_team;
-    int lv_laneTownIndex;
-
-    // Automatic Variable Declarations
-    // Variable Initialization
-
-    // Implementation
-    lv_team = 1;
-    lv_lane = 1;
-    lv_laneTownIndex = 0;
-    lv_town += 1;
-    lv_laneTownIndex += 1;
-    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
-    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
-    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(3);
-    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
-    lv_townIndexes[lv_team][lv_lane][lv_laneTownIndex] = lv_town;
-    lv_town += 1;
-    lv_laneTownIndex += 1;
-    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
-    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
-    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(6);
-    lv_townIndexes[lv_team][lv_lane][lv_laneTownIndex] = lv_town;
-    lv_lane = 2;
-    lv_laneTownIndex = 0;
-    lv_town += 1;
-    lv_laneTownIndex += 1;
-    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
-    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
-    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(2);
-    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
-    lv_townIndexes[lv_team][lv_lane][lv_laneTownIndex] = lv_town;
-    lv_town += 1;
-    lv_laneTownIndex += 1;
-    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
-    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
-    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(7);
-    lv_townIndexes[lv_team][lv_lane][lv_laneTownIndex] = lv_town;
-
-    lv_team = 2;
-    lv_lane = 1;
-    lv_laneTownIndex = 0;
-    lv_town += 1;
-    lv_laneTownIndex += 1;
-    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
-    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
-    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(17);
-    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
-    lv_townIndexes[lv_team][lv_lane][lv_laneTownIndex] = lv_town;
-    lv_town += 1;
-    lv_laneTownIndex += 1;
-    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
-    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
-    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(15);
-    lv_townIndexes[lv_team][lv_lane][lv_laneTownIndex] = lv_town;
-    lv_lane = 2;
-    lv_laneTownIndex = 0;
-    lv_town += 1;
-    lv_laneTownIndex += 1;
-    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
-    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
-    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(30);
-    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
-    lv_townIndexes[lv_team][lv_lane][lv_laneTownIndex] = lv_town;
-    lv_town += 1;
-    lv_laneTownIndex += 1;
-    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
-    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
-    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(12);
-    lv_townIndexes[lv_team][lv_lane][lv_laneTownIndex] = lv_town;
-
-    libGame_gv_townTownCount = lv_town;
-    libMHmu_gv_hanamura.lv_hanamuraActorOnlyGates[0] = ActorFromDoodad(DoodadFromId(788782792));
-    libMHmu_gv_hanamura.lv_hanamuraActorOnlyGates[1] = ActorFromDoodad(DoodadFromId(198501419));
-    libMHmu_gv_hanamura.lv_hanamuraActorOnlyGates[2] = ActorFromDoodad(DoodadFromId(1951309751));
-    libMHmu_gv_hanamura.lv_hanamuraActorOnlyGates[3] = ActorFromDoodad(DoodadFromId(627876878));
-}
-
-void gf_HookupPayloadData () {
-    // Automatic Variable Declarations
-    // Implementation
-    libNPLD_gv_neutralPayload.lv_pathWaypoints_StartLocation = PointFromId(1917825182);
-    libMHmu_gv_payloadPathSpawnPoint[libGame_gv_teamOrderIndex_C] = PointFromId(1333774638);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][0] = PointFromId(1917825182);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][1] = PointFromId(1122426465);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][2] = PointFromId(1594427842);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][3] = PointFromId(1709346380);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][4] = PointFromId(534626326);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][5] = PointFromId(1255150144);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][6] = PointFromId(1257041544);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][7] = PointFromId(1503631156);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][8] = PointFromId(602921934);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][9] = PointFromId(1114696780);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][10] = PointFromId(193520284);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][11] = PointFromId(805110204);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][12] = PointFromId(103254454);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][13] = PointFromId(991591118);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][14] = PointFromId(1967758783);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][15] = PointFromId(2017368020);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][1][16] = PointFromId(649162060);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints_DestinationIndex[libGame_gv_teamOrderIndex_C][1] = 16;
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][0] = PointFromId(1917825182);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][1] = PointFromId(1263832878);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][2] = PointFromId(1775071182);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][3] = PointFromId(930230469);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][4] = PointFromId(480227830);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][5] = PointFromId(1893655093);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][6] = PointFromId(1132541931);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][7] = PointFromId(809543763);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][8] = PointFromId(1251701921);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][9] = PointFromId(1625300480);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][10] = PointFromId(43883808);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][11] = PointFromId(55751799);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][12] = PointFromId(423360536);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][13] = PointFromId(1418183713);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][14] = PointFromId(705656728);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][15] = PointFromId(448835006);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][2][16] = PointFromId(674480781);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints_DestinationIndex[libGame_gv_teamOrderIndex_C][2] = 16;
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][0] = PointFromId(1917825182);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][1] = PointFromId(1281364162);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][2] = PointFromId(541495285);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][3] = PointFromId(1811937160);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][4] = PointFromId(1152720134);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][5] = PointFromId(1367496014);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][6] = PointFromId(120098528);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][7] = PointFromId(874428998);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][8] = PointFromId(2049329084);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][9] = PointFromId(1308388468);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][10] = PointFromId(2117789120);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][11] = PointFromId(772026852);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][12] = PointFromId(925889644);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][13] = PointFromId(178780073);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][14] = PointFromId(1846120426);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][15] = PointFromId(2054612907);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamOrderIndex_C][3][16] = PointFromId(499570200);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints_DestinationIndex[libGame_gv_teamOrderIndex_C][3] = 16;
-
-    libMHmu_gv_payloadPathSpawnPoint[libGame_gv_teamChaosIndex_C] = PointFromId(1550236082);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][0] = PointFromId(1917825182);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][1] = PointFromId(147760733);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][2] = PointFromId(781015749);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][3] = PointFromId(1271132920);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][4] = PointFromId(98203034);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][5] = PointFromId(474184499);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][6] = PointFromId(1837108088);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][7] = PointFromId(400978121);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][8] = PointFromId(772795478);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][9] = PointFromId(131228781);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][10] = PointFromId(1065767179);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][11] = PointFromId(1285197958);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][12] = PointFromId(161693584);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][13] = PointFromId(513333457);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][14] = PointFromId(704508525);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][15] = PointFromId(351342860);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][1][16] = PointFromId(1727294192);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints_DestinationIndex[libGame_gv_teamChaosIndex_C][1] = 16;
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][0] = PointFromId(1917825182);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][1] = PointFromId(2115037006);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][2] = PointFromId(967620257);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][3] = PointFromId(262290348);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][4] = PointFromId(1922233752);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][5] = PointFromId(23628413);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][6] = PointFromId(18213511);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][7] = PointFromId(58454756);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][8] = PointFromId(326550955);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][9] = PointFromId(1987073583);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][10] = PointFromId(1202359012);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][11] = PointFromId(813865598);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][12] = PointFromId(1382406696);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][13] = PointFromId(314216094);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][14] = PointFromId(93568667);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][15] = PointFromId(1952315470);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][2][16] = PointFromId(1982304759);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints_DestinationIndex[libGame_gv_teamChaosIndex_C][2] = 16;
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][0] = PointFromId(1917825182);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][1] = PointFromId(1644191898);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][2] = PointFromId(831734077);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][3] = PointFromId(1877563618);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][4] = PointFromId(476778813);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][5] = PointFromId(579896022);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][6] = PointFromId(583594583);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][7] = PointFromId(1736381585);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][8] = PointFromId(192670937);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][9] = PointFromId(118107389);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][10] = PointFromId(1572762868);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][11] = PointFromId(1007365361);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][12] = PointFromId(1601328727);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][13] = PointFromId(1255691634);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][14] = PointFromId(1365528498);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][15] = PointFromId(1682931969);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints[libGame_gv_teamChaosIndex_C][3][16] = PointFromId(1744315286);
-    libNPLD_gv_neutralPayload.lv_pathWaypoints_DestinationIndex[libGame_gv_teamChaosIndex_C][3] = 16;
-
-}
+trigger gt_InitializeMapMechanic;
+trigger gt_MapMechanicIntroCallback;
+trigger gt_HookupGlobalVariables;
+trigger gt_HookupLaneData;
+trigger gt_HookupJungleCreepData;
+trigger gt_HookupTownData;
+trigger gt_HookupRegionData;
+trigger gt_CreateGiantDemons;
+trigger gt_DemonLookatandReaction;
+trigger gt_DemonTimerExpired;
+trigger gt_DemonResetTimerExpired;
 
 //--------------------------------------------------------------------------------------------------
 // Trigger: Initialize Map
 //--------------------------------------------------------------------------------------------------
 bool gt_InitializeMap_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_campType;
+
     // Automatic Variable Declarations
+    // Variable Initialization
+
     // Actions
     if (!runActions) {
         return true;
@@ -555,16 +102,17 @@ bool gt_InitializeMap_Func (bool testConds, bool runActions) {
     TriggerExecute(libGame_gt_IncludeGame, true, false);
     TriggerExecute(libGDHL_gt_IncludeGameDataHelper, true, false);
     TriggerExecute(libMapM_gt_IncludeMapMechanics, true, false);
+    TriggerExecute(libStEx_gt_IncludeStartingExperience, true, false);
     TriggerExecute(libSond_gt_IncludeSound, true, false);
     TriggerExecute(libSprt_gt_IncludeSupport, true, false);
     TriggerExecute(libUIUI_gt_IncludeUI, true, false);
-    libOVER_gf_InitTurretMercCampSiegeCamp1();
-    gf_HookupGlobalVariables();
-    gf_HookupLaneData();
-    gf_HookupJungleCreepData();
-    gf_HookupRegionData();
-    gf_HookupTownData();
-    gf_HookupPayloadData();
+    TriggerExecute(libMLHH_gt_IncludeHH, true, true);
+    TriggerExecute(gt_HookupGlobalVariables, true, true);
+    TriggerExecute(gt_HookupLaneData, true, true);
+    TriggerExecute(gt_HookupJungleCreepData, true, true);
+    TriggerExecute(gt_HookupTownData, true, true);
+    TriggerExecute(gt_HookupRegionData, true, true);
+    libMapM_gf_MapMechanicAdd(libMSHE_gv_mMISMechanicName_C, gt_InitializeMapMechanic);
     libCore_gv_sYSGameMode = libCore_ge_GameModes_Sandbox;
     libCore_gv_sYSTowns = true;
     libCore_gv_sYSJungleCreepCamps = true;
@@ -572,7 +120,10 @@ bool gt_InitializeMap_Func (bool testConds, bool runActions) {
     libCore_gv_sYSTowerAI = true;
     libCore_gv_sYSMinionAI = true;
     TriggerExecute(libCore_gt_InitializeStormMod, true, true);
-    libCore_gf_DataAnnouncerVOSetDefaultAnnouncerForPlayerGroup(PlayerGroupAll(), "Athena");
+    TriggerExecute(gt_CreateGiantDemons, true, false);
+    libCore_gf_DataAnnouncerVOSetDefaultAnnouncerForPlayerGroup(libGame_gf_PlayersOnTeamHeroes(libGame_gv_teamOrderIndex_C, false), "Angel");
+    libCore_gf_DataAnnouncerVOSetDefaultAnnouncerForPlayerGroup(libCore_gv_playerGroupFromPlayer[libCore_gv_oBSERVER_ObserverUIPlayer], "Angel");
+    libCore_gf_DataAnnouncerVOSetDefaultAnnouncerForPlayerGroup(libGame_gf_PlayersOnTeamHeroes(libGame_gv_teamChaosIndex_C, false), "Demon");
     return true;
 }
 
@@ -583,25 +134,744 @@ void gt_InitializeMap_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Trigger: Hookup Elevator Variables
+// Trigger: Initialize Map Mechanic
 //--------------------------------------------------------------------------------------------------
-bool gt_HookupElevatorVariables_Func (bool testConds, bool runActions) {
+bool gt_InitializeMapMechanic_Func (bool testConds, bool runActions) {
     // Automatic Variable Declarations
     // Actions
     if (!runActions) {
         return true;
     }
 
-    libMHmu_gv_elevator_Region = RegionFromId(13);
-    libMHmu_gv_elevator_Point = PointFromId(1333774638);
-    libMHmu_gv_elevator_Doodad = DoodadFromId(863162610);
+    libMSHE_gf_MMISMapData(PointFromId(23), UnitFromId(25), UnitFromId(22), UnitFromId(29), RegionFromId(19), RegionFromId(18), RegionFromId(16));
+    libStEx_gf_SetMapMechanicTutorialCallback(gt_MapMechanicIntroCallback);
     return true;
 }
 
 //--------------------------------------------------------------------------------------------------
-void gt_HookupElevatorVariables_Init () {
-    gt_HookupElevatorVariables = TriggerCreate("gt_HookupElevatorVariables_Func");
-    TriggerAddEventMapInit(gt_HookupElevatorVariables);
+void gt_InitializeMapMechanic_Init () {
+    gt_InitializeMapMechanic = TriggerCreate("gt_InitializeMapMechanic_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Map Mechanic Intro Callback
+//--------------------------------------------------------------------------------------------------
+bool gt_MapMechanicIntroCallback_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    libNtve_gf_SendActorMessageToUnit(UnitFromId(13), "ExternalFinderAdd");
+    ActorSend(libNtve_gf_MainActorofUnit(UnitFromId(13)), "AliasAdd cine_scene04_tower_north");
+    libNtve_gf_SendActorMessageToUnit(UnitFromId(16), "ExternalFinderAdd");
+    ActorSend(libNtve_gf_MainActorofUnit(UnitFromId(16)), "AliasAdd cine_Scene04_Tower_South");
+    libNtve_gf_SendActorMessageToUnit(UnitFromId(19), "ExternalFinderAdd");
+    ActorSend(libNtve_gf_MainActorofUnit(UnitFromId(19)), "AliasAdd cine_Scene04_Gate");
+    libNtve_gf_SendActorMessageToUnit(UnitFromId(25), "ExternalFinderAdd");
+    ActorSend(libNtve_gf_MainActorofUnit(UnitFromId(25)), "AliasAdd cine_s03_shrine");
+    libNtve_gf_SendActorMessageToUnit(UnitFromId(24), "ExternalFinderAdd");
+    ActorSend(libNtve_gf_MainActorofUnit(UnitFromId(24)), "AliasAdd cine_Scene04_Moonwell");
+    libNtve_gf_SendActorMessageToUnit(UnitFromId(210), "ExternalFinderAdd");
+    ActorSend(libNtve_gf_MainActorofUnit(UnitFromId(210)), "AliasAdd cine_Scene01_HeavenCore");
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_MapMechanicIntroCallback_Init () {
+    gt_MapMechanicIntroCallback = TriggerCreate("gt_MapMechanicIntroCallback_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Hookup Global Variables
+//--------------------------------------------------------------------------------------------------
+bool gt_HookupGlobalVariables_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    libCore_gv_mAPMapStringID = "Shrines";
+    libGame_gv_teams[libGame_gv_teamOrderIndex_C].lv_core = UnitFromId(210);
+    libGame_gv_teams[libGame_gv_teamChaosIndex_C].lv_core = UnitFromId(346);
+    libCore_gv_mAPOrderBaseRegion = RegionFromId(1);
+    libCore_gv_mAPChaosBaseRegion = RegionFromId(5);
+    libCore_gv_mAPMapSoundtrack[0] = "MX_Shrines_Intro";
+    libCore_gv_mAPMapSoundtrack[1] = "MX_Shrines_LVL_1";
+    libCore_gv_mAPMapSoundtrack[2] = "MX_Shrines_LVL_10";
+    libCore_gv_mAPMapSoundtrack[3] = "MX_Shrines_LVL_20";
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_HookupGlobalVariables_Init () {
+    gt_HookupGlobalVariables = TriggerCreate("gt_HookupGlobalVariables_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Hookup Lane Data
+//--------------------------------------------------------------------------------------------------
+bool gt_HookupLaneData_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_structureCount;
+    int lv_waypointCount;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    libGame_gv_laneCount += 1;
+    lv_structureCount = 0;
+    lv_waypointCount = 0;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_laneName = StringExternal("Param/Value/55B57A74");
+    libGame_gv_laneData[libGame_gv_laneCount].lv_laneNamePreset = libGame_ge_LaneNamePresets_Top;
+    lv_structureCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_orderStructures[lv_structureCount] = UnitFromId(210);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_chaosStructures[lv_structureCount] = UnitFromId(346);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_structureCount = lv_structureCount;
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(2245);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(540);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(579);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(166);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(580);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(383);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(168);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(171);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(581);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(384);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(66);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(369);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(582);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(170);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(53);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(370);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(169);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(167);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(78);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(80);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(2246);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypointCount = lv_waypointCount;
+    libGame_gv_laneCount += 1;
+    lv_structureCount = 0;
+    lv_waypointCount = 0;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_laneName = StringExternal("Param/Value/3D4242A8");
+    libGame_gv_laneData[libGame_gv_laneCount].lv_laneNamePreset = libGame_ge_LaneNamePresets_Bottom;
+    lv_structureCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_orderStructures[lv_structureCount] = UnitFromId(210);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_chaosStructures[lv_structureCount] = UnitFromId(346);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_structureCount = lv_structureCount;
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(2245);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(536);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(822);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(823);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(824);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(825);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(34);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(37);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(112);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(542);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(1);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(14);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(15);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(17);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(20);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(30);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(31);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(39);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(91);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(95);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(2246);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypointCount = lv_waypointCount;
+    libGame_gv_laneCount += 1;
+    lv_structureCount = 0;
+    lv_waypointCount = 0;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_laneName = StringExternal("Param/Value/EAB18292");
+    libGame_gv_laneData[libGame_gv_laneCount].lv_laneNamePreset = libGame_ge_LaneNamePresets_Middle;
+    lv_structureCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_orderStructures[lv_structureCount] = UnitFromId(210);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_chaosStructures[lv_structureCount] = UnitFromId(346);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_structureCount = lv_structureCount;
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(2245);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(608);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(610);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(612);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(614);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(616);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(749);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(618);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(619);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(838);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(617);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(615);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(613);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(611);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(609);
+    lv_waypointCount += 1;
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypoints[lv_waypointCount] = PointFromId(2246);
+    libGame_gv_laneData[libGame_gv_laneCount].lv_waypointCount = lv_waypointCount;
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_HookupLaneData_Init () {
+    gt_HookupLaneData = TriggerCreate("gt_HookupLaneData_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Hookup Jungle Creep Data
+//--------------------------------------------------------------------------------------------------
+bool gt_HookupJungleCreepData_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_junglecamp;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lv_junglecamp += 1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_SiegeCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCapturePointSplatModel = "MercCampCaptureBeaconHeaven";
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(244);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(242);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(248);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(1225);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderLeashRegion = RegionFromId(8);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_defenderDefendersHaveStaggeredBirth = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_defenderDefendersStaggeredBirthPeriod = 0.25;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_SiegeCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamOrderIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamChaosIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(749);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(749);
+    lv_junglecamp += 1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCapturePointSplatModel = "MercCampCaptureBeaconHeaven";
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(252);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(254);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(256);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(250);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderLeashRegion = RegionFromId(9);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamOrderIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamChaosIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(168);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(168);
+    lv_junglecamp += 1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_SiegeCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCapturePointSplatModel = "MercCampCaptureBeaconHell";
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(245);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(249);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(247);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(1227);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderLeashRegion = RegionFromId(10);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_defenderDefendersHaveStaggeredBirth = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_defenderDefendersStaggeredBirthPeriod = 0.25;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_SiegeCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamOrderIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamChaosIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(838);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(838);
+    lv_junglecamp += 1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_BruiserCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCapturePointSplatModel = "MercCampCaptureBeaconHell";
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(253);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(255);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(257);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(251);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderLeashRegion = RegionFromId(14);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_BruiserCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamOrderIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamChaosIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(53);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(53);
+    lv_junglecamp += 1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampType = libMapM_ge_JungleCampTypes_MercCamp;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampDefenderType = libMapM_ge_JungleCampDefenderTypes_SiegeCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCapturePointSplatModel = "MercCampCaptureBeaconHeaven";
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataCampCaptainSpawnPoint = PointFromId(178);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[1] = PointFromId(177);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[2] = PointFromId(180);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderSpawnPoints[3] = PointFromId(1321);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataDefenderLeashRegion = RegionFromId(24);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_defenderDefendersHaveStaggeredBirth = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_defenderDefendersStaggeredBirthPeriod = 0.25;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mapDataMercSpawnType = libMapM_ge_JungleCampMercTypes_SiegeCamp1;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamOrderIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercMercCampHasSingleWaypoint[libGame_gv_teamChaosIndex_C] = true;
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercOrderMercCampPathing[1].lv_waypoint = PointFromId(14);
+    libMapM_gv_jungleCreepCamps[lv_junglecamp].lv_mercChaosMercCampPathing[1].lv_waypoint = PointFromId(542);
+    libMapM_gv_jungleNumberOfCreepCamps = lv_junglecamp;
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_HookupJungleCreepData_Init () {
+    gt_HookupJungleCreepData = TriggerCreate("gt_HookupJungleCreepData_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Hookup Town Data
+//--------------------------------------------------------------------------------------------------
+bool gt_HookupTownData_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_lane;
+    int lv_town;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lv_lane = 1;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(2);
+    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(4);
+    lv_lane = 2;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(12);
+    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(13);
+    lv_lane = 3;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(7);
+    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamOrder;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(11);
+    lv_lane = 1;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(17);
+    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(21);
+    lv_lane = 2;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(30);
+    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(22);
+    lv_lane = 3;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(15);
+    libGame_gv_townTownData[lv_town].lv_makesCoreVulnerableWhenKilled = true;
+    lv_town += 1;
+    libGame_gv_townTownData[lv_town].lv_lane = lv_lane;
+    libGame_gv_townTownData[lv_town].lv_owner = libCore_gv_cOMPUTER_TeamChaos;
+    libGame_gv_townTownData[lv_town].lv_townRegion = RegionFromId(25);
+    libGame_gv_townTownCount = lv_town;
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_HookupTownData_Init () {
+    gt_HookupTownData = TriggerCreate("gt_HookupTownData_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Hookup Region Data
+//--------------------------------------------------------------------------------------------------
+bool gt_HookupRegionData_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    libMapM_gf_MapSetRepulseRegion(libGame_gv_teamOrderIndex_C, RegionFromId(20), PointFromId(353), PointFromId(351), PointFromId(349), null);
+    libMapM_gf_MapSetRepulseRegion(libGame_gv_teamChaosIndex_C, RegionFromId(23), PointFromId(1132), PointFromId(161), PointFromId(159), null);
+    libMapM_gf_MapSetSafeRegion(libGame_gv_teamOrderIndex_C, RegionFromId(20));
+    libMapM_gf_MapSetSafeRegion(libGame_gv_teamChaosIndex_C, RegionFromId(23));
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_HookupRegionData_Init () {
+    gt_HookupRegionData = TriggerCreate("gt_HookupRegionData_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Create Giant Demons
+//--------------------------------------------------------------------------------------------------
+bool gt_CreateGiantDemons_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    point lv_position;
+    fixed lv_facing;
+
+    // Automatic Variable Declarations
+    unitgroup autoED4B8E0E_g;
+    int autoED4B8E0E_u;
+    unit autoED4B8E0E_var;
+    unitgroup auto7676AA67_g;
+    int auto7676AA67_u;
+    unit auto7676AA67_var;
+
+    // Variable Initialization
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    autoED4B8E0E_g = UnitGroup("Hell_GiantDemon_Base", c_playerAny, RegionFromId(6), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    autoED4B8E0E_u = UnitGroupCount(autoED4B8E0E_g, c_unitCountAll);
+    for (;; autoED4B8E0E_u -= 1) {
+        autoED4B8E0E_var = UnitGroupUnitFromEnd(autoED4B8E0E_g, autoED4B8E0E_u);
+        if (autoED4B8E0E_var == null) { break; }
+        lv_facing = UnitGetFacing(autoED4B8E0E_var);
+        lv_position = UnitGetPosition(autoED4B8E0E_var);
+        UnitRemove(autoED4B8E0E_var);
+    }
+    UnitCreate(1, "Hell_GiantDemon_Base", 0, libCore_gv_cOMPUTER_TeamOrder, lv_position, lv_facing, null);
+    libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamOrderIndex_C] = UnitLastCreated();
+    libNtve_gf_SendActorMessageToUnit(UnitLastCreated(), "Signal Order");
+    UnitCreate(1, "Hell_GiantDemon_Base", 0, libCore_gv_cOMPUTER_TeamChaos, lv_position, lv_facing, null);
+    libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamChaosIndex_C] = UnitLastCreated();
+    libNtve_gf_SendActorMessageToUnit(UnitLastCreated(), "Signal Chaos");
+    auto7676AA67_g = UnitGroup("Hell_GiantDemon_Chains", c_playerAny, RegionFromId(3), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    auto7676AA67_u = UnitGroupCount(auto7676AA67_g, c_unitCountAll);
+    for (;; auto7676AA67_u -= 1) {
+        auto7676AA67_var = UnitGroupUnitFromEnd(auto7676AA67_g, auto7676AA67_u);
+        if (auto7676AA67_var == null) { break; }
+        lv_facing = UnitGetFacing(auto7676AA67_var);
+        lv_position = UnitGetPosition(auto7676AA67_var);
+        UnitRemove(auto7676AA67_var);
+    }
+    UnitCreate(1, "Hell_GiantDemon_Chains", 0, libCore_gv_cOMPUTER_TeamOrder, lv_position, lv_facing, null);
+    libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamOrderIndex_C] = UnitLastCreated();
+    libNtve_gf_SendActorMessageToUnit(UnitLastCreated(), "Signal Order");
+    UnitCreate(1, "Hell_GiantDemon_Chains", 0, libCore_gv_cOMPUTER_TeamChaos, lv_position, lv_facing, null);
+    libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamChaosIndex_C] = UnitLastCreated();
+    libNtve_gf_SendActorMessageToUnit(UnitLastCreated(), "Signal Chaos");
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_CreateGiantDemons_Init () {
+    gt_CreateGiantDemons = TriggerCreate("gt_CreateGiantDemons_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Demon Lookat and Reaction
+//--------------------------------------------------------------------------------------------------
+bool gt_DemonLookatandReaction_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    unit lv_newLookAtTarget;
+
+    // Automatic Variable Declarations
+    region auto738310DE_val;
+    int auto2DEFFBEC_val;
+    int autoBFFC62AB_val;
+
+    // Variable Initialization
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    auto738310DE_val = EventUnitRegion();
+    if (auto738310DE_val == RegionFromId(6)) {
+        auto2DEFFBEC_val = libGame_gf_TeamNumberOfPlayer(EventPlayer());
+        if (auto2DEFFBEC_val == libGame_gv_teamOrderIndex_C) {
+            if ((gv_demonBaseResetting[1] == false)) {
+                if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamOrder, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 0)) {
+                    ActorLookAtTypeStop(libNtve_gf_MainActorofUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamOrderIndex_C]), "SlowHeadOnlySubtle");
+                    TimerStart(gv_demonBaseTimer[libGame_gv_teamOrderIndex_C], 8.0, false, c_timeGame);
+                }
+                else {
+                    lv_newLookAtTarget = UnitGroupRandomUnit(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamOrder, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive);
+                    ActorLookAtTypeStart(libNtve_gf_MainActorofUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamOrderIndex_C]), "SlowHeadOnlySubtle", libNtve_gf_MainActorofUnit(lv_newLookAtTarget));
+                    Wait(1.0, c_timeGame);
+                    if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamOrder, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 1)) {
+                        libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamOrderIndex_C], "Signal Begin");
+                        libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamOrderIndex_C], "StatusSet Looking 1");
+                    }
+
+                }
+            }
+
+        }
+        else if (auto2DEFFBEC_val == libGame_gv_teamChaosIndex_C) {
+            if ((gv_demonBaseResetting[2] == false)) {
+                if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamChaos, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 0)) {
+                    ActorLookAtTypeStop(libNtve_gf_MainActorofUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamChaosIndex_C]), "SlowHeadOnlySubtle");
+                    TimerStart(gv_demonBaseTimer[libGame_gv_teamChaosIndex_C], 8.0, false, c_timeGame);
+                }
+                else {
+                    lv_newLookAtTarget = UnitGroupRandomUnit(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamChaos, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive);
+                    ActorLookAtTypeStart(libNtve_gf_MainActorofUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamChaosIndex_C]), "SlowHeadOnlySubtle", libNtve_gf_MainActorofUnit(lv_newLookAtTarget));
+                    Wait(1.0, c_timeGame);
+                    if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamChaos, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 1)) {
+                        libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamChaosIndex_C], "Signal Begin");
+                        libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamChaosIndex_C], "StatusSet Looking 1");
+                    }
+
+                }
+            }
+
+        }
+        else {
+        }
+    }
+    else if (auto738310DE_val == RegionFromId(3)) {
+        autoBFFC62AB_val = libGame_gf_TeamNumberOfPlayer(EventPlayer());
+        if (autoBFFC62AB_val == libGame_gv_teamOrderIndex_C) {
+            if ((gv_demonChainsResetting[1] == false)) {
+                if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamOrder, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 0)) {
+                    ActorLookAtTypeStop(libNtve_gf_MainActorofUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamOrderIndex_C]), "SlowHeadOnlySubtle");
+                    TimerStart(gv_demonChainsTimer[libGame_gv_teamOrderIndex_C], 8.0, false, c_timeGame);
+                }
+                else {
+                    lv_newLookAtTarget = UnitGroupRandomUnit(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamOrder, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive);
+                    ActorLookAtTypeStart(libNtve_gf_MainActorofUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamOrderIndex_C]), "SlowHeadOnlySubtle", libNtve_gf_MainActorofUnit(lv_newLookAtTarget));
+                    Wait(1.0, c_timeGame);
+                    if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamOrder, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 1)) {
+                        libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamOrderIndex_C], "Signal Begin");
+                        libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamOrderIndex_C], "StatusSet Looking 1");
+                    }
+
+                }
+            }
+
+        }
+        else if (autoBFFC62AB_val == libGame_gv_teamChaosIndex_C) {
+            if ((gv_demonChainsResetting[2] == false)) {
+                if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamChaos, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 0)) {
+                    ActorLookAtTypeStop(libNtve_gf_MainActorofUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamChaosIndex_C]), "SlowHeadOnlySubtle");
+                    TimerStart(gv_demonChainsTimer[libGame_gv_teamChaosIndex_C], 8.0, false, c_timeGame);
+                }
+                else {
+                    lv_newLookAtTarget = UnitGroupRandomUnit(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamChaos, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive);
+                    ActorLookAtTypeStart(libNtve_gf_MainActorofUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamChaosIndex_C]), "SlowHeadOnlySubtle", libNtve_gf_MainActorofUnit(lv_newLookAtTarget));
+                    Wait(1.0, c_timeGame);
+                    if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamChaos, c_unitAllianceAlly, EventUnitRegion(), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 1)) {
+                        libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamChaosIndex_C], "Signal Begin");
+                        libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamChaosIndex_C], "StatusSet Looking 1");
+                    }
+
+                }
+            }
+
+        }
+        else {
+        }
+    }
+    else {
+    }
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_DemonLookatandReaction_Init () {
+    gt_DemonLookatandReaction = TriggerCreate("gt_DemonLookatandReaction_Func");
+    TriggerAddEventUnitRegion(gt_DemonLookatandReaction, null, RegionFromId(6), true);
+    TriggerAddEventUnitRegion(gt_DemonLookatandReaction, null, RegionFromId(6), false);
+    TriggerAddEventUnitRegion(gt_DemonLookatandReaction, null, RegionFromId(3), true);
+    TriggerAddEventUnitRegion(gt_DemonLookatandReaction, null, RegionFromId(3), false);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Demon Timer Expired
+//--------------------------------------------------------------------------------------------------
+bool gt_DemonTimerExpired_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    timer auto0DDC11F9_val;
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    auto0DDC11F9_val = EventTimer();
+    if (auto0DDC11F9_val == gv_demonBaseTimer[libGame_gv_teamOrderIndex_C]) {
+        if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamOrder, c_unitAllianceAlly, RegionFromId(6), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 0)) {
+            gv_demonBaseResetting[libGame_gv_teamOrderIndex_C] = true;
+            libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamOrderIndex_C], "Signal End");
+            TimerStart(gv_demonBaseResetTimer[libGame_gv_teamOrderIndex_C], 10.0, false, c_timeGame);
+        }
+        else {
+            TimerStart(gv_demonBaseTimer[libGame_gv_teamOrderIndex_C], 8.0, false, c_timeGame);
+        }
+    }
+    else if (auto0DDC11F9_val == gv_demonChainsTimer[libGame_gv_teamOrderIndex_C]) {
+        if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamOrder, c_unitAllianceAlly, RegionFromId(3), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 0)) {
+            gv_demonChainsResetting[libGame_gv_teamOrderIndex_C] = true;
+            libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamOrderIndex_C], "Signal End");
+            TimerStart(gv_demonChainsResetTimer[libGame_gv_teamOrderIndex_C], 10.0, false, c_timeGame);
+        }
+        else {
+            TimerStart(gv_demonChainsTimer[libGame_gv_teamOrderIndex_C], 8.0, false, c_timeGame);
+        }
+    }
+    else if (auto0DDC11F9_val == gv_demonBaseTimer[libGame_gv_teamChaosIndex_C]) {
+        if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamChaos, c_unitAllianceAlly, RegionFromId(6), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 0)) {
+            gv_demonBaseResetting[libGame_gv_teamChaosIndex_C] = true;
+            libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsBase[libGame_gv_teamChaosIndex_C], "Signal End");
+            TimerStart(gv_demonBaseResetTimer[libGame_gv_teamChaosIndex_C], 10.0, false, c_timeGame);
+        }
+        else {
+            TimerStart(gv_demonBaseTimer[libGame_gv_teamChaosIndex_C], 8.0, false, c_timeGame);
+        }
+    }
+    else if (auto0DDC11F9_val == gv_demonChainsTimer[libGame_gv_teamChaosIndex_C]) {
+        if ((UnitGroupCount(UnitGroupAlliance(libCore_gv_cOMPUTER_TeamChaos, c_unitAllianceAlly, RegionFromId(3), libCore_gv_filtersHeroic, 0), c_unitCountAlive) == 0)) {
+            gv_demonChainsResetting[libGame_gv_teamChaosIndex_C] = true;
+            libNtve_gf_SendActorMessageToUnit(libMLHH_gv_hHDemonGiantsChains[libGame_gv_teamChaosIndex_C], "Signal End");
+            TimerStart(gv_demonChainsResetTimer[libGame_gv_teamChaosIndex_C], 10.0, false, c_timeGame);
+        }
+        else {
+            TimerStart(gv_demonChainsTimer[libGame_gv_teamChaosIndex_C], 8.0, false, c_timeGame);
+        }
+    }
+    else {
+    }
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_DemonTimerExpired_Init () {
+    gt_DemonTimerExpired = TriggerCreate("gt_DemonTimerExpired_Func");
+    TriggerAddEventTimer(gt_DemonTimerExpired, gv_demonBaseTimer[1]);
+    TriggerAddEventTimer(gt_DemonTimerExpired, gv_demonBaseTimer[2]);
+    TriggerAddEventTimer(gt_DemonTimerExpired, gv_demonChainsTimer[1]);
+    TriggerAddEventTimer(gt_DemonTimerExpired, gv_demonChainsTimer[2]);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Demon Reset Timer Expired
+//--------------------------------------------------------------------------------------------------
+bool gt_DemonResetTimerExpired_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    timer auto5E7A89AD_val;
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    auto5E7A89AD_val = EventTimer();
+    if (auto5E7A89AD_val == gv_demonBaseResetTimer[libGame_gv_teamOrderIndex_C]) {
+        gv_demonBaseResetting[libGame_gv_teamOrderIndex_C] = false;
+    }
+    else if (auto5E7A89AD_val == gv_demonBaseResetTimer[libGame_gv_teamChaosIndex_C]) {
+        gv_demonBaseResetting[libGame_gv_teamChaosIndex_C] = false;
+    }
+    else if (auto5E7A89AD_val == gv_demonChainsResetTimer[libGame_gv_teamOrderIndex_C]) {
+        gv_demonChainsResetting[libGame_gv_teamOrderIndex_C] = false;
+    }
+    else if (auto5E7A89AD_val == gv_demonChainsResetTimer[libGame_gv_teamChaosIndex_C]) {
+        gv_demonChainsResetting[libGame_gv_teamChaosIndex_C] = false;
+    }
+    else {
+    }
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_DemonResetTimerExpired_Init () {
+    gt_DemonResetTimerExpired = TriggerCreate("gt_DemonResetTimerExpired_Func");
+    TriggerAddEventTimer(gt_DemonResetTimerExpired, gv_demonBaseResetTimer[1]);
+    TriggerAddEventTimer(gt_DemonResetTimerExpired, gv_demonBaseResetTimer[2]);
+    TriggerAddEventTimer(gt_DemonResetTimerExpired, gv_demonChainsResetTimer[1]);
+    TriggerAddEventTimer(gt_DemonResetTimerExpired, gv_demonChainsResetTimer[2]);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -609,7 +879,17 @@ void gt_HookupElevatorVariables_Init () {
 //--------------------------------------------------------------------------------------------------
 void InitTriggers () {
     gt_InitializeMap_Init();
-    gt_HookupElevatorVariables_Init();
+    gt_InitializeMapMechanic_Init();
+    gt_MapMechanicIntroCallback_Init();
+    gt_HookupGlobalVariables_Init();
+    gt_HookupLaneData_Init();
+    gt_HookupJungleCreepData_Init();
+    gt_HookupTownData_Init();
+    gt_HookupRegionData_Init();
+    gt_CreateGiantDemons_Init();
+    gt_DemonLookatandReaction_Init();
+    gt_DemonTimerExpired_Init();
+    gt_DemonResetTimerExpired_Init();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -617,5 +897,6 @@ void InitTriggers () {
 //--------------------------------------------------------------------------------------------------
 void InitMap () {
     InitLibs();
+    InitGlobals();
     InitTriggers();
 }

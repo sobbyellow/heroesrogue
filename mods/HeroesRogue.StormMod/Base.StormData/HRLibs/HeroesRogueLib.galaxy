@@ -908,6 +908,9 @@ text libHRGE_GetExtendedAffixTooltip(string instance, bool onlyShowWithAlt, bool
     if (unlockedAffixes) {
         for (i = 1; i <= DataTableGetInt(true, instance + "UnlocksCount"); i += 1) {
             instanceUnlocks = DataTableGetString(true, instance + "Unlocks" + IntToString(i));
+            if (libHRGE_GetAffixHero(instanceUnlocks) != libHRGE_GetPlayerHero(libHRGE_player)) {
+                continue;
+            }
             TextExpressionSetToken("Param/Expression/AffixUnlockTooltip", "A", TextWithColor(StringToText("[") + StringExternal("Affix/Name/" + instanceUnlocks) + StringToText("]:"), libHRGE_GetAffixColor(instanceUnlocks)));
             if (libHRGE_pressingALT) {
                 unlockTooltip += TextExpressionAssemble("Param/Expression/AffixUnlockTooltip") + StringExternal("Affix/Tooltip/" + instanceUnlocks);
@@ -1081,6 +1084,9 @@ bool libHRGE_IsAchievementsDialogVisible() {
 }
 bool libHRGE_IntToBoolean(int value) {
     return value >= 1;
+}
+bool libHRGE_StringToBoolean(string value) {
+    return StringToInt(value) >= 1;
 }
 unit libHRGE_GetPlayerDVaMech (int player) { 
     unitgroup heroUnitGroup = libGame_gv_players[player].lv_heroUnitGroup;
@@ -3091,6 +3097,84 @@ bool libHRGE_ShowAffixesClickedTrigger_Func (bool testConds, bool runActions) {
 // Talent functions
 // ============================================================
 
+void libHRGE_ValidateTalents(int player) {
+    int i;
+    for (i = 1; i <= libCore_gv_talents_MaxTiers_C; i += 1) {
+        if (libHRGE_NoTalentsAvailableOnTier(player, i) && libGame_gv_talents_ActiveChoiceTierForPlayer[player] == i
+        && !libHRGE_noTalentsLeft[player][i]) {
+            libHRGE_DisplayDebugMessage("Player " + IntToString(player) + " has no talents left on tier " + IntToString(i));
+            SetTalentEnabled(libGame_gv_talents_TalentChoices[player][i].lv_talentData[1].lv_talentCatalogLink, true);
+            TalentTreeSetSelectedHeroTalent(player, i, 1);
+            libGame_gf_TalentsUpdateChoicePanelForPlayer(player);
+            libHRGE_noTalentsLeft[player][i] = true;
+        }
+    }
+}
+
+bool libHRGE_TalentsHandlerLevelUp_Func(bool testConds, bool runActions) {
+    int player = libGame_gf_HeroLevelUpPlayer();
+    libHRGE_ValidateTalents(player);
+
+    return true;
+}
+
+bool libHRGE_TalentsHandlerTalentGained_Func(bool testConds, bool runActions) {
+    int player = libGame_gf_HeroGainTalentPlayer();
+    libHRGE_ValidateTalents(player);
+
+    return true;
+}
+
+bool libHRGE_TalentsHandlerDisableTalent_Func(bool testConds, bool runActions) {
+    int i;
+    for (i = 1; i <= libCore_gv_bALMaxPlayers; i += 1) {
+        libHRGE_ValidateTalents(i);
+    }
+
+    return true;
+}
+
+bool libHRGE_TalentsHandlerShowTalent_Func(bool testConds, bool runActions) {
+    int i;
+    for (i = 1; i <= libCore_gv_bALMaxPlayers; i += 1) {
+        libHRGE_ValidateTalents(i);
+    }
+
+    return true;
+}
+
+void libHRGE_TalentsHandler_Init() {
+    libHRGE_TalentsHandlerLevelUpTrigger = TriggerCreate("libHRGE_TalentsHandlerLevelUp_Func");
+    libHRGE_TalentsHandlerTalentGainedTrigger = TriggerCreate("libHRGE_TalentsHandlerTalentGained_Func");
+    libHRGE_TalentsHandlerDisableTalentTrigger = TriggerCreate("libHRGE_TalentsHandlerDisableTalent_Func");
+    libHRGE_TalentsHandlerShowTalentTrigger = TriggerCreate("libHRGE_TalentsHandlerShowTalent_Func");
+    libGame_gf_HeroLevelUp(libHRGE_TalentsHandlerLevelUpTrigger);
+    libGame_gf_HeroGainTalent(libHRGE_TalentsHandlerTalentGainedTrigger);
+    libHRGE_DisableTalentEvent(libHRGE_TalentsHandlerDisableTalentTrigger);
+    libHRGE_ShowTalentEvent(libHRGE_TalentsHandlerShowTalentTrigger);
+}
+
+bool libHRGE_NoTalentsAvailableOnTier(int player, int tier) {
+    int i;
+    int talents = libCore_gv_talents_MaxTalentsPerTier_C;
+    string talentLink;
+    for (i = 1; i <= libCore_gv_talents_MaxTalentsPerTier_C; i += 1) {
+        talentLink = libGame_gv_talents_TalentChoices[player][tier].lv_talentData[i].lv_talentCatalogLink;
+        if (talentLink == null || talentLink == "") {
+            talents -= 1;
+            continue;
+        }
+        if (PlayerHasTalent(player, talentLink) || !GetTalentEnabled(talentLink)) {
+            talents -= 1;
+            continue;
+        }
+    }
+    if (talents <= 0) {
+        return true;
+    }
+    return false;
+}
+
 void libHRGE_SelectAllTalentsOnTier(int player, int tier) {
     string hero = libCore_gf_GetHeroFromIndex(libGame_gv_players[player].lv_heroIndex);
     unit heroUnit = libHRGE_GetPlayerHeroUnit(player);
@@ -3122,6 +3206,7 @@ void libHRGE_SelectAllTalentsOnTier(int player, int tier) {
     libHRGE_DisplayDebugMessage("Selecting all tier " + IntToString(tier) + " talents for player " + IntToString(player));
     for (i = 1; i <= libCore_gv_talents_MaxTalentsPerTier_C; i += 1) {
         talentLink = libGame_gv_talents_TalentChoices[player][tier].lv_talentData[i].lv_talentCatalogLink;
+        if (talentLink == null || talentLink == "") { continue; }
         if (!PlayerHasTalent(player, talentLink)) {
             libGame_gf_TalentsChooseTalentForPlayer(tier, i, player);
         }
@@ -3239,7 +3324,7 @@ void libHRGE_AddTalent(int player, string talent) {
     int behaviorCount;
     int statEvent;
 
-    if (talent == "") { return; }
+    if (talent == "" || PlayerHasTalent(player, talent)) { return; }
 
     libHRGE_DummyTalentChoicesFromTalentName(player, talent);
     behaviorCount = libGame_gv_talents_TalentChoices[player][0].lv_talentData[0].lv_behaviorCount;
@@ -3255,6 +3340,7 @@ void libHRGE_AddTalent(int player, string talent) {
     StatEventAddDataString(statEvent, "PurchaseName", (libGame_gv_talents_TalentChoices[player][0].lv_talentData[0].lv_talentCatalogLink));
     StatEventSend(statEvent);
     PlayerAddTalent(player, libGame_gv_talents_TalentChoices[player][0].lv_talentData[0].lv_talentCatalogLink);
+    SetTalentEnabled(talent, false);
     libGame_gf_TalentsUpdateChoicePanelForPlayer(player);
     libUIUI_gf_UIPartyFrameHeroicTalentUpdate(player, 0);
     ActorSend(libNtve_gf_MainActorofUnit(libGame_gv_players[player].lv_heroUnit), (("Signal " + (libGame_gv_talents_TalentChoices[player][0].lv_talentData[0].lv_talentCatalogLink))));
@@ -3264,11 +3350,43 @@ void libHRGE_ShowTalent(string talent, bool show) {
     if (talent == "") { return; }
     SetTalentEnabled(talent, show);
     SetTalentHidden(talent, !show);
+    libHRGE_SendEventShowTalent(talent, show);
 }
+void libHRGE_SendEventShowTalent(string talent, bool show) {
+    DataTableSetString(false, TriggerEventParamName("ShowTalent", "Talent"), talent);
+    DataTableSetBool(false, TriggerEventParamName("ShowTalent", "Show"), show);
+    TriggerSendEvent("ShowTalent");
+}
+void libHRGE_ShowTalentEvent(trigger t) {
+    TriggerAddEventGeneric(t, "ShowTalent");
+}
+string libHRGE_ShowTalentTalent () {
+    return DataTableGetString(false, TriggerEventParamName("ShowTalent", "Talent"));
+}
+bool libHRGE_ShowTalentShow () {
+    return DataTableGetBool(false, TriggerEventParamName("ShowTalent", "Show"));
+}
+
 void libHRGE_DisableTalent(string talent, bool disable) {
     if (talent == "") { return; }
     SetTalentEnabled(talent, !disable);
+    libHRGE_SendEventDisableTalent(talent, disable);
 }
+void libHRGE_SendEventDisableTalent(string talent, bool disable) {
+    DataTableSetString(false, TriggerEventParamName("DisableTalent", "Talent"), talent);
+    DataTableSetBool(false, TriggerEventParamName("DisableTalent", "Disable"), disable);
+    TriggerSendEvent("DisableTalent");
+}
+void libHRGE_DisableTalentEvent(trigger t) {
+    TriggerAddEventGeneric(t, "DisableTalent");
+}
+string libHRGE_DisableTalentTalent () {
+    return DataTableGetString(false, TriggerEventParamName("DisableTalent", "Talent"));
+}
+bool libHRGE_DisableTalentDisable () {
+    return DataTableGetBool(false, TriggerEventParamName("DisableTalent", "Disable"));
+}
+
 
 void libHRGE_CatalogSetForAllPlayers(int type, string entry, string path, string value) {
     int i;
@@ -3391,6 +3509,21 @@ bool libHRGE_UnitMatchesFilter(unit unitVar, structref<libHRGE_Filter> filter) {
         }
     }
     return true;
+}
+unitgroup libHRGE_UnitGroupFilter(structref<libHRGE_Filter> filter) {
+    unit unitVar;
+    unitgroup unitGroup = UnitGroup(null, c_playerAny, RegionEntireMap(), filter.unitFilter, 0);
+    unitgroup groupFiltered = UnitGroupEmpty();
+    int i = UnitGroupCount(unitGroup, c_unitCountAll);
+    for (;; i -= 1) {
+        if (i <= 0) { break; }
+        unitVar = UnitGroupUnitFromEnd(unitGroup, i);
+        if (unitVar == null) { continue; }
+        if (libHRGE_UnitMatchesFilter(unitVar, filter)) {
+            UnitGroupAdd(groupFiltered, unitVar);
+        }
+    }
+    return groupFiltered;
 }
 void libHRGE_AddUnitBehaviorFilter(unit unitVar, string behavior, int stacks, structref<libHRGE_Filter> filter) {
     if (libHRGE_UnitMatchesFilter(unitVar, filter)) {
@@ -3756,9 +3889,16 @@ bool libHRGE_PlayerIsChoGallPair(int player) {
 }
 
 void libHRGE_SetLevelScalingAndValue(string reference, int player, fixed scaling, fixed value) {
-    int level = UnitLevel(libGame_gv_players[player].lv_heroUnit);
-    if (player == 0) { return; }
-    if (level <= 0) { level = 1; }
+    int level = 1;
+    if (player == 0) {
+        return;
+    } else if (player == libHRGE_teamOrder) {
+        level = UnitLevel(libGame_gv_players[libHRGE_player].lv_heroUnit);
+    } else if (player == libHRGE_teamChaos) {
+        level = UnitLevel(libGame_gv_players[libHRGE_enemy].lv_heroUnit);
+    } else {
+        level = UnitLevel(libGame_gv_players[player].lv_heroUnit);
+    }
     CatalogReferenceModify(reference, player, FixedToString(value * Pow(1 + scaling, level), 4), c_upgradeOperationSet);
 }
 
@@ -4037,6 +4177,14 @@ void libHRGE_SaveBankMap() {
         BankValueSetFromInt(bankMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerFinished, 0);
     }
     BankSave(bankMap);
+}
+
+void libHRGE_SaveBankCurrent() {
+    bank saveBank = BankLoad(libHRGE_bank, libHRGE_player);
+    BankValueSetFromInt(saveBank, libHRGE_bankSection, libHRGE_bankKeyCurrentHero, libGame_gv_players[libHRGE_player].lv_heroIndex);
+    BankValueSetFromInt(saveBank, libHRGE_bankSection, libHRGE_bankKeyCurrentDifficulty, libHRGE_difficulty);
+    BankValueSetFromInt(saveBank, libHRGE_bankSection, libHRGE_bankKeyCurrentMap, libHRGE_map);
+    BankSave(saveBank);
 }
 
 void libHRGE_SaveBank() {
@@ -5316,7 +5464,7 @@ bool libHRGE_TestCommandTrigger_Func (bool testConds, bool runActions) {
                 libHRGE_DisplayChatMessage(TextExpressionAssemble("Message/TestCommand/CooldownNotFound"));
             }
             libNtve_gf_StopTimer(affixTimer);
-            TimerStart(affixTimer, 0.125, false, c_timeGame);
+            TimerStart(affixTimer, 0.0625, false, c_timeGame);
             TextExpressionSetToken("Message/TestCommand/CooldownSet", "A", StringToText(instance));
             libHRGE_DisplayChatMessage(TextExpressionAssemble("Message/TestCommand/CooldownSet"));
         }
@@ -5662,13 +5810,6 @@ bool libHRGE_MapInitTrigger_Func (bool testConds, bool runActions) {
     int count;
     
     SetTalentsEnabled(false);
-    libHRGE_ShowTalent("DoNothing", false);
-    libHRGE_ShowTalent("DoNothing4", false);
-    libHRGE_ShowTalent("DoNothing7", false);
-    libHRGE_ShowTalent("DoNothing10", false);
-    libHRGE_ShowTalent("DoNothing13", false);
-    libHRGE_ShowTalent("DoNothing16", false);
-    libHRGE_ShowTalent("DoNothing20", false);
 
     libHRGE_DisplayDebugMessage("HeroesRogue v" + libHRGE_version);
     if (libHRGE_debug_enableTryMeMode2 || libHRGE_debug_enableCheatCommands || libHRGE_debug_disableHeroSelection ||
@@ -5706,6 +5847,8 @@ bool libHRGE_MapInitTrigger_Func (bool testConds, bool runActions) {
     while (libGame_gv_players[libHRGE_player].lv_playerStatus != libGame_ge_PlayerStatusStorm_Playing) {
         libHRGE_Wait(0.0625, c_timeGame);
     }
+
+    libHRGE_SaveBankCurrent();
 
     if (libCore_gv_mAPMapStringID == "TowersOfDoom") {
         UnitBehaviorAdd(libGame_gv_teams[libHRGE_teamOrderIndex].lv_core, "TowersOfDoomMax1DamageClampBehavior", libGame_gv_teams[libHRGE_teamOrderIndex].lv_core, 1);
@@ -5826,6 +5969,8 @@ void libHRGE_InitTriggers () {
     libHRGE_HeroSpawned_Init();
     libHRGE_QueueHandler_Init();
     libHRGE_MapHandler_Init();
+    libHRGE_TalentsHandler_Init();
+    libHRGE_StartDelayedTimer_Init();
 
     TriggerEnable(libGDHL_gt_HeroSylvanasPossessionRewire, true);
     libHRGE_PauseVLSKTrigger = TriggerCreate("libVLSK_PauseTrigger_Func");
@@ -6540,7 +6685,6 @@ void libHRGE_ResolveTalents(int affix) {
     for (i = 1; i <= fieldCount; i += 1) {
         talent = libHRGE_GetAffixAddTalents(instance, i);
         libHRGE_AddTalent(libHRGE_player, talent);
-        SetTalentEnabled(talent, false);
     }
     fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserTalentsDisableCount, 1);
     for (i = 1; i <= fieldCount; i += 1) {
@@ -6711,6 +6855,55 @@ void libHRGE_ResolveImmediateTriggers() {
     }
 }
 
+void libHRGE_SendStartDelayedTimer (timer timerToDelay, fixed timerDuration, bool periodic, trigger triggerOnStart, int timerType, fixed delayAmount) {
+    DataTableSetTimer(false, TriggerEventParamName(libHRGE_eventStartDelayedTimer, libHRGE_eventStartDelayedTimerParam1), timerToDelay);
+    DataTableSetFixed(false, TriggerEventParamName(libHRGE_eventStartDelayedTimer, libHRGE_eventStartDelayedTimerParam2), timerDuration);
+    DataTableSetFixed(false, TriggerEventParamName(libHRGE_eventStartDelayedTimer, libHRGE_eventStartDelayedTimerParam3), delayAmount);
+    DataTableSetBool(false, TriggerEventParamName(libHRGE_eventStartDelayedTimer, libHRGE_eventStartDelayedTimerParam4), periodic);
+    DataTableSetInt(false, TriggerEventParamName(libHRGE_eventStartDelayedTimer, libHRGE_eventStartDelayedTimerParam5), timerType);
+    DataTableSetTrigger(false, TriggerEventParamName(libHRGE_eventStartDelayedTimer, libHRGE_eventStartDelayedTimerParam6), triggerOnStart);
+    
+    TriggerSendEvent(libHRGE_eventStartDelayedTimer);
+}
+timer libHRGE_EventDelayedTimer() {
+    return DataTableGetTimer(false, TriggerEventParamName(EventGenericName(), libHRGE_eventStartDelayedTimerParam1));
+}
+fixed libHRGE_EventDelayedTimerDuration() {
+    return DataTableGetFixed(false, TriggerEventParamName(EventGenericName(), libHRGE_eventStartDelayedTimerParam2));
+}
+fixed libHRGE_EventDelayedTimerDelay() {
+    return DataTableGetFixed(false, TriggerEventParamName(EventGenericName(), libHRGE_eventStartDelayedTimerParam3));
+}
+bool libHRGE_EventDelayedTimerPeriodic() {
+    return DataTableGetBool(false, TriggerEventParamName(EventGenericName(), libHRGE_eventStartDelayedTimerParam4));
+}
+int libHRGE_EventDelayedTimerType() {
+    return DataTableGetInt(false, TriggerEventParamName(EventGenericName(), libHRGE_eventStartDelayedTimerParam5));
+}
+trigger libHRGE_EventDelayedTimerTriggerOnStart() {
+    return DataTableGetTrigger(false, TriggerEventParamName(EventGenericName(), libHRGE_eventStartDelayedTimerParam6));
+}
+
+bool libHRGE_StartDelayedTimer_Func(bool testConds, bool runActions) {
+    timer eventTimer = libHRGE_EventDelayedTimer();
+    fixed duration = libHRGE_EventDelayedTimerDuration();
+    fixed delay = libHRGE_EventDelayedTimerDelay();
+    bool periodic = libHRGE_EventDelayedTimerPeriodic();
+    int type = libHRGE_EventDelayedTimerType();
+    trigger triggerOnStart = libHRGE_EventDelayedTimerTriggerOnStart();
+    libHRGE_Wait(delay, c_timeGame);
+    if (triggerOnStart != null) {
+        TriggerExecute(triggerOnStart, true, false);
+    }
+    TimerStart(eventTimer, duration, periodic, type);
+
+    return true;
+}
+void libHRGE_StartDelayedTimer_Init() {
+    libHRGE_StartDelayedTimerTrigger = TriggerCreate("libHRGE_StartDelayedTimer_Func");
+    TriggerAddEventGeneric(libHRGE_StartDelayedTimerTrigger, libHRGE_eventStartDelayedTimer);
+}
+
 void libHRGE_ResolveTriggers(int affix) {
     string instance = libHRGE_GetAffixInstance(affix);
     int affixCount = libHRGE_GetAffixCount(instance);
@@ -6722,11 +6915,15 @@ void libHRGE_ResolveTriggers(int affix) {
     string triggerName;
     string triggerArg1;
     string triggerArg2;
+    string triggerArg3;
+    string triggerArg4;
     fixed timerDuration;
     int triggerExecCount;
     int i;
     int j;
     timer affixTimer;
+    bool periodicTimer;
+    bool startOnCD;
     for (i = 1; i <= fieldCount; i += 1) {
         triggerInstance = libHRGE_GetAffixTriggers(instance, i);
         if (triggerInstance == "" || triggerInstance == null) { continue; }
@@ -6734,6 +6931,8 @@ void libHRGE_ResolveTriggers(int affix) {
         triggerName = StringWord(triggerInstance, 2);
         triggerArg1 = StringWord(triggerInstance, 3);
         triggerArg2 = StringWord(triggerInstance, 4);
+        triggerArg3 = StringWord(triggerInstance, 5);
+        triggerArg4 = StringWord(triggerInstance, 6);
         triggerFunc = TriggerFind(triggerName);
         if (!triggerInit) {
             triggerFunc = libHRGE_GetOrCreateTrigger(triggerName);
@@ -6832,14 +7031,28 @@ void libHRGE_ResolveTriggers(int affix) {
                 if (triggerArg1 != "" && triggerArg1 != null) {
                     timerDuration = StringToFixed(triggerArg1);
                 }
-                if (triggerArg2 != "" && triggerArg2 != null && libHRGE_IntToBoolean(StringToInt(triggerArg2))) {
-                    TimerStart(affixTimer, timerDuration, true, c_timeGame);
+                if (timerDuration == -1) { continue; }
+                if (triggerArg2 != "" && triggerArg2 != null) {
+                    periodicTimer = libHRGE_StringToBoolean(triggerArg2);
+                }
+                if (triggerArg4 != "" && triggerArg4 != null) {
+                    startOnCD = libHRGE_StringToBoolean(triggerArg4);
+                }
+                if (timerDuration == 0) {
+                    TimerStart(affixTimer, 0, false, c_timeGame);
                 } else {
-                    if (timerDuration > 0) {
-                        TimerStart(affixTimer, timerDuration, false, c_timeGame);
-                    } else if (timerDuration != -1) {
-                        TriggerExecute(triggerFunc, true, false);
-                    }
+                    if (triggerArg3 != "" && triggerArg3 != null && libHRGE_StringToBoolean(triggerArg3)) {
+                        if (startOnCD) {
+                            libHRGE_SendStartDelayedTimer(affixTimer, timerDuration, periodicTimer, null, c_timeGame, TimerGetRemaining(libGame_gv_openTheGatesTimer));
+                        } else {
+                            libHRGE_SendStartDelayedTimer(affixTimer, timerDuration, periodicTimer, triggerFunc, c_timeGame, TimerGetRemaining(libGame_gv_openTheGatesTimer));
+                        }
+                    } else {
+                        if (!startOnCD) {
+                            TriggerExecute(triggerFunc, true, false);
+                        }
+                        TimerStart(affixTimer, timerDuration, periodicTimer, c_timeGame);
+                    } 
                 }
             }
         }
@@ -7200,6 +7413,7 @@ void libHRGE_AddDefaultExcludedUnits(structref<libHRGE_Filter> filter) {
     libHRGE_AddExcludedUnitTypeFilter(filter, "MedicMedivacDropship");
     libHRGE_AddExcludedUnitTypeFilter(filter, "DryadWispUnit");
     libHRGE_AddExcludedUnitTypeFilter(filter, "ScoutingDrone");
+    libHRGE_AddExcludedUnitTypeFilter(filter, "LootBannerSconce");
 }
 void libHRGE_InitFilters() {
     // ============================================================

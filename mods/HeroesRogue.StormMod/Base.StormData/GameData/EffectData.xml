@@ -11,6 +11,9 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CEffectDamage id="AnaBioticGrenadeEnemyImpactDamage">
     <SourceButtonFace value="AnaBioticGrenade" />
   </CEffectDamage>
+  <CEffectDamage id="PrecisionStrikeDamage">
+    <SourceButtonFace value="NovaPrecisionStrike" />
+  </CEffectDamage>
   <CEffectDamage id="AffixZaryaParticleGrenadeDamage" parent="StormSpell">
     <SourceButtonFace value="ZaryaParticleGrenade" />
     <Amount value="240" />

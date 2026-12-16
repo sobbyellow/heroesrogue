@@ -28,7 +28,7 @@ Param/Expression/AchievementEarned=Earned the achievement: <c val="FFDE36">~A~ (
 Param/Expression/InfoRun=Round ~A~ (~B~)
 Param/Expression/AffixTalentsPreview=<c val="#TooltipNumbers">Talents:</c>
 Param/Expression/AffixTalentTooltip=<n/><n/><c val="FFDE36">[~A~]:</c> ~B~
-Param/Expression/AffixUnlocksPreview=<c val="#TooltipNumbers">Boons and curses requiring ~A~:</c>
+Param/Expression/AffixUnlocksPreview=<c val="#TooltipNumbers">Boons/curses requiring ~A~:</c>
 Param/Expression/AffixUnlockTooltip=<n/><n/>~A~ 
 
 Achievement/Tooltip/HighestDifficultyNormal=<n/><n/>Highest difficulty: <c val="ffffff">Normal</c>
@@ -412,9 +412,6 @@ Button/Name/Mythic=Mythic
 Button/Tooltip/Normal=No changes.
 Button/Tooltip/Heroic=Enemy Heroes:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_heroicModifier$*100" precision="2" />%</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration per round.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_heroicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/><S val="TooltipSubscript">Damage, Health, Mana, and Regeneration stats scale multiplicatively.</S>
 Button/Tooltip/Mythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="2" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="2" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers">2</c> games afterwards:
-Button/Name/DoNothing=Do Nothing
-Button/SimpleDisplayText/DoNothing=Does nothing.
-Button/Tooltip/DoNothing=Does nothing.
 Button/Tooltip/AffixShowTooltip=<n/><n/><c val="#TooltipNumbers">Hold (<c val="00FFFF">Alt</c>) for more information</c>
 Button/Tooltip/ToggleActiveOn=<c val="dd5588">Active</c> ability: <c val="#TooltipGreen">ON</c><n/>Click to toggle ability.
 Button/Tooltip/ToggleActiveOff=<c val="dd5588">Active</c> ability: <c val="#TooltipRed">OFF</c><n/>Click to toggle ability.
@@ -816,7 +813,7 @@ Affix/SimpleDisplayText/LostVikingsTrilogy=Gain The Sequel!, reduces death timer
 Affix/Tooltip/Append/LostVikingsTrilogy=
 
 Affix/Name/LostVikingsBeyblade=Beyblade
-Affix/Tooltip/LostVikingsBeyblade=<c val="#TooltipNumbers">Cooldown: 30 seconds</c> <n/><n/>Activate to continuously cast Spin to Win! that deals <c val="#TooltipNumbers">50%</c> damage for <c val="#TooltipNumbers">4</c> seconds.
+Affix/Tooltip/LostVikingsBeyblade=<c val="#TooltipNumbers">Cooldown: 40 seconds</c> <n/><n/>Activate to continuously cast Spin to Win! that deals <c val="#TooltipNumbers">50%</c> damage for <c val="#TooltipNumbers">4</c> seconds.
 Affix/SimpleDisplayText/LostVikingsBeyblade=Activate to continuously spin to deal damage.
 Affix/Tooltip/Append/LostVikingsBeyblade=
 Button/Name/LostVikingsSpinToWinBeyblade=Beyblade
@@ -2230,12 +2227,12 @@ Affix/SimpleDisplayText/ZaryaUnyieldingDefender=Gain Unyielding Defender, resets
 Affix/Tooltip/Append/ZaryaUnyieldingDefender=
 
 Affix/Name/ZeratulTwilightFalls=Twilight Falls
-Affix/Tooltip/ZeratulTwilightFalls=Gain <c val="#TooltipNumbers">Twilight Falls</c>.<n/><n/>Might of the Nerazim Abilities no longer deal less damage.
+Affix/Tooltip/ZeratulTwilightFalls=Gain <c val="#TooltipNumbers">Twilight Falls</c>.<n/><n/>Might of the Nerazim Abilities no longer deal reduced damage.
 Affix/SimpleDisplayText/ZeratulTwilightFalls=Gain Twilight Falls, removes damage penalty.
 Affix/Tooltip/Append/ZeratulTwilightFalls=
 
 Affix/Name/MeiSturdyIce=Sturdy Ice
-Affix/Tooltip/MeiSturdyIce=<c val="#TooltipGreen">+100%</c> Cryo-Freeze Shields.<n/><n/>Cryo-Freeze's Shields no longer decays.
+Affix/Tooltip/MeiSturdyIce=<c val="#TooltipGreen">+100%</c> Cryo-Freeze Shields.<n/><n/>Cryo-Freeze's Shields no longer decays while Cryo-Freeze is active.
 Affix/SimpleDisplayText/MeiSturdyIce=Increases Cryo-Freeze's Shields and removes decay.
 Affix/Tooltip/Append/MeiSturdyIce=
 
@@ -2409,18 +2406,23 @@ Affix/Tooltip/YrelHeavySwipe=<c val="#TooltipGreen">+0.25s</c> Righteous Hammer 
 Affix/SimpleDisplayText/YrelHeavySwipe=Increases Righteous Hammer's Stun duration.
 Affix/Tooltip/Append/YrelHeavySwipe=
 
+Affix/Name/YrelWideSwing=Wide Swing
+Affix/Tooltip/YrelWideSwing=<c val="#TooltipGreen">+15%</c> Righteous Hammer Area
+Affix/SimpleDisplayText/YrelWideSwing=Increases Righteous Hammer's area.
+Affix/Tooltip/Append/YrelWideSwing=
+
 Affix/Name/YrelDivineRest=Divine Rest
 Affix/Tooltip/YrelDivineRest=Divine Purpose restores <c val="#TooltipNumbers">25</c> Mana.
 Affix/SimpleDisplayText/YrelDivineRest=Divine Purpose restores Mana.
 Affix/Tooltip/Append/YrelDivineRest=
 
 Affix/Name/YrelHolyFire=Holy Fire
-Affix/Tooltip/YrelHolyFire=Consecration grants <c val="#TooltipNumbers">10</c> Armor to allied Heroes and reduces the Armor of non-Structure enemies by <c val="#TooltipNumbers">10</c> within its area.
+Affix/Tooltip/YrelHolyFire=Consecration grants <c val="#TooltipNumbers">10</c> Armor to allies and reduces the Armor of enemies by <c val="#TooltipNumbers">10</c> within its area.<n/><n/>Does not affect allied or enemy Structures.
 Affix/SimpleDisplayText/YrelHolyFire=Consecration grants Armor to allies, reduces enemy Armor.
 Affix/Tooltip/Append/YrelHolyFire=
 
 Affix/Name/YrelPurposeful=Purposeful
-Affix/Tooltip/YrelPurposeful=Basic Attacks reduce the cooldown of Divine Purpose by <c val="#TooltipNumbers">1</c> second.<n/><n/><c val="#TooltipGreen">+100%</c> Divine Purpose Cooldown Reduction from being Stunned or Silenced while charging skills.
+Affix/Tooltip/YrelPurposeful=Basic Attacks reduce the cooldown of Divine Purpose by <c val="#TooltipNumbers">1.25</c> seconds.<n/><n/><c val="#TooltipGreen">+100%</c> Divine Purpose Cooldown Reduction from being Stunned or Silenced while charging skills.
 Affix/SimpleDisplayText/YrelPurposeful=Basic Attacks reduce the cooldown of Divine Purpose.
 Affix/Tooltip/Append/YrelPurposeful=
 
@@ -2536,7 +2538,7 @@ Affix/SimpleDisplayText/Eternal=Greatly increased stats for enemy Heroes.
 Affix/Tooltip/Append/Eternal=<n/><n/>Current Total: <c val="#TooltipRed">+<d ref="Behavior,EternalBuff,Modification.VitalMaxFractionArray[Life]*100" precision="0"/>%</c> Stats
 
 Affix/Name/Sappers=Sappers
-Affix/Tooltip/Sappers=Enemy leader Minions:<n/><c val="#TooltipRed">+5.5</c> Attack Range while near your Structures.<n/><c val="#TooltipRed">+100%</c> Base Maximum Health<n/><c val="#TooltipRed">+1,800%</c> Damage against Structures.<n/><n/>Enemy leader Minions disable Structures hit for <c val="#TooltipNumbers">3</c> seconds.
+Affix/Tooltip/Sappers=Enemy leader Minions:<n/><c val="#TooltipRed">+5.5</c> Attack Range while near your Structures.<n/><c val="#TooltipRed">+50%</c> Base Maximum Health<n/><c val="#TooltipRed">+2,000%</c> Damage against Structures.<n/><n/>Enemy leader Minions disable Structures hit for <c val="#TooltipNumbers">3</c> seconds.
 Affix/SimpleDisplayText/Sappers=Enemy leader Minions have significantly increased stats and disable Structures.
 Affix/Tooltip/Append/Sappers=
 
@@ -2640,7 +2642,7 @@ Affix/SimpleDisplayText/RaenaKnight=Shrines passively convert to the enemy Team.
 Affix/Tooltip/Append/RaenaKnight=
 
 Affix/Name/Fortifications=Fortifications
-Affix/Tooltip/Fortifications=Several enemy Towers appear around the map. These Towers reveal everything in range.<n/><n/>Additional stacks increases the amount of Towers on the map.
+Affix/Tooltip/Fortifications=Several enemy Towers with appear around the map. These Towers reveal everything in range and have <c val="#TooltipNumbers">50%</c> Base Maximum Health.<n/><n/>Additional stacks increases the amount of Towers on the map.<n/><n/><S val="TooltipSubscript">Extra towers do not provide Experience.</S>
 Affix/SimpleDisplayText/Fortifications=Several enemy Towers appear around the map.
 Affix/Tooltip/Append/Fortifications=<n/><n/>Current Total: <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_FortificationsTotal$" precision="0"/></c> Towers
 
@@ -2848,9 +2850,19 @@ Affix/SimpleDisplayText/VeryBadBargain=Reduces Spell Power and Attack Damage ove
 Affix/Tooltip/Append/VeryBadBargain=<n/><n/>Current Total: <c val="#TooltipRed">-<d ref="-Behavior,VeryBadBargainDebuff,Modification.DamageDealtFraction[Basic]*100" precision="0" />%</c> Spell Power and Attack Damage
 
 Affix/Name/PurificationProtocol=Purification Protocol
-Affix/Tooltip/PurificationProtocol=Purifier Beam is cast on you and will chase you forever.<n/><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
+Affix/Tooltip/PurificationProtocol=Purifier Beam is cast on you and will chase you forever. This beam has <c val="#TooltipNumbers">50%</c> Base Movement Speed and <c val="#TooltipNumbers">200%</c> Base Radius.<n/><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
 Affix/SimpleDisplayText/PurificationProtocol=Purifier Beam is cast on you and will chase you forever.
 Affix/Tooltip/Append/PurificationProtocol=
+
+Affix/Name/Vertigo=Vertigo
+Affix/Tooltip/Vertigo=Your camera randomly changes position every <c val="#TooltipNumbers">30</c> seconds.
+Affix/SimpleDisplayText/Vertigo=Your camera randomly changes position periodically.
+Affix/Tooltip/Append/Vertigo=
+
+Affix/Name/CameraLock=Camera Lock
+Affix/Tooltip/CameraLock=Your camera is permanently locked to your Hero and cannot be moved in any way.
+Affix/SimpleDisplayText/CameraLock=Your camera is permanently locked to your Hero and cannot be moved in any way.
+Affix/Tooltip/Append/CameraLock=
 
 Affix/Name/SkullStockpile=Skull Stockpile
 Affix/Tooltip/SkullStockpile=<c val="#TooltipRed">+15</c> Starting Skulls for the enemy Team.<n/><c val="#TooltipRed">-75%</c> Root Cooldown for enemy Grave Golems.<n/><n/><S val="TooltipSubscript">Starting Skulls apply to every objective phase.</S>
@@ -2925,6 +2937,11 @@ Affix/Tooltip/LesserHearthstone=Hearthstone no longer restores your Health and M
 Affix/SimpleDisplayText/LesserHearthstone=Hearthstone no longer restores your Health and Mana.
 Affix/Tooltip/Append/LesserHearthstone=
 
+Affix/Name/NoHearthstone=No Hearthstone
+Affix/Tooltip/NoHearthstone=You can no longer use Hearthstone.
+Affix/SimpleDisplayText/NoHearthstone=You can no longer use Hearthstone.
+Affix/Tooltip/Append/NoHearthstone=
+
 Affix/Name/ARAM=ARAM
 Affix/Tooltip/ARAM=Hall of Storms no longer restores your Health and Mana.
 Affix/SimpleDisplayText/ARAM=Hall of Storms no longer restores your Health and Mana.
@@ -2961,6 +2978,16 @@ Affix/SimpleDisplayText/VileNests=Toxic Field Slows targets.
 Affix/Tooltip/Append/VileNests=
 
 Affix/Name/VolskayaRapidCapture=Rapid Capture
-Affix/Tooltip/VolskayaRapidCapture=<c val="#TooltipRed">+150%</c> Enemy Capture Point Capture Rate
-Affix/SimpleDisplayText/VolskayaRapidCapture=Increases enemy capture point capture rate.
+Affix/Tooltip/VolskayaRapidCapture=<c val="#TooltipRed">+150%</c> Enemy Triglav Protector Capture Rate
+Affix/SimpleDisplayText/VolskayaRapidCapture=Increases enemy triglav protector capture rate.
 Affix/Tooltip/Append/VolskayaRapidCapture=
+
+Affix/Name/MicroTransactions=Micro Transactions
+Affix/Tooltip/MicroTransactions=Giving any commands to your Hero costs <c val="#TooltipNumbers">1</c> Mana.
+Affix/SimpleDisplayText/MicroTransactions=Commands cost Mana.
+Affix/Tooltip/Append/MicroTransactions=
+
+Affix/Name/OrbitalStrike=Orbital Strike
+Affix/Tooltip/OrbitalStrike=An enemy Precision Strike is cast on a random ally every <c val="#TooltipNumbers">15</c> seconds.<n/><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
+Affix/SimpleDisplayText/OrbitalStrike=Enemy Precision Strike is cast periodically on a random ally.
+Affix/Tooltip/Append/OrbitalStrike=

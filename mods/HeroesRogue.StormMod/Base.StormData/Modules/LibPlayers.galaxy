@@ -1129,7 +1129,7 @@ bool libPLYR_gt_GetCatalogReference_Func (bool testConds, bool runActions) {
     }
     else {
         if (((StringWord(EventChatMessage(false), 3) != null) && (StringToInt(StringWord(EventChatMessage(false), 3)) > 0))) {
-            lv_player = StringToInt(StringWord(EventChatMessage(false), 4));
+            lv_player = StringToInt(StringWord(EventChatMessage(false), 3));
         }
 
         lv_value = StringWord(EventChatMessage(false), 3);

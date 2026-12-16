@@ -558,5 +558,13 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <On Terms="Behavior.AffixSappersBehavior.On" Send="Create" />
     <On Terms="Behavior.AffixSappersBehavior.Off" Target="_Unit" Send="ClearScale 0.500000 AffixSappersScale" />
   </CActorSimple>
+  
+  <CActorUnit id="TownCannonTowerL2">
+    <On Terms="UnitBirth.TownCannonTowerL2Fortifications" Send="Create" />
+  </CActorUnit>
+
+  <CActorUnit id="TownCannonTowerL3">
+    <On Terms="UnitBirth.TownCannonTowerL3Fortifications" Send="Create" />
+  </CActorUnit>
 
 </Catalog>

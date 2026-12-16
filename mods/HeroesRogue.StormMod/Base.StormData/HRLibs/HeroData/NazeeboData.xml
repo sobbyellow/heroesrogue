@@ -2,10 +2,6 @@
 <Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
 
-  <CHero id="WitchDoctor">
-    <TalentTreeArray index="21" Talent="DoNothing7" Tier="3" Column="4" />
-  </CHero>
-
   <CBehaviorBuff id="NazeeboArachnophileControllerBehavior" parent="CarryBehaviorParent">
     <Period value="5" />
     <PeriodicEffect value="NazeeboArachnophileControllerCreatePersistent" />

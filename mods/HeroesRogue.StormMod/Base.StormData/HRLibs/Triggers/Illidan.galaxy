@@ -7,16 +7,6 @@ fixed libHRGE_WheresIllidanMinCooldown = 50;
 fixed libHRGE_WheresIllidanMaxCooldown = 200;
 
 // ============================================================
-// Illidan - Add an empty talent when all level 16 talents are unavailable
-// ============================================================
-bool libHRGE_IllidanTalent16 (bool testConds, bool runActions) {
-    libHRGE_IllidanTalents[6] += 1;
-    if (libHRGE_IllidanTalents[6] == 3) {
-        libHRGE_ShowTalent("DoNothing16", true);
-    }
-    return true;
-}
-// ============================================================
 // Illidan Evasive
 // ============================================================
 bool libHRGE_IllidanEvasiveUnitCreated (bool testConds, bool runActions) {

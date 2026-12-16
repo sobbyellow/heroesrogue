@@ -16817,12 +16817,12 @@ void libGame_gt_ConfineHeroesToBaseUntilCountdownEnds_Init () {
 // Trigger: Confine Other Units To Base Until Countdown Ends
 //--------------------------------------------------------------------------------------------------
 bool libGame_gt_ConfineOtherUnitsToBaseUntilCountdownEnds_Func (bool testConds, bool runActions) {
+    unit eventUnit = EventUnit();
+    string unitType = UnitGetType(eventUnit);
     // Automatic Variable Declarations
     if (testConds) {
-        if (UnitGetType(EventUnit()) == "TownCannonTowerL3" || UnitGetType(EventUnit()) == "TownCannonTowerL2") {
-            return false;
-        }
-        if (UnitGetType(EventUnit()) == "AffixBuddyDrone") {
+        if (unitType == "TownCannonTowerL3" || unitType == "TownCannonTowerL2" || unitType == "AffixBuddyDrone"
+        || unitType == "TownCannonTowerL3Fortifications" || unitType == "TownCannonTowerL2Fortifications") {
             return false;
         }
     }
@@ -16848,11 +16848,8 @@ void libGame_gt_ConfineOtherUnitsToBaseUntilCountdownEnds_Init () {
 //--------------------------------------------------------------------------------------------------
 bool libGame_gt_ConfineCreatedUnitsToBaseUntilCountdownEnds_Func (bool testConds, bool runActions) {
     // Variable Declarations
-    unit lv_createdUnit;
-
-    // Automatic Variable Declarations
-    // Variable Initialization
-    lv_createdUnit = EventUnitCreatedUnit();
+    unit lv_createdUnit = EventUnitCreatedUnit();
+    string unitType = UnitGetType(lv_createdUnit);
 
     // Conditions
     if (testConds) {
@@ -16875,10 +16872,8 @@ bool libGame_gt_ConfineCreatedUnitsToBaseUntilCountdownEnds_Func (bool testConds
         if (!((libNtve_gf_UnitInRegion(lv_createdUnit, libCore_gv_mAPChaosBaseRegion) != true))) {
             return false;
         }
-        if (UnitGetType(lv_createdUnit) == "TownCannonTowerL3" || UnitGetType(lv_createdUnit) == "TownCannonTowerL2") {
-            return false;
-        }
-        if (UnitGetType(lv_createdUnit) == "AffixBuddyDrone") {
+        if (unitType == "TownCannonTowerL3" || unitType == "TownCannonTowerL2" || unitType == "AffixBuddyDrone"
+        || unitType == "TownCannonTowerL3Fortifications" || unitType == "TownCannonTowerL2Fortifications") {
             return false;
         }
     }
@@ -16906,11 +16901,8 @@ void libGame_gt_ConfineCreatedUnitsToBaseUntilCountdownEnds_Init () {
 //--------------------------------------------------------------------------------------------------
 bool libGame_gt_RemoveUnitsCreatedOutsideOfBaseUntilCountdownEnds_Func (bool testConds, bool runActions) {
     // Variable Declarations
-    int lv_ownerofCreatedUnit;
-
-    // Automatic Variable Declarations
-    // Variable Initialization
-    lv_ownerofCreatedUnit = UnitGetOwner(EventUnitCreatedUnit());
+    int lv_ownerofCreatedUnit = UnitGetOwner(EventUnitCreatedUnit());
+    string unitType = UnitGetType(EventUnitCreatedUnit());
 
     // Conditions
     if (testConds) {
@@ -16962,10 +16954,8 @@ bool libGame_gt_RemoveUnitsCreatedOutsideOfBaseUntilCountdownEnds_Func (bool tes
             return false;
         }
 
-        if (UnitGetType(EventUnitCreatedUnit()) == "TownCannonTowerL3" || UnitGetType(EventUnitCreatedUnit()) == "TownCannonTowerL2") {
-            return false;
-        }
-        if (UnitGetType(EventUnitCreatedUnit()) == "AffixBuddyDrone") {
+        if (unitType == "TownCannonTowerL3" || unitType == "TownCannonTowerL2" || unitType == "AffixBuddyDrone"
+        || unitType == "TownCannonTowerL3Fortifications" || unitType == "TownCannonTowerL2Fortifications") {
             return false;
         }
     }

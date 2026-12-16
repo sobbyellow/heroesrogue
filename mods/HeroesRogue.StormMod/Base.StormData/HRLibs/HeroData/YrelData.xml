@@ -755,6 +755,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     </ArmorModification>
   </CBehaviorBuff>
   <CEffectApplyBehavior id="YrelConsecrationArmorApplyBehavior">
+    <ValidatorArray value="NotStructureTarget" />
     <Chance value="0" />
     <Behavior value="YrelConsecrationArmor" />
   </CEffectApplyBehavior>
@@ -901,7 +902,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CEffectModifyUnit id="YrelPurposefulModifyCooldown">
     <Chance value="0" />
     <ImpactUnit Value="Caster" />
-    <Cost Abil="YrelDivinePurpose,Execute" CooldownOperation="Add" CooldownTimeUse="-1" />
+    <Cost Abil="YrelDivinePurpose,Execute" CooldownOperation="Add" CooldownTimeUse="-1.25" />
     <ValidatorArray value="CasterNotBlindedAndTargetNotEvading" />
   </CEffectModifyUnit>
 

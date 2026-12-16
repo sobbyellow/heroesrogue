@@ -79,5 +79,16 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CUnit>
   <CUnit id="SlivanBossSlimeSpitMissile" parent="MISSILE_INVULNERABLE" />
 
+  <CUnit id="TownCannonTowerL2Fortifications" parent="TownCannonTowerL2">
+    <LifeStart value="2425" />
+    <LifeMax value="2425" />
+    <KillXP value="0" />
+  </CUnit>
+  <CUnit id="TownCannonTowerL3Fortifications" parent="TownCannonTowerL3">
+    <LifeStart value="3000" />
+    <LifeMax value="3000" />
+    <KillXP value="0" />
+  </CUnit>
+
 
 </Catalog>
