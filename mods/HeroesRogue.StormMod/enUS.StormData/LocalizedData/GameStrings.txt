@@ -236,6 +236,10 @@ Achievement/Name/Round30=Veteran
 Achievement/Tooltip/Round30=Win Round <c val="#TooltipNumbers">30</c>.
 Achievement/Name/Round40=Elite
 Achievement/Tooltip/Round40=Win Round <c val="#TooltipNumbers">40</c>.
+Achievement/Name/TheUnknown=The Unknown
+Achievement/Tooltip/TheUnknown=Win Round <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_winningRound$" /></c> with <c val="c52020">No Minimap DLC</c>, <c val="c52020">Reckless</c>, <c val="c52020">Camera Zoom</c>, <c val="c52020">Camera Lock</c>, and <c val="c52020">Darkness</c>.
+Achievement/Name/AFK=AFK
+Achievement/Tooltip/AFK=Win a Round without ever leaving the Hall of Storms.
 
 LoadingScreen/Help00=You gain Boons at level 1, 4, 7, and 10, and Curses every enemy talent tier.
 LoadingScreen/Help01=Completing map objectives replaces a future Curse with a Boon, once per game.
@@ -383,6 +387,7 @@ Message/TestCommand/PrintHeroIndex=Player ~A~: ~B~
 Message/TestCommand/Teleport=Teleports the player to a point.<n/>teleport <x> <y>
 Message/TestCommand/Teleported=Teleported player to ~A~.
 Message/TestCommand/Viking=Adding ~A~ to unit ~B~.
+Message/CheatsEnabled=Cheats enabled!
 Message/DebugEnabled=Debug mode enabled!
 Message/MapHandlerRunning=Map manager is <c val="#TooltipGreen">active</c>.
 Message/MapHandlerNotRunning=Map manager is <c val="#TooltipRed">no longer active</c>.
@@ -560,16 +565,14 @@ Affix/SimpleDisplayText/ReinforcedWalls=Increases Structures maximum Health.
 Affix/Tooltip/Append/ReinforcedWalls=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="Behavior,AffixReinforcedWallsBuff,Modification.VitalMaxFractionArray[Life]*100" player="11" precision="0"/>%</c> Maximum Health
 
 Affix/Name/Bloodlust=Bloodlust
-Affix/Tooltip/Bloodlust=<c val="#TooltipGreen">+20%</c> <c val="747A84">(+20% per stack)</c> Attack Speed<n/><c val="#TooltipGreen">+17.5%</c> <c val="747A84">(+17.5% per stack)</c> Movement Speed<n/><c val="#TooltipGreen">+15%</c> <c val="747A84">(+15% per stack)</c> Physical Lifesteal
-Affix/SimpleDisplayText/Bloodlust=Increases Attack Speed, Movement Speed, and Physical Lifesteal. 
-Affix/Tooltip/Append/Bloodlust=<n/><n/>Current Total:<n/><c val="#TooltipGreen">+<d ref="Behavior,AffixBloodlust,Modification.AdditiveAttackSpeedFactor*100" precision="1"/>%</c> Attack Speed<n/><c val="#TooltipGreen">+<d ref="Behavior,AffixBloodlust,Modification.UnifiedMoveSpeedFactor*100" precision="1"/>%</c> Movement Speed<n/><c val="#TooltipGreen">+<d ref="Behavior,AffixBloodlust,Modification.VitalDamageLeechArray[Life].KindArray[Basic]*100" precision="1"/>%</c> Physical Lifesteal
+Affix/Tooltip/Bloodlust=Every <c val="#TooltipNumbers">20</c> seconds, a random allied Hero gains the effects of Bloodlust for <c val="#TooltipNumbers">30</c> seconds, with you more likely to be chosen.
+Affix/SimpleDisplayText/Bloodlust=A random allied Hero gains the effects of Bloodlust periodically.
+Affix/Tooltip/Append/Bloodlust=
 
 Affix/Name/NanoBoost=Nano Boost
-Affix/Tooltip/NanoBoost=<c val="#TooltipGreen">+15%</c> <c val="747A84">(+15% per stack)</c> Spell Power<n/><c val="#TooltipGreen">+75%</c> <c val="747A84">(+75% per stack)</c> Basic Ability Cooldown Recharge Rate<n/><c val="#TooltipGreen">+2</c> <c val="747A84">(+2 per stack)</c> Mana Regeneration
-Affix/Tooltip/NanoBoost/NoMana=<c val="#TooltipGreen">+15%</c> <c val="747A84">(+15% per stack)</c> Spell Power<n/><c val="#TooltipGreen">+75%</c> <c val="747A84">(+75% per stack)</c> Basic Ability Cooldown Recharge Rate
-Affix/Tooltip/NanoBoost/Probius=<c val="#TooltipGreen">+15%</c> <c val="747A84">(+15% per stack)</c> Spell Power<n/><c val="#TooltipGreen">+75%</c> <c val="747A84">(+75% per stack)</c> Basic Ability Cooldown Recharge Rate
-Affix/SimpleDisplayText/NanoBoost=Increases Spell Power and cooldown recharge rate.
-Affix/Tooltip/Append/NanoBoost=<n/><n/>Current Total:<n/><c val="#TooltipGreen">+<d ref="Behavior,AffixNanoBoost,Modification.DamageDealtFraction[Ability]*100" precision="1"/>%</c> Spell Power<n/><c val="#TooltipGreen">+<d ref="$GalaxyVar:libHRGE_NanoBoostCurrentCDRModifier$*100"precision="1"/>%</c> Basic Ability Cooldown Recharge Rate<n/><c val="#TooltipGreen">+<d ref="Behavior,AffixNanoBoostMana,Modification.VitalRegenArray[Energy]" precision="1"/></c> Mana Regeneration
+Affix/Tooltip/NanoBoost=Every <c val="#TooltipNumbers">20</c> seconds, a random allied Hero gains the effects of Nano Boost for <c val="#TooltipNumbers">30</c> seconds, with you more likely to be chosen.
+Affix/SimpleDisplayText/NanoBoost=A random allied Hero gains the effects of Nano Boost periodically.
+Affix/Tooltip/Append/NanoBoost=
 
 Affix/Name/BlessingoftheDragons=Blessing of the Dragons
 Affix/Tooltip/BlessingoftheDragons=AI Teammates:<n/><c val="#TooltipGreen">+500</c> <c val="747A84">(+500 per stack)</c> Maximum Health<n/><c val="#TooltipGreen">+20%</c> <c val="747A84">(+20% per stack)</c> Movement Speed<n/><c val="#TooltipGreen">+35%</c> <c val="747A84">(+35% per stack)</c> Basic Ability Cooldown Recharge Rate
@@ -841,7 +844,7 @@ Affix/SimpleDisplayText/ConvenientPortals=Creates a permanent Portal between lan
 Affix/Tooltip/Append/ConvenientPortals=
 
 Affix/Name/GlobeHuffer=Globe Huffer
-Affix/Tooltip/GlobeHuffer=Spawns a Regeneration Globe near a random allied Hero every <c val="#TooltipNumbers">12</c> <c val="747A84">(-4s per stack)</c> seconds, with you twice as likely to be chosen.<n/><n/><c val="#AbilityPassive">Passive: </c>Blue Regeneration Globes take <c val="#TooltipNumbers">100%</c> longer to turn Neutral.
+Affix/Tooltip/GlobeHuffer=Spawns a Regeneration Globe near a random allied Hero every <c val="#TooltipNumbers">12</c> <c val="747A84">(-4s per stack)</c> seconds, with you more likely to be chosen.<n/><n/><c val="#AbilityPassive">Passive: </c>Blue Regeneration Globes take <c val="#TooltipNumbers">100%</c> longer to turn Neutral.
 Affix/SimpleDisplayText/GlobeHuffer=Passively spawn Regeneration Globes near allies.
 Affix/Tooltip/Append/GlobeHuffer=<n/><n/>Cooldown: <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_GlobeHufferCurrentCooldown$" precision="2"/></c> seconds
 
@@ -2490,6 +2493,15 @@ Affix/Tooltip/Cleanse=<c val="#TooltipNumbers">Cooldown: 60 seconds</c> <c val="
 Affix/SimpleDisplayText/Cleanse=<c val="dd5588">Active:</c> Activate to make an ally Unstoppable.
 Affix/Tooltip/Append/Cleanse=<n/><n/>Cooldown: <c val="#TooltipNumbers"><d ref="Abil,TalentCleanse,Cost[0].Cooldown.TimeUse" precision="2"/></c> seconds<n/>Unstoppable Duration: <c val="#TooltipNumbers"><d ref="Behavior,TalentCleanseBuff,Duration" precision="2"/></c> seconds
 
+Affix/Name/CallinReinforcements=Call in Reinforcements
+Affix/Tooltip/CallinReinforcements=<c val="#TooltipNumbers">Cooldown: 120 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to call in <c val="#TooltipNumbers">3</c> Goliaths and <c val="#TooltipNumbers">2</c> Hellbats to fight for you.
+Affix/SimpleDisplayText/CallinReinforcements=<c val="dd5588">Active:</c> Activate to call in a wave of Goliaths and Hellbats.
+Affix/Tooltip/Append/CallinReinforcements=
+Button/Name/CallinReinforcements=Call in Reinforcements
+Button/SimpleDisplayText/CallinReinforcements=Call in a wave of Goliaths and Hellbats.
+Button/Tooltip/CallinReinforcements=Activate to call in <c val="#TooltipNumbers">3</c> Goliaths and <c val="#TooltipNumbers">2</c> Hellbats to fight for you.
+
+
 Affix/Name/MoreOptions=More Options
 Affix/Tooltip/MoreOptions=<c val="#TooltipGreen">+1</c> Option when selecting Boons or Curses.<n/><c val="#TooltipGreen">+2</c> Boon and Curse Rerolls.
 Affix/SimpleDisplayText/MoreOptions=Increased options when selecting Boons or Curses.
@@ -2504,8 +2516,6 @@ Affix/Name/RarityBoost=Rare Booster
 Affix/Tooltip/RarityBoost=Quadruples the chance to roll <c val="0070dd">Rare Boons</c>, <c val="a335ee">Epic Boons</c>, and <c val="ff8000">Legendary Boons</c>.<n/><n/>Also affects the chance to upgrade rarity on rerolls and bans.
 Affix/SimpleDisplayText/RarityBoost=Greatly increases the chances for higher rarity Boons.
 Affix/Tooltip/Append/RarityBoost=
-
-
 
 Affix/Name/Sabotage=Sabotage
 Affix/Tooltip/Sabotage=Allied Structures:<n/><c val="#TooltipRed">-50%</c> Starting Health<n/><c val="#TooltipRed">-10</c> Armor
@@ -2855,7 +2865,7 @@ Affix/SimpleDisplayText/PurificationProtocol=Purifier Beam is cast on you and wi
 Affix/Tooltip/Append/PurificationProtocol=
 
 Affix/Name/Vertigo=Vertigo
-Affix/Tooltip/Vertigo=Your camera randomly changes position every <c val="#TooltipNumbers">30</c> seconds.
+Affix/Tooltip/Vertigo=Your camera randomly changes position every <c val="#TooltipNumbers">45</c> seconds.<n/><n/>Disables Camera Lock <k val="CameraFollow" /> and Camera Center <k val="CameraCenter" /> hotkeys.
 Affix/SimpleDisplayText/Vertigo=Your camera randomly changes position periodically.
 Affix/Tooltip/Append/Vertigo=
 
@@ -2991,3 +3001,8 @@ Affix/Name/OrbitalStrike=Orbital Strike
 Affix/Tooltip/OrbitalStrike=An enemy Precision Strike is cast on a random ally every <c val="#TooltipNumbers">15</c> seconds.<n/><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
 Affix/SimpleDisplayText/OrbitalStrike=Enemy Precision Strike is cast periodically on a random ally.
 Affix/Tooltip/Append/OrbitalStrike=
+
+Affix/Name/Darkness=Darkness
+Affix/Tooltip/Darkness=Everything outside of your or your team's vision range becomes pitch black.
+Affix/SimpleDisplayText/Darkness=Everything outside of your or your team's vision range becomes pitch black.
+Affix/Tooltip/Append/Darkness=

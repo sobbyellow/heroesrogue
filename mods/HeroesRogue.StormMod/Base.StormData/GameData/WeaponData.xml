@@ -42,5 +42,28 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Effect value="SlivanBossWeaponSet"/>
     <Arc value="14.9963"/>
   </CWeaponLegacy>
+  
+  <CWeaponLegacy id="CallinReinforcementsGoliathWeapon">
+    <Icon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel0.dds" />
+    <TargetFilters value="Visible;Neutral,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
+    <Arc value="29.9926" />
+    <Period value="0.25" />
+    <DisplayEffect value="CallinReinforcementsGoliathWeaponDamage" />
+    <Effect value="CallinReinforcementsGoliathWeaponDamage" />
+    <AcquireFilters value="-;Creep,NoMinionAggro,Structure,Heroic" />
+    <MinScanRange value="14" />
+    <Range value="8" />
+  </CWeaponLegacy>
+
+  <CWeaponLegacy id="CallinReinforcementsHellbatWeapon">
+    <Icon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel0.dds" />
+    <DisplayEffect value="CallinReinforcementsHellbatWeaponDamage" />
+    <TargetFilters value="Visible;Neutral,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
+    <Range value="1" />
+    <Period value="1.9" />
+    <Effect value="CallinReinforcementsHellbatWeaponLaunchSet" />
+    <AcquireFilters value="-;Creep,NoMinionAggro,Structure,Heroic" />
+    <MinScanRange value="12" />
+  </CWeaponLegacy>
 
 </Catalog>

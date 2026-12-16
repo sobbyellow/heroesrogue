@@ -90,5 +90,63 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <KillXP value="0" />
   </CUnit>
 
+  <CUnit id="CallinReinforcementsGoliath" parent="StormSummonActive">
+    <AbilArray Link="stop" />
+    <AbilArray Link="AttackAlly" />
+    <AbilArray Link="move" />
+    <CardLayouts>
+      <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Slot="Stop" />
+      <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Slot="Stop" />
+      <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Slot="Hold" />
+      <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="AttackAlly,Execute" Slot="Cancel" />
+      <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Slot="Hearth" />
+    </CardLayouts>
+    <TacticalAIFilters value="-;Player,Ally,Neutral,NoMinionAggro" />
+    <AIThinkTree value="AI/MinionMap.aitree" />
+    <FlagArray index="CreateAITreeOnSpawn" value="1" />
+    <AIBaseThreat value="0.4" />
+    <LifeStart value="2200" />
+    <LifeMax value="2200" />
+    <Speed value="3.75" />
+    <LateralAcceleration value="115.1875" />
+    <StationaryTurningRate value="999.8437" />
+    <TurningRate value="999.8437" />
+    <Sight value="9" />
+    <BehaviorArray Link="KnightGetHitVOXDamageResponse" />
+    <BehaviorArray Link="ReinforcementsGoliathAttackMonitorBehavior" />
+    <WeaponArray Link="CallinReinforcementsGoliathWeapon" />
+    <Radius value="0.75" />
+    <SeparationRadius value="0.65" />
+    <InnerRadius value="0.75" />
+    <AcquireLeashRadius value="1" />
+    <AcquireLeashResetRadius value="1" />
+    <BehaviorArray Link="HeroicSummon" />
+  </CUnit>
+
+  <CUnit id="CallinReinforcementsHellbat" parent="StormSummonActive">
+    <AbilArray Link="stop" />
+    <AbilArray Link="AttackAlly" />
+    <AbilArray Link="move" />
+    <CardLayouts>
+      <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Slot="Stop" />
+      <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Slot="Stop" />
+      <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Slot="Hold" />
+      <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="AttackAlly,Execute" Slot="Cancel" />
+      <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Slot="Hearth" />
+    </CardLayouts>
+    <TacticalAIFilters value="-;Player,Ally,Neutral,NoMinionAggro" />
+    <AIThinkTree value="AI/MinionMap.aitree" />
+    <FlagArray index="CreateAITreeOnSpawn" value="1" />
+    <LifeStart value="3760" />
+    <LifeMax value="3760" />
+    <BehaviorArray Link="KnightGetHitVOXDamageResponse" />
+    <WeaponArray Link="CallinReinforcementsHellbatWeapon" />
+    <Radius value="0.75" />
+    <SeparationRadius value="0.75" />
+    <InnerRadius value="0.625" />
+    <ArmorLink value="HellbatArmor" />
+    <BehaviorArray Link="HeroicSummon" />
+  </CUnit>
+
 
 </Catalog>

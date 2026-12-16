@@ -24,7 +24,7 @@ const int libHRGE_maxMapSelection = 3;
 const int libHRGE_maxAffixTypes = 2;
 const int libHRGE_maxOptionDialogs = 20;
 const int libHRGE_maxSkinsDialogs = 9;
-const int libHRGE_maxAchievements = libHRGE_maxHeroes + 9;
+const int libHRGE_maxAchievements = libHRGE_maxHeroes + 11;
 const int libHRGE_maxGeneralBehaviors = 1000;
 const int libHRGE_maxScalingTriggers = 1000;
 const int libHRGE_maxMaps = 13;
@@ -37,6 +37,8 @@ const int libHRGE_skinsRandomIndex = 1;
 
 const int libHRGE_maxTimeForMapManager = 60;
 const fixed libHRGE_mapManagerUpdateInterval = 2;
+
+const int libHRGE_achievementsMaxAffixes = 10;
 
 // ============================================================
 // Rarity IDs
@@ -497,13 +499,15 @@ const int libHRGE_achievementsResetLabelOffsetY = -60;
 // Achievement IDs
 // ============================================================
 
-const int libHRGE_achievementTypeWinOnHero      = 1;
-const int libHRGE_achievementTypeWinNoDeaths    = 2;
-const int libHRGE_achievementTypeWinNoObjLost   = 3;
-const int libHRGE_achievementTypeWinNoRerolls   = 4;
-const int libHRGE_achievementTypeWinNoBans      = 5;
-const int libHRGE_achievementTypeWinTimer       = 6;
-const int libHRGE_achievementTypeWinRound       = 7;
+const int libHRGE_achievementTypeCustom         = 1;
+const int libHRGE_achievementTypeWinOnHero      = 2;
+const int libHRGE_achievementTypeWinNoDeaths    = 3;
+const int libHRGE_achievementTypeWinNoObjLost   = 4;
+const int libHRGE_achievementTypeWinNoRerolls   = 5;
+const int libHRGE_achievementTypeWinNoBans      = 6;
+const int libHRGE_achievementTypeWinTimer       = 7;
+const int libHRGE_achievementTypeWinRound       = 8;
+const int libHRGE_achievementTypeWinWithAffixes = 9;
 
 // ============================================================
 // Textures
@@ -870,6 +874,11 @@ struct libHRGE_Achievement {
     int time;
     int timeRequired;
     int roundRequired;
+    int[libHRGE_achievementsMaxAffixes + 1] affixesRequired;
+    int affixesRequiredIndex;
+    trigger evaluateTrigger;
+    trigger runTrigger;
+    bool showRoundAndTimeNumber;
 };
 
 struct libHRGE_Map {
@@ -1377,6 +1386,9 @@ bool libHRGE_CampIsBoss(int unitType);
 bool libHRGE_UnitMatchesType(unit unitVar, structref<libHRGE_Filter> filter);
 bool libHRGE_UnitMatchesFilter(unit unitVar, structref<libHRGE_Filter> filter); // Check whether a unit matches the given filter.
 unitgroup libHRGE_UnitGroupFilter(structref<libHRGE_Filter> filter); // Returns a unit group matching the filters.
+bool libHRGE_UnitGroupHasBehavior(unitgroup unitGroup, string behavior); // Check if any unit in the unit group has the behavior.
+void libHRGE_UnitGroupAddBehavior(unitgroup unitGroup, unit caster, string behavior, int stacks); // Adds behavior to all units in a unit group.
+void libHRGE_UnitGroupCreateEffectUnit(unitgroup unitGroup, unit caster, string effect); // Creates an effect to all units in a unit group.
 void libHRGE_AddUnitBehaviorFilter(unit unitVar, string behavior, int stacks, structref<libHRGE_Filter> filter); // Add a behavior to a unit if it matches the filter.
 void libHRGE_UpdateUnitBehaviorFilter(unit unitVar, string behavior, int stacks, structref<libHRGE_Filter> filter); // Add a behavior to a unit if it matches the filter, and removes it if it doesn't.
 void libHRGE_SetUnitPropertyFilter(unit unitVar, int inProp, fixed value, structref<libHRGE_Filter> filter);
@@ -1402,11 +1414,13 @@ void libHRGE_AddUnitTokenCount(unit unitToAdd, string tokenBehavior, fixed value
 bool libHRGE_PlayerHasBehavior (int player, string behavior);
 int libHRGE_PlayerBehaviorCount (int player, string behavior);
 void libHRGE_UnitCreateEffectUnit (int player, string effect);
-unit libHRGE_GetPlayerUnitWithBehavior(int player, string behavior);
-unit libHRGE_GetPlayerHeroUnit (int player);
-string libHRGE_GetPlayerHero (int player);
+unit libHRGE_PlayerGetUnitWithBehavior(int player, string behavior);
+unit libHRGE_PlayerGetHeroUnit (int player);
+string libHRGE_PlayerGetHero (int player);
 bool libHRGE_PlayerIsHumanOrChoGallPair(int player); // Check whether player is human player OR player is Cho'Gall while either Cho or Gall is human player
 bool libHRGE_PlayerIsChoGallPair(int player);
+unitgroup libHRGE_PlayerGetRandomUnitGroup(bool includeTeamOrder, bool includeTeamChaos); // Return a random hero unit group
+unitgroup libHRGE_PlayerGetRandomUnitGroupFavorHumanPlayer(bool includeTeamOrder, bool includeTeamChaos, int maxRolls);
 void libHRGE_SetLevelScalingAndValue(string reference, int player, fixed scaling, fixed value); // Modify catalog with specified scaling scaling and value
 void libHRGE_SetLevelScaling(string reference, int player, fixed scaling); // Modify catalog with specified scaling scaling
 void libHRGE_SetDefaultLevelScaling(string reference, int player); // Modify catalog with default 4% scaling
@@ -1504,10 +1518,12 @@ void libHRGE_GrantAchievement(int achievement);
 bool libHRGE_AchievementHasRoundAndTimeNumber(int achievement);
 void libHRGE_UpdateAchievementRoundNumber(int achievement);
 void libHRGE_UpdateAchievementTime(int achievement);
+bool libHRGE_AchievementPlayerHasAllRequiredAffixes(int achievement);
 void libHRGE_EvaluateAchievement(int achievement);
 void libHRGE_EvaluateAllAchievements();
 int libHRGE_LastRegisteredAchievement();
 int libHRGE_RegisterAchievement(string name, int achievementType, string icon);
+void libHRGE_AchievementAddAffixRequired(int achievement, int affixRequired);
 void libHRGE_InitAchievements();
 string libHRGE_GetAffixInstance(int affix);
 int libHRGE_GetAffixIndex(string instance);
@@ -1571,7 +1587,10 @@ bool libHRGE_AffixExcludesChoGall(string instance);
 void libHRGE_SetAffixChoGallExcluded(string instance, bool excluded);
 string libHRGE_GetAffixTriggers(string instance, int index);
 timer libHRGE_GetCurrentAffixTimer();
+trigger libHRGE_GetAffixPrimaryTimerTrigger(string instance);
 timer libHRGE_GetAffixPrimaryTimer(string instance);
+fixed libHRGE_GetAffixPrimaryTimerDuration(string instance);
+bool libHRGE_GetAffixPrimaryTimerPeriodic(string instance);
 bool libHRGE_AffixCooldownReady(string instance);
 bool libHRGE_AffixIsQuest(string instance);
 bool libHRGE_AffixIsActiveAbility(string instance);

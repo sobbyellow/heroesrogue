@@ -2,50 +2,54 @@
 <Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
 
-<CButton id="AffixBuddyHeal" parent="StormButtonParent">
-  <Icon value="Assets\Textures\storm_ui_icon_talent_scoutingdrone.dds" />
-</CButton>
-<CButton id="AffixKillContractQuestToken" parent="StormButtonParent">
-  <Icon value="Assets\Textures\affix_icon_kill_contract.dds" />
-</CButton>
-<CButton id="AffixDestructionToken" parent="StormButtonParent">
-  <Icon value="Assets\Textures\affix_icon_structure_quest.dds" />
-</CButton>
-<CButton id="AffixPacifismToken" parent="StormButtonParent">
-  <Icon value="Assets\Textures\affix_icon_pacifism.dds"/>
-</CButton>
+  <CButton id="AffixBuddyHeal" parent="StormButtonParent">
+    <Icon value="Assets\Textures\storm_ui_icon_talent_scoutingdrone.dds" />
+  </CButton>
+  <CButton id="AffixKillContractQuestToken" parent="StormButtonParent">
+    <Icon value="Assets\Textures\affix_icon_kill_contract.dds" />
+  </CButton>
+  <CButton id="AffixDestructionToken" parent="StormButtonParent">
+    <Icon value="Assets\Textures\affix_icon_structure_quest.dds" />
+  </CButton>
+  <CButton id="AffixPacifismToken" parent="StormButtonParent">
+    <Icon value="Assets\Textures\affix_icon_pacifism.dds"/>
+  </CButton>
 
-<CButton id="AffixGladiatorsMedallion" parent="StormButtonParent">
-  <Icon value="Assets\Textures\storm_ui_icon_trinket_medallion.dds" />
-</CButton>
+  <CButton id="AffixGladiatorsMedallion" parent="StormButtonParent">
+    <Icon value="Assets\Textures\storm_ui_icon_trinket_medallion.dds" />
+  </CButton>
 
-<CButton id="AffixFirstAidBehavior" parent="StormButtonParent">
-  <Icon value="Assets\Textures\affix_icon_first_aid.dds" />
-</CButton>
+  <CButton id="AffixFirstAidBehavior" parent="StormButtonParent">
+    <Icon value="Assets\Textures\affix_icon_first_aid.dds" />
+  </CButton>
 
-<CButton id="SlivanQuest" parent="StormButtonParent">
-  <Icon value="Assets\Textures\affix_icon_slivan.dds" />
-</CButton>
-<CButton id="AfxSlivanInfestedDrop" parent="StormButtonParent">
-  <Icon value="Assets\Textures\storm_ui_icon_zagara_infesteddrop.dds" />
-</CButton>
-<CButton id="AfxSlivanImpale">
+  <CButton id="SlivanQuest" parent="StormButtonParent">
+    <Icon value="Assets\Textures\affix_icon_slivan.dds" />
+  </CButton>
+  <CButton id="AfxSlivanInfestedDrop" parent="StormButtonParent">
+    <Icon value="Assets\Textures\storm_ui_icon_zagara_infesteddrop.dds" />
+  </CButton>
+  <CButton id="AfxSlivanImpale">
     <Icon value="Assets\Textures\storm_ui_icon_anubarak_impale.dds"/>
     <SimpleDisplayText value="Button/SimpleDisplayText/AfxSlivanImpale"/>
-</CButton>
-<CButton id="AfxSlivanBossSlimeSpit" parent="StormButtonParent">
-    <Icon value="Assets\Textures\storm_temp_war3_btncorrosivebreath.dds"/>
-</CButton>
-<CButton id="AfxSlivanBossDrawIn" parent="StormButtonParent">
-    <Icon value="Assets\Textures\storm_ui_icon_kerrigan_primalgrasp.dds"/>
-</CButton>
+  </CButton>
+  <CButton id="AfxSlivanBossSlimeSpit" parent="StormButtonParent">
+      <Icon value="Assets\Textures\storm_temp_war3_btncorrosivebreath.dds"/>
+  </CButton>
+  <CButton id="AfxSlivanBossDrawIn" parent="StormButtonParent">
+      <Icon value="Assets\Textures\storm_ui_icon_kerrigan_primalgrasp.dds"/>
+  </CButton>
 
-<CButton id="AffixWeakPoint" parent="StormButtonParent">
-    <Icon value="Assets\Textures\affix_icon_weak_point.dds"/>
-</CButton>
+  <CButton id="AffixWeakPoint" parent="StormButtonParent">
+      <Icon value="Assets\Textures\affix_icon_weak_point.dds"/>
+  </CButton>
 
   <CButton id="AffixSprint" parent="StormButtonParent">
       <Icon value="Assets\Textures\storm_ui_icon_talent_sprint.dds"/>
+  </CButton>
+
+  <CButton id="CallinReinforcements" parent="StormButtonParent">
+    <Icon value="Assets\Textures\affix_icon_call_in_reinforcements.dds" />
   </CButton>
 
 </Catalog>

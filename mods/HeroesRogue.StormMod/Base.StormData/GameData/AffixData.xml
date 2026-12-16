@@ -1150,90 +1150,60 @@
             </Int>
         </Instances>
         <Instances Id="Bloodlust">
-            <Int Int="2">
-                <Field Id="Max" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_rehgar_bloodlust.dds">
                 <Field Id="Icon" />
             </String>
             <String String="Legendary">
                 <Field Id="Rarity" />
             </String>
-            <String String="1 AffixBloodlust">
-                <Field Id="BehaviorsAdd" />
+            <String String="RehgarBloodlust">
+                <Field Id="TalentsTooltip" />
             </String>
             <Int Int="1">
-                <Field Id="BehaviorsAddCount" />
+                <Field Id="TalentsTooltipCount" />
             </Int>
-            <String String="1 PerStack Set Behavior,AffixBloodlust,Modification.UnifiedMoveSpeedFactor 0.175">
+            <String String="Timer libHRGE_BloodlustTimerElapsed 20 0 1">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+            <String String="11 Flat Set Behavior,RehgarBloodlustBasicAttackBuff,Duration 30">
                 <Field Id="CatalogModification" />
             </String>
-            <String String="1 PerStack Set Behavior,AffixBloodlust,Modification.AdditiveAttackSpeedFactor 0.20">
+            <String String="11 Flat Set Behavior,RehgarBloodlustMovementSpeedBuff,Duration 30">
                 <Field Id="CatalogModification" Index="1" />
             </String>
-            <String String="1 PerStack Set Behavior,AffixBloodlust,Modification.VitalDamageLeechArray[Life].KindArray[Basic] 0.15">
-                <Field Id="CatalogModification" Index="2" />
-            </String>
-            <String String="1 PerStack Set Behavior,AffixBloodlustSpell,Modification.UnifiedMoveSpeedFactor 0.175">
-                <Field Id="CatalogModification" Index="3" />
-            </String>
-            <String String="1 PerStack Set Behavior,AffixBloodlustSpell,Modification.AdditiveAttackSpeedFactor 0.20">
-                <Field Id="CatalogModification" Index="4" />
-            </String>
-            <String String="1 PerStack Set Behavior,AffixBloodlustSpell,Modification.VitalDamageLeechArray[Life].KindArray[Ability] 0.15">
-                <Field Id="CatalogModification" Index="5" />
-            </String>
-            <Int Int="6">
+            <Int Int="2">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
         <Instances Id="NanoBoost">
-            <Int Int="2">
-                <Field Id="Max" />
-            </Int>
             <String String="Assets/Textures/storm_ui_icon_ana_nano_bost.dds">
                 <Field Id="Icon" />
             </String>
             <String String="Legendary">
                 <Field Id="Rarity" />
             </String>
-            <String String="NoMana">
-                <Field Id="HeroTooltip" />
-            </String>
-            <String String="Probius">
-                <Field Id="HeroTooltip" Index="1" />
-            </String>
-            <Int Int="2">
-                <Field Id="HeroTooltipCount" />
-            </Int>
-            <String String="1 AffixNanoBoost">
-                <Field Id="BehaviorsAdd" />
+            <String String="AnaHeroicAbilityNanaBoost">
+                <Field Id="TalentsTooltip" />
             </String>
             <Int Int="1">
-                <Field Id="BehaviorsAddCount" />
+                <Field Id="TalentsTooltipCount" />
             </Int>
-            <String String="UnitBehaviorChange libHRGE_NanoBoostBehaviorChange AffixNanoBoost">
+            <String String="Timer libHRGE_NanoBoostTimerElapsed 20 0 1">
                 <Field Id="Trigger" />
             </String>
-            <String String="AffixAdded libHRGE_NanoBoostAffixAdded">
+            <String String="OncePerGame libHRGE_NanoBoostOncePerGame">
                 <Field Id="Trigger" Index="1" />
             </String>
             <Int Int="2">
                 <Field Id="TriggerCount" />
             </Int>
-            <String String="1 PerStack Set Behavior,AffixNanoBoost,Modification.HealDealtAdditiveMultiplier[Life] 0.15">
+            <String String="11 Flat Set Behavior,AnaNanoBoostBuff,Duration 30">
                 <Field Id="CatalogModification" />
             </String>
-            <String String="1 PerStack Set Behavior,AffixNanoBoost,Modification.HealDealtAdditiveMultiplier[Shields] 0.15">
-                <Field Id="CatalogModification" Index="1" />
-            </String>
-            <String String="1 PerStack Set Behavior,AffixNanoBoost,Modification.DamageDealtFraction[Ability] 0.15">
-                <Field Id="CatalogModification" Index="2" />
-            </String>
-            <String String="1 PerStack Set Behavior,AffixNanoBoostMana,Modification.VitalRegenArray[Energy] 2">
-                <Field Id="CatalogModification" Index="3" />
-            </String>
-            <Int Int="4">
+            <Int Int="1">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -14113,10 +14083,13 @@
             <Int Int="1">
                 <Field Id="AffixesExcludedCount" />
             </Int>
-            <String String="Timer libHRGE_VertigoTimerElapsed 30 1 1 1">
+            <String String="Timer libHRGE_VertigoTimerElapsed 45 1 1 1">
                 <Field Id="Trigger" />
             </String>
-            <Int Int="1">
+            <String String="OncePerGame libHRGE_VertigoOncePerGame">
+                <Field Id="Trigger" Index="1" />
+            </String>
+            <Int Int="2">
                 <Field Id="TriggerCount" />
             </Int>
         </Instances>
@@ -14145,8 +14118,75 @@
             <String String="OncePerGame libHRGE_CameraLockOncePerGame">
                 <Field Id="Trigger" />
             </String>
+            <String String="HeroKilled libHRGE_CameraLockHeroKilled">
+                <Field Id="Trigger" Index="1" />
+            </String>
+            <String String="HeroRespawn libHRGE_CameraLockHeroRespawn">
+                <Field Id="Trigger" Index="2" />
+            </String>
+            <String String="Periodic libHRGE_CameraLockPeriodic 1">
+                <Field Id="Trigger" Index="3" />
+            </String>
+            <Int Int="4">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Darkness">
+            <String String="Assets/Textures/affix_icon_darkness.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Legendary">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <String String="OncePerGame libHRGE_DarknessOncePerGame">
+                <Field Id="Trigger" />
+            </String>
             <Int Int="1">
                 <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="CallinReinforcements">
+            <String String="Assets/Textures/affix_icon_call_in_reinforcements.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Abil/CallinReinforcements">
+                <Field Id="CooldownLink" />
+            </String>
+            <String String="1 CallinReinforcementsBehavior">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 Unit,CallinReinforcementsGoliath,LifeStart 0.01">
+                <Field Id="Scaling" />
+            </String>
+            <String String="1 Unit,CallinReinforcementsGoliath,LifeMax 0.01">
+                <Field Id="Scaling" Index="1" />
+            </String>
+            <String String="1 Unit,CallinReinforcementsHellbat,LifeStart 0.01">
+                <Field Id="Scaling" Index="2" />
+            </String>
+            <String String="1 Unit,CallinReinforcementsHellbat,LifeMax 0.01">
+                <Field Id="Scaling" Index="3" />
+            </String>
+            <String String="1 Effect,CallinReinforcementsGoliathWeaponDamage,Amount 0.01">
+                <Field Id="Scaling" Index="4" />
+            </String>
+            <String String="1 Effect,CallinReinforcementsHellbatWeaponDamage,Amount 0.01">
+                <Field Id="Scaling" Index="5" />
+            </String>
+            <Int Int="6">
+                <Field Id="ScalingCount" />
             </Int>
         </Instances>
     </CUser>

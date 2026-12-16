@@ -12,7 +12,7 @@ bool libHRGE_AlexstraszaDeathBinderScaling (bool testConds, bool runActions) {
     return true;
 }
 bool libHRGE_AlexstraszaQuickTransformationAffixAdded (bool testConds, bool runActions) {
-    unit heroUnit = libHRGE_GetPlayerHeroUnit(libHRGE_player);
+    unit heroUnit = libHRGE_PlayerGetHeroUnit(libHRGE_player);
     if (testConds) {
         if (TimerGetElapsed(libGame_gv_gameTimer) > 130) {
             return false;

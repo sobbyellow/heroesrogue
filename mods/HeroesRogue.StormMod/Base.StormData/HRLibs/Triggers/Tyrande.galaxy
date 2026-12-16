@@ -11,7 +11,7 @@ void libHRGE_TyrandeNightElfBondSpawnMalfurion () {
     if (libHRGE_NightElfBondMalfurion == null || !UnitIsAlive(libHRGE_NightElfBondMalfurion)) {
         libNtve_gf_CreateUnitsAtPoint2(1, "HeroMalfurion", c_unitCreateIgnorePlacement, libHRGE_teamOrder, PointWithOffsetPolar(UnitGetPosition(libGame_gv_players[libHRGE_player].lv_heroUnit), 5, RandomFixed(0, 360)), null);
         libHRGE_NightElfBondMalfurion = UnitLastCreated();
-        libHRGE_NightElfBondTyrande = libHRGE_GetPlayerHeroUnit(libHRGE_player);
+        libHRGE_NightElfBondTyrande = libHRGE_PlayerGetHeroUnit(libHRGE_player);
         libNtve_gf_SendActorMessageToUnit(libHRGE_NightElfBondMalfurion, "Signal Respawn");
         UnitCreateEffectUnit(libGame_gv_players[libHRGE_player].lv_heroUnit, "ApplyNightElfBondMalfurion", libHRGE_NightElfBondMalfurion);
         sharedHealth = (UnitGetPropertyFixed(libHRGE_NightElfBondTyrande, c_unitPropLife, true) + UnitGetPropertyFixed(libHRGE_NightElfBondMalfurion, c_unitPropLife, true) / 2);

@@ -801,4 +801,121 @@
         <DupeMaximumMethod value="Replace"/>
     </CSound>
 
+  <CSound id="Reinforcements_Merc_Goliath_Vox_Move" parent="_FX_NPC_Combat">
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Idle01.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Idle02.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Idle03.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Idle04.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Idle05.wav" FacialGroup="" />
+    <Category value="Alert" />
+    <Chance value="0" />
+    <DupeMuteCount value="2" />
+    <DupeWait value="500,3000" />
+    <Pitch value="-6.000000,-6.000000" />
+    <Volume value="-96.000000,-96.000000" />
+    <VolumeRolloffPoints Distance="6.000000" />
+    <VolumeRolloffPoints Distance="20.000000" Volume="-96.000000" />
+  </CSound>
+  <CSound id="Reinforcements_Merc_Goliath_FS" parent="_FX_NPC_Combat">
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Footstep_1ch_01.wav" Weight="41" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Footstep_1ch_02.wav" Weight="47" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Footstep_1ch_03.wav" Weight="54" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Footstep_1ch_04.wav" Weight="25" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Footstep_1ch_05.wav" Weight="25" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Footstep_1ch_06.wav" Weight="25" FacialGroup="" />
+    <Category value="Alert" />
+    <DupeMuteCount value="4" />
+    <Pitch value="-6.000000,-3.000000" />
+    <PlayDelay value="0,40" />
+    <Volume value="-20.000000,-16.000000" />
+    <VolumeRolloffPoints Distance="7.000000" />
+    <VolumeRolloffPoints Distance="20.000000" Volume="-96.000000" />
+  </CSound>
+  <CSound id="Reinforcements_Merc_Goliath_Vox_Attack" parent="_FX_NPC_Combat">
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Start01.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Start02.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Start03.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Stop01.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Stop02.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Stop03.wav" FacialGroup="" />
+    <Flags index="AllowDuckingInPlayDelay" value="0" />
+    <Chance value="0" />
+    <DupeDestroyCount value="2" />
+    <DupeDestroyCountPerPlayer value="1" />
+    <DupeMuteCount value="2" />
+    <Pitch value="-7.000000,-5.000000" />
+    <SpeakerMix index="Center" value="0.000000" />
+    <SpeakerMix index="BackLeft" value="0.000000" />
+    <SpeakerMix index="BackRight" value="0.000000" />
+    <SpeakerMix index="SideLeft" value="0.000000" />
+    <SpeakerMix index="SideRight" value="0.000000" />
+    <SustainFade index="1" Time="250" />
+    <Volume value="-96.000000,-96.000000" />
+    <VolumeRolloffPoints Distance="7.000000" />
+    <VolumeRolloffPoints Distance="20.000000" Volume="-96.000000" />
+    <DupeWait value="4000,6000" />
+  </CSound>
+  <CSound id="Reinforcements_Merc_Goliath_Death" parent="_FX_NPC_Death">
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Death_1ch_01.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Death_1ch_02.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Death_1ch_03.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Death_1ch_04.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Death_1ch_05.wav" FacialGroup="" />
+    <Category value="Death" />
+    <Pitch value="-1.000000,2.000000" />
+    <VariationMinimum value="8" />
+    <VolumeRolloffPoints Distance="15.000000" />
+    <VolumeRolloffPoints Distance="25.000000" Volume="-96.000000" />
+    <CategoryDuckingLocal value="Explosions" />
+    <CategoryDuckingLocalAlly value="Explosions" />
+    <CategoryDuckingNonLocal value="Explosions" />
+    <PanLevel value="0.900000" />
+  </CSound>
+  <CSound id="Reinforcements_Merc_Goliath_AttackImpact" parent="_FX_Map_Event">
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_01.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_02.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_03.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_04.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_05.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_06.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_07.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_08.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_09.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Impact_FX\Impact_Ranged_Gun_10.wav" FacialGroup="" />
+    <DupeMaximumMethod value="Replace" />
+    <DupeMuteCount value="4" />
+    <Pitch value="2.000000,4.000000" />
+    <Volume value="-32.000000,-28.000000" />
+    <VolumeRolloffPoints Distance="7.000000" />
+    <VolumeRolloffPoints Distance="17.000000" Volume="-96.000000" />
+  </CSound>
+  <CSound id="Reinforcements_Merc_Goliath_AttackLoop" parent="_FX_Map_Event">
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Attack_Launchv2_1ch_01.wav" LoopCount="-1" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Attack_Launchv2_1ch_02.wav" LoopCount="-1" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mercs\SCBraxis\Merc_Goliath_Attack_Launchv2_1ch_03.wav" LoopCount="-1" FacialGroup="" />
+    <DupeMuteCount value="2" />
+    <PanLevel value="0.000000" />
+    <PanLevelNonLocal value="1.000000" />
+    <PlayDelay value="0,10" />
+    <SustainFade index="1" Time="105" />
+    <Volume value="-16.000000,-13.000000" />
+    <VolumeRolloffPoints Distance="10.000000" />
+    <VolumeRolloffPoints Distance="20.000000" Volume="-96.000000" />
+    <Pitch value="0.000000,3.000000" />
+    <Spread value="0.850000" />
+  </CSound>
+  <CSound id="Reinforcements_Merc_Goliath_Vox_Gethit" parent="_FX_NPC_Combat">
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Stop01.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Stop02.wav" FacialGroup="" />
+    <AssetArray File="Assets\Sounds\Mounts\Mount_MechanoSpider_Stop03.wav" FacialGroup="" />
+    <Flags index="Purgable" value="0" />
+    <Category value="Alert" />
+    <Pitch value="-2.000000,-1.000000" />
+    <Volume value="-96.000000,-96.000000" />
+    <VolumeRolloffPoints Distance="8.000000" />
+    <VolumeRolloffPoints Distance="22.000000" Volume="-96.000000" />
+    <Chance value="0" />
+    <DupeMuteCount value="2" />
+  </CSound>
+
 </Catalog>

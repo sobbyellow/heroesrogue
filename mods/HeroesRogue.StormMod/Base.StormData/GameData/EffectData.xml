@@ -1029,6 +1029,9 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
 
   <CEffectApplyBehavior id="AffixSappersApplyBehavior">
     <ValidatorArray value="CasterNotBlindedAndTargetNotEvading" />
+    <ValidatorArray value="IsStructureTarget" />
+    <ValidatorArray value="NotCore" />
+    <ValidatorArray value="TargetNotNoMinionAggroOrIsAndCanBeDisabled" />
     <Behavior value="AffixSappersStructureDisable" />
   </CEffectApplyBehavior>
 
@@ -1164,5 +1167,67 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <WhichUnit Value="Caster" />
     <Behavior value="AffixSprint" />
   </CEffectApplyBehavior>
+
+  <CEffectSet id="CallinReinforcementsSet">
+    <ValidatorArray value="HasVisionOfTarget" />
+    <TargetLocationType value="Point" />
+    <EffectArray value="CallinReinforcementsHellbatCreateUnit" />
+    <EffectArray value="CallinReinforcementsGoliathCreateUnit" />
+    <EffectArray value="DecloakCasterSet" />
+  </CEffectSet>
+
+  <CEffectCreateUnit id="CallinReinforcementsGoliathCreateUnit">
+    <SpawnEffect value="CallinReinforcementsCreateSet" />
+    <SpawnUnit value="CallinReinforcementsGoliath" />
+    <WhichLocation Value="TargetUnitOrPoint" />
+    <SpawnCount value="3" />
+    <SpawnRange value="3" />
+  </CEffectCreateUnit>
+  <CEffectCreateUnit id="CallinReinforcementsHellbatCreateUnit">
+    <SpawnEffect value="CallinReinforcementsCreateSet" />
+    <SpawnUnit value="CallinReinforcementsHellbat" />
+    <WhichLocation Value="TargetUnitOrPoint" />
+    <SpawnCount value="2" />
+    <SpawnRange value="3" />
+  </CEffectCreateUnit>
+
+  <CEffectSet id="CallinReinforcementsCreateSet">
+    <EffectArray value="MakePrecursor" />
+    <EffectArray value="CallinReinforcementsCreatePersistent" />
+  </CEffectSet>
+  <CEffectCreatePersistent id="CallinReinforcementsCreatePersistent">
+    <FinalEffect value="CallinReinforcementsFinalSet" />
+    <WhichLocation Value="TargetUnitOrPoint" />
+    <ExpireDelay value="4" />
+  </CEffectCreatePersistent>
+
+  <CEffectSet id="CallinReinforcementsFinalSet">
+    <EffectArray value="RemovePrecursor" />
+  </CEffectSet>
+
+  <CEffectSet id="CallinReinforcementsHellbatWeaponLaunchSet">
+    <EffectArray value="TerranHellbatWeaponApplyBehavior" />
+    <EffectArray value="CallinReinforcementsHellbatWeaponSearch" />
+  </CEffectSet>
+  <CEffectEnumArea id="CallinReinforcementsHellbatWeaponSearch">
+    <ImpactLocation Value="SourceUnit" />
+    <SearchFilters value="Ground;Self,Player,Ally,Missile,Dead,Hidden,Invulnerable" />
+    <AreaArray Arc="119.9926" Effect="CallinReinforcementsHellbatWeaponImpactSet">
+      <Radius value="2.5" />
+    </AreaArray>
+    <SearchFlags index="ExtendByUnitRadius" value="1" />
+  </CEffectEnumArea>
+  <CEffectSet id="CallinReinforcementsHellbatWeaponImpactSet">
+    <EffectArray value="CallinReinforcementsHellbatWeaponDamage" />
+    <EffectArray value="TerranHellbatWeaponApplyArmorDebuff" />
+  </CEffectSet>
+  <CEffectDamage id="CallinReinforcementsGoliathWeaponDamage" parent="StormWeapon">
+    <Amount value="15" />
+    <ValidatorArray value="CasterIsNotHidden" />
+  </CEffectDamage>
+  <CEffectDamage id="CallinReinforcementsHellbatWeaponDamage" parent="StormWeapon">
+    <Amount value="75" />
+    <Death value="Fire" />
+  </CEffectDamage>
 
 </Catalog>

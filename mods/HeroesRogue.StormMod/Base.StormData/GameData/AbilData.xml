@@ -98,4 +98,16 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <PrepEffect value="DismountDecloakCasterSet" />
   </CAbilEffectInstant>
 
+  <CAbilEffectTarget id="CallinReinforcements">
+    <Effect value="CallinReinforcementsSet" />
+    <Cost>
+      <Cooldown TimeUse="120" />
+    </Cost>
+    <Range value="500" />
+    <Arc value="360" />
+    <CmdButtonArray index="Execute">
+      <Flags index="AllowMinimap" value="1" />
+    </CmdButtonArray>
+  </CAbilEffectTarget>
+
 </Catalog>

@@ -375,6 +375,9 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Compare value="GT" />
     <TokenId value="AffixWeakPointTokenCounter3" />
   </CValidatorUnitCompareTokenCount>
-
+  
+  <CValidatorUnitWeaponFiring id="SourceWeaponFiring">
+    <WhichUnit Value="Source" />
+  </CValidatorUnitWeaponFiring>
 
 </Catalog>

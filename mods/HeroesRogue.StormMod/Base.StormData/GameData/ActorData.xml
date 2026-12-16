@@ -567,4 +567,111 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <On Terms="UnitBirth.TownCannonTowerL3Fortifications" Send="Create" />
   </CActorUnit>
 
+  <CActorModel id="CallinReinforcementsDropModel" parent="ModelAnimationStyleOneShotNoOrphan">
+    <Model value="ItemOrbitalDropDropPod" />
+    <On Terms="Effect.CallinReinforcementsCreatePersistent.Start" Send="Create" />
+    <On Terms="Effect.CallinReinforcementsCreatePersistent.Stop" Send="AnimBracketStop BSD" />
+    <HostSiteOps Ops="ItemCalldownMULEDropSOpShadow" />
+  </CActorModel>
+  <CActorSound id="CallinReinforcementsDrop" parent="SoundOneShot">
+    <On Terms="Effect.CallinReinforcementsCreatePersistent.Start; At Target" Send="Create" />
+    <On Terms="ActorCreation" Send="TimerSet 2.100000 DelayDropPod" />
+    <On Terms="TimerExpired; TimerName DelayDropPod" Send="Create ItemCalldownMULEImpact" />
+    <On Terms="TimerExpired; TimerName DelayDropPod" Send="Destroy" />
+    <Sound value="Talent_CalldownMULE_Drop" />
+  </CActorSound>
+
+  <CActorSound id="ReinforcementsTerranGoliathAttackSoundLoop" parent="SoundContinuous">
+    <Host Subject="::Creator" />
+    <Sound value="Reinforcements_Merc_Goliath_AttackLoop" />
+    <Terms value="Cap 1" />
+  </CActorSound>
+  <CActorSound id="ReinforcementsTerranGoliathGetHitVox" parent="SoundOneShot">
+    <Sound value="Reinforcements_Merc_Goliath_Vox_Gethit" />
+  </CActorSound>
+  <CActorSound id="ReinforcementsTerranGoliathAttackVox" parent="SoundOneShot">
+    <Sound value="Reinforcements_Merc_Goliath_Vox_Attack" />
+  </CActorSound>
+  <CActorSound id="ReinforcementsGoliathReadySound" parent="SoundOneShot" />
+  <CActorUnit id="CallinReinforcementsGoliath" parent="StormMinionStandard" unitName="CallinReinforcementsGoliath">
+    <Aliases value="_SC2Merc" />
+    <On Terms="ActorCreation" Send="Create MercBirthVOChecker" />
+    <On Terms="Behavior.ReinforcementsGoliathAttackMonitorBehavior.On" Send="StatusSet Attacking 1" />
+    <On Terms="Behavior.ReinforcementsGoliathAttackMonitorBehavior.Off" Send="StatusSet Attacking 0" />
+    <On Terms="StatusOn.*.Attacking" Send="Create ReinforcementsTerranGoliathAttackSoundLoop" />
+    <On Terms="StatusOff.*.Attacking" Target="ReinforcementsTerranGoliathAttackSoundLoop" Send="Destroy" />
+    <On Terms="StatusOn.*.Attacking" Send="Create ReinforcementsTerranGoliathAttackVox" />
+    <On Terms="Effect.KnightGetHitVOXDummy.Start; At Caster" Send="Create ReinforcementsTerranGoliathGetHitVox" />
+    <On Terms="AnimDone.*.Complete; AnimName PureBirth" Send="ModelSwap ReinforcementsTerranGoliath" />
+    <On Terms="AnimDone.*.Complete; AnimName PureBirth" Send="AnimBaselineStart" />
+    <On Terms="ActorCreation" Send="AnimPlay PureBirth Birth 0 -1.000000 -1.000000 1.000000 AsTimeScale" />
+    <On Terms="Signal.*.Ready" Send="Create ReinforcementsGoliathReadySound" />
+    <WalkAnimMoveSpeed value="3.6093" />
+    <StandAnimTurnTime value="4" />
+    <DeathArray index="Normal" ModelLink="ReinforcementsTerranGoliathDeath" SoundLink="Reinforcements_Merc_Goliath_Death" VoiceLink="Reinforcements_Merc_Goliath_Vox_Death" />
+    <Macros value="UnloadDropAnim" />
+    <BarWidth value="66" />
+    <BarOffset value="75" />
+    <MinimapIconIsTeamColored value="1" />
+    <MinimapIconScale value="0.900000" />
+    <Model value="ReinforcementsTerranGoliathBirth" />
+    <GroupIcon>
+      <Image value="Assets\Textures\storm_ui_ingame_targetinfopanel_unit_braxis_merc_bruiser_goliath.dds" />
+    </GroupIcon>
+  </CActorUnit>
+  <CActorTurret id="ReinforcementsTerranGoliathTurret">
+    <On Terms="TurretEnable.TerranGoliathTurret" Send="Create" />
+  </CActorTurret>
+  <CActorAction id="ReinforcementsTerranGoliathGroundAttack" parent="GenericAttack" effectAttack="CallinReinforcementsGoliathWeaponDamage">
+    <LaunchAttachQuery Methods="AMFilterWeaponSetA0" />
+    <ImpactMap index="None" Sound="Reinforcements_Merc_Goliath_AttackImpact" />
+  </CActorAction>
+  
+  <CActorAction id="ReinforcementsTerranHellbatAttack" parent="GenericAttackBase" effectAttack="CallinReinforcementsHellbatWeaponImpactSet">
+    <LaunchAttachQuery Methods="AMFilterWeapon00FullMatch" />
+    <LaunchModel value="ReinforcementsTerranHellbatAttackLaunch" />
+    <On Terms="Effect.CallinReinforcementsHellbatWeaponLaunchSet.Start; At Caster" Send="Create" />
+    <On Terms="Effect.CallinReinforcementsHellbatWeaponImpactSet.Start; At Caster; FromEffectTreeDescendant" Send="ActionDamage" />
+    <ImpactMap index="None" Sound="Merc_Hellbat_AttackImpact" />
+    <LaunchAssets Sound="Merc_Hellbat_AttackLaunch" />
+    <LaunchSiteOps Ops="SOpAttachWeapon00" />
+  </CActorAction>
+  <CActorModel id="ReinforcementsTerranHellbatAttackLaunch" parent="ModelAnimationStyleOneShot">
+    <On Terms="ActorCreation" Send="AnimBracketStart BSD Birth {} {} ContentPlayOnce" />
+    <Remove Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentPlayOnce" />
+  </CActorModel>
+  <CActorUnit id="CallinReinforcementsHellbat" parent="StormMinionStandard" unitName="CallinReinforcementsHellbat">
+    <Aliases value="_SC2Merc" />
+    <On Terms="ActorCreation" Send="Create MercBirthVOChecker" />
+    <On Terms="Behavior.TerranHellbatReady.On" Send="AnimBracketStart CoverA Cover,A,Start Cover,A Cover,A,End" />
+    <On Terms="Behavior.TerranHellbatReady.Off" Send="AnimBracketStop CoverA" />
+    <On Terms="WeaponStart.*.AttackStart" Send="AnimPlay CoverB Cover,B PlayForever" />
+    <On Terms="WeaponStop.*.AttackStop" Send="AnimClear CoverB" />
+    <On Terms="UnitMovementUpdate.*.Walk" Send="TimerSet 0.250000 KillBeam" />
+    <On Terms="Abil.attack.ReadyStop" Send="TimerSet 0.250000 KillBeam" />
+    <On Terms="TimerExpired; TimerName KillBeam" Target="HellionAttackBeam" Send="Destroy" />
+    <On Terms="UnitHeightUpdate.*.Land" Send="Create Hellion_Land" />
+    <On Terms="WeaponStart.*.AttackStart; !IsStatus Attacking 1" Send="StatusSet Attacking 1" />
+    <On Terms="UnitMovementUpdate.*.Walk" Send="StatusSet Attacking 0" />
+    <On Terms="Effect.KnightGetHitVOXDummy.Start; At Caster" Send="Create Merc_Hellbat_Vox_Gethit" />
+    <On Terms="AnimDone.*.Complete; AnimName PureBirth" Send="ModelSwap TerranHellbat" />
+    <On Terms="AnimDone.*.Complete; AnimName PureBirth" Send="AnimBaselineStart" />
+    <On Terms="ActorCreation" Send="AnimPlay PureBirth Birth 0 -1.000000 -1.000000 1.000000 AsTimeScale" />
+    <On Terms="Signal.*.Ready" Send="Create HellbatReadySound" />
+    <UnitFlags index="StandAnimBirthVariation" value="0" />
+    <DeathArray index="Normal" ModelLink="TerranHellbatDeath" SoundLink="Merc_Hellbat_Death" VoiceLink="SC2_Merc_Hellbat_Death" />
+    <WalkAnimMoveSpeed value="3.25" />
+    <BarOffset value="50" />
+    <Macros value="UnloadDropAnim" />
+    <Macros value="ReadyAnimationMacro" />
+    <Macros value="ReadyAnimationHellbatMacro" />
+    <MinimapIconIsTeamColored value="1" />
+    <MinimapIconScale value="0.900000" />
+    <Model value="TerranHellbatBirth" />
+    <InfoText value="Actor/InfoText/TerranHellbat" />
+    <GroupIcon>
+      <Image value="Assets\Textures\storm_ui_ingame_targetinfopanel_unit_braxis_merc_bruiser_hellbat.dds" />
+    </GroupIcon>
+  </CActorUnit>
+
 </Catalog>

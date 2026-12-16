@@ -85,6 +85,8 @@ int libHRGE_invasionModifier;
 unit libHRGE_payloadBoosterUnit;
 int libHRGE_microTransactionsCounter;
 
+bool libHRGE_achievementNeverLeftSpawn;
+
 string libHRGE_instanceKillContract = "KillContract";
 string libHRGE_instanceDestruction = "Destruction";
 string libHRGE_instanceBadBargain = "BadBargain";

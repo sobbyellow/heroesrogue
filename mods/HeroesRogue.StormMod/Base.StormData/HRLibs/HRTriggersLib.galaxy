@@ -3,6 +3,45 @@ include "HRLibs/HeroesRogueLib_h"
 include "HRLibs/HRTriggersLib_h"
 
 // ============================================================
+// ACHIEVEMENTS
+// ============================================================
+
+// ============================================================
+// AFK
+// ============================================================
+bool libHRGE_RunAchievementAFK(bool testConds, bool runActions) {
+    unit heroUnit = EventUnit();
+    int player = UnitGetOwner(heroUnit);
+    if (testConds) {
+        if (player != libHRGE_player) {
+            return false;
+        }
+        if (!UnitHasBehavior2(heroUnit, "HallOfStormsProtectionBuff")) {
+            return false;
+        }
+    }
+    TriggerEnable(TriggerGetCurrent(), false);
+    libHRGE_achievementNeverLeftSpawn = true;
+
+    while (UnitHasBehavior2(heroUnit, "HallOfStormsProtectionBuff")) {
+        libHRGE_Wait(1, c_timeGame);
+    }
+    
+    if (!libGame_gv_gameOver) {
+        libHRGE_achievementNeverLeftSpawn = false;
+    }
+    return true;
+}
+bool libHRGE_EvaluateAchievementAFK(bool testConds, bool runActions) {
+    if (libGame_winningTeam == libHRGE_teamOrderIndex && libHRGE_achievementNeverLeftSpawn) {
+        libHRGE_GrantAchievement(libHRGE_GetAchievementId("AFK"));
+    }
+    return true;
+}
+
+// ============================================================
+
+// ============================================================
 // Nano Boost
 // ============================================================
 bool libHRGE_NanoBoostAffixAdded (bool testConds, bool runActions) {
@@ -20,6 +59,51 @@ bool libHRGE_NanoBoostBehaviorChange (bool testConds, bool runActions) {
     }
     return true;
 }
+
+// ============================================================
+// Nano Boost
+// ============================================================
+bool libHRGE_NanoBoostOncePerGame (bool testConds, bool runActions) {
+    TriggerEnable(libHANA_gt_HeroAnaNanoBoostCDR, true);
+    return true;
+}
+bool libHRGE_NanoBoostTimerElapsed (bool testConds, bool runActions) {
+    unitgroup randomHeroGroup;
+    unit randomUnit;
+    
+    while (true) {
+        randomHeroGroup = libHRGE_PlayerGetRandomUnitGroupFavorHumanPlayer(true, false, 3);
+        if (UnitGroupCount(randomHeroGroup, c_unitCountAlive) > 0 && !libHRGE_UnitGroupHasBehavior(randomHeroGroup, "AnaNanoBoostBuff")) {
+            libHRGE_UnitGroupCreateEffectUnit(randomHeroGroup, libGame_gv_teams[libHRGE_teamOrderIndex].lv_core, "AnaNanoBoostImpactSet");
+            TimerStart(libHRGE_GetCurrentAffixTimer(), 20, false, c_timeGame);
+            return true;
+        }
+        libHRGE_Wait(0.0625, c_timeGame);
+    }
+    return true;
+}
+
+
+// ============================================================
+// Bloodlust
+// ============================================================
+bool libHRGE_BloodlustTimerElapsed (bool testConds, bool runActions) {
+    unitgroup randomHeroGroup;
+    unit randomUnit;
+    
+    while (true) {
+        randomHeroGroup = libHRGE_PlayerGetRandomUnitGroupFavorHumanPlayer(true, false, 3);
+        if (UnitGroupCount(randomHeroGroup, c_unitCountAlive) > 0 && !libHRGE_UnitGroupHasBehavior(randomHeroGroup, "RehgarBloodlustMovementSpeedBuff")
+        && !libHRGE_UnitGroupHasBehavior(randomHeroGroup, "RehgarBloodlustBasicAttackBuff")) {
+            libHRGE_UnitGroupCreateEffectUnit(randomHeroGroup, libGame_gv_teams[libHRGE_teamOrderIndex].lv_core, "RehgarBloodlustImpactSet");
+            TimerStart(libHRGE_GetCurrentAffixTimer(), 20, false, c_timeGame);
+            return true;
+        }
+        libHRGE_Wait(0.0625, c_timeGame);
+    }
+    return true;
+}
+
 // ============================================================
 // Blessing of the Dragons
 // ============================================================
@@ -991,7 +1075,7 @@ bool libHRGE_ManyHeroics (bool testConds, bool runActions) {
     int i;
     int level;
     for (i = 6; i <= 10; i += 1) {
-        level = UnitLevel(libHRGE_GetPlayerHeroUnit(i));
+        level = UnitLevel(libHRGE_PlayerGetHeroUnit(i));
         libHRGE_ApplyManyHeroics(i, level);
     }
     return true;
@@ -1483,7 +1567,7 @@ bool libHRGE_GrenadierAffixAdded (bool testConds, bool runActions) {
     unit playerUnit;
     string unitType;
     for (i = 6; i <= amount; i += 1) {
-        playerUnit = libHRGE_GetPlayerHeroUnit(i);
+        playerUnit = libHRGE_PlayerGetHeroUnit(i);
         if (!UnitHasBehavior2(playerUnit, "AffixGrenadierController")) {
             libHRGE_grenadierTotalHeroes += 1;
             unitType = UnitGetType(playerUnit);
@@ -1596,33 +1680,30 @@ bool libHRGE_GlobeHufferAffixAdded (bool testConds, bool runActions) {
 
 bool libHRGE_GlobeHufferTimerElapsed (bool testConds, bool runActions) {
     int unitCount;
-    int random;
     unit unitVar;
     unitgroup heroGroup;
-    timer cooldownTimer = libHRGE_GetCurrentAffixTimer();
 
     while (!libHRGE_GateIsOpen()) {
         libHRGE_Wait(1, c_timeGame);
     }
 
     while (true) {
-        random = RandomInt(1, 6);
-        if (random == 6) { random = 1; }
-        heroGroup = libGame_gv_players[random].lv_heroUnitGroup;
+        heroGroup = libHRGE_PlayerGetRandomUnitGroupFavorHumanPlayer(true, false, 2);
         unitCount = UnitGroupCount(heroGroup, c_unitCountAll);
         for (;; unitCount -= 1) {
             if (unitCount <= 0) { break; }
             unitVar = UnitGroupUnitFromEnd(heroGroup, unitCount);
-            if (UnitHasBehaviorWithCategoryFlag(unitVar, c_behaviorCategoryTimeStop) == true || UnitHasBehavior2(unitVar, "LongboatRaidHideVikings") ||
-                UnitHasBehavior2(unitVar, "HallOfStormsProtectionBuff")) {
+            if (UnitHasBehaviorWithCategoryFlag(unitVar, c_behaviorCategoryTimeStop) == true || UnitHasBehavior2(unitVar, "LongboatRaidHideVikings")
+            || UnitHasBehavior2(unitVar, "HallOfStormsProtectionBuff") || !UnitIsAlive(unitVar) || UnitGetType(unitVar) == "HeroLostVikingsController"
+            || UnitGetType(unitVar) == "HeroDVaMech") {
                 continue;
-            } else if (UnitIsAlive(unitVar) && UnitGetType(unitVar) != "HeroLostVikingsController" && UnitGetType(unitVar) != "HeroDVaMech") {
+            } else {
                 UnitCreate(1, "RegenGlobe", 0, libHRGE_teamOrder, PointWithOffset(UnitGetPosition(unitVar), 2 * (RandomInt(0, 1) * 2) - 1, 2 * (RandomInt(0, 1) * 2) - 1), 0, null);
                 TimerStart(libHRGE_GetCurrentAffixTimer(), libHRGE_GlobeHufferCurrentCooldown, false, c_timeGame);
                 return true;
             }
         }
-        libHRGE_Wait(1, c_timeGame);
+        libHRGE_Wait(0.0625, c_timeGame);
     }
     return true;
 }
@@ -2591,7 +2672,7 @@ void libHRGE_AffixInvasionUpdate(int level) {
 }
 
 bool libHRGE_InvasionAffixAdded (bool testConds, bool runActions) {
-    int level = UnitLevel(libHRGE_GetPlayerHeroUnit(libHRGE_enemy));
+    int level = UnitLevel(libHRGE_PlayerGetHeroUnit(libHRGE_enemy));
     libHRGE_AffixInvasionUpdate(level);
     return true;
 }
@@ -3094,16 +3175,62 @@ bool libHRGE_OrbitalStrikeTimerElapsed (bool testConds, bool runActions) {
 // ============================================================
 // Vertigo
 // ============================================================
+bool libHRGE_VertigoOncePerGame (bool testConds, bool runActions) {
+    PlayerOptionOverride(libHRGE_player, "camerafollow", "0");
+    UISetHotkeyAllowed(PlayerGroupSingle(libHRGE_player), c_hotkeyCameraCenter, false);
+    UISetHotkeyAllowed(PlayerGroupSingle(libHRGE_player), c_hotkeyCameraFollow, false);
+    return true;
+}
 bool libHRGE_VertigoTimerElapsed (bool testConds, bool runActions) {
     CameraPan(libHRGE_player, RegionRandomPoint(RegionEntireMap()), 0, 0, 0, false);
     return true;
 }
-
 // ============================================================
 // Camera Lock
 // ============================================================
 bool libHRGE_CameraLockOncePerGame (bool testConds, bool runActions) {
     CameraForceFollowUnitGroup(libHRGE_player, true);
     CameraLockInput(libHRGE_player, true);
+    UISetHotkeyAllowed(PlayerGroupSingle(libHRGE_player), c_hotkeyCameraFollow, false);
+    return true;
+}
+bool libHRGE_CameraLockPeriodic (bool testConds, bool runActions) {
+    unit heroUnit = libHRGE_PlayerGetHeroUnit(libHRGE_player);
+    if (testConds) {
+        if (!UnitIsAlive(heroUnit)) {
+            return false;
+        }
+    }
+    CameraForceFollowUnitGroup(libHRGE_player, true);
+    CameraPan(libHRGE_player, UnitGetPosition(heroUnit), 0, 0, 0, true);
+    CameraLockInput(libHRGE_player, true);
+    return true;
+}
+bool libHRGE_CameraLockHeroKilled (bool testConds, bool runActions) {
+    int deadPlayer = libGame_gf_HeroKilledPlayer();
+    if (testConds) {
+        if (deadPlayer != libHRGE_player) {
+            return false;
+        }
+    }
+    CameraLockInput(deadPlayer, true);
+    return true;
+}
+bool libHRGE_CameraLockHeroRespawn (bool testConds, bool runActions) {
+    int respawnPlayer = UnitGetOwner(libGame_gf_HeroRespawnUnit());
+    if (testConds) {
+        if (respawnPlayer != libHRGE_player) {
+            return false;
+        }
+    }
+    CameraForceFollowUnitGroup(respawnPlayer, true);
+    CameraLockInput(respawnPlayer, true);
+    return true;
+}
+// ============================================================
+// Darkness
+// ============================================================
+bool libHRGE_DarknessOncePerGame(bool testConds, bool runActions) {
+    VisSetFoWAlpha(1, 99);
     return true;
 }

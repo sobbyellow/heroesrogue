@@ -88,7 +88,7 @@ bool libHRGE_NazeeboZombieHandlerUnitDied (bool testConds, bool runActions) {
     unit deadUnit = EventUnit();
     point npcPosition = UnitGetPosition(deadUnit);
     int random;
-    unit heroUnit = libHRGE_GetPlayerHeroUnit(libHRGE_player);
+    unit heroUnit = libHRGE_PlayerGetHeroUnit(libHRGE_player);
     int killingPlayer = libNtve_gf_KillingPlayer();
     if (testConds) {
         if (libHRGE_NazeeboZombieHandlerAllowFriendlies) {

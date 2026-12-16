@@ -1409,4 +1409,12 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     </Modification>
   </CBehaviorBuff>
 
+  <CBehaviorAbility id="CallinReinforcementsBehavior">
+    <Buttons Face="CallinReinforcements" Type="AbilCmd" AbilCmd="CallinReinforcements,Execute" />
+  </CBehaviorAbility>
+  
+  <CBehaviorBuff id="ReinforcementsGoliathAttackMonitorBehavior">
+    <DisableValidatorArray value="SourceWeaponFiring" />
+  </CBehaviorBuff>
+
 </Catalog>
