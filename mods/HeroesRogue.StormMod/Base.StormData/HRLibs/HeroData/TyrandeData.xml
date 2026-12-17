@@ -242,6 +242,15 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Duration value="4" />
   </CBehaviorBuff>
   
+  <CBehaviorBuff id="NightElfBondMalfurion" parent="CarryBehaviorParent">
+    <PeriodicEffect value="NightElfBondMalfurionOrderSet" />
+    <Period value="0.25" />
+    <Modification>
+      <UnifiedMoveSpeedFactor value="0.3" />
+      <VitalRegenArray index="Energy" value="497" />
+    </Modification>
+  </CBehaviorBuff>
+
   <CEffectApplyBehavior id="ApplyNightElfBondMalfurion">
     <Behavior value="NightElfBondMalfurion" />
   </CEffectApplyBehavior>

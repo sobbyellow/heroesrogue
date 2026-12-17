@@ -1758,6 +1758,44 @@
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
+        <Instances Id="VoidRifts">
+            <String String="Assets/Textures/affix_icon_void_rifts.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Mythic">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <String String="12 Unit,VoidRift,LifeStart 0.04">
+                <Field Id="Scaling" />
+            </String>
+            <String String="12 Unit,VoidRift,LifeMax 0.04">
+                <Field Id="Scaling" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="ScalingCount" />
+            </Int>
+            <String String="Timer libHRGE_VoidRiftsTimerElapsed">
+                <Field Id="Trigger" />
+            </String>
+            <String String="PlayerEffectUsed libHRGE_VoidRiftsPeriodic VoidRiftPeriodicDummy">
+                <Field Id="Trigger" Index="1" />
+            </String>
+            <String String="PlayerEffectUsed libHRGE_VoidRiftsSpawnRandomUnit VoidRiftSpawnRandomUnitDummy">
+                <Field Id="Trigger" Index="2" />
+            </String>
+            <String String="HeroLevelUp libHRGE_VoidRiftsLevelUp">
+                <Field Id="Trigger" Index="3" />
+            </String>
+            <String String="OncePerGame libHRGE_VoidRiftsOncePerGame">
+                <Field Id="Trigger" Index="4" />
+            </String>
+            <Int Int="5">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
         <Instances Id="Possession">
             <Int Int="3">
                 <Field Id="Max" />
@@ -2109,7 +2147,7 @@
             <Int Int="5">
                 <Field Id="Max" />
             </Int>
-            <String String="Assets/Textures/affix_icon_experienced.dds">
+            <String String="Assets/Textures/affix_icon_boost.dds">
                 <Field Id="Icon" />
             </String>
             <String String="Epic">
@@ -3703,7 +3741,7 @@
             </Int>
         </Instances>
         <Instances Id="PassiveAdvantage">
-            <String String="Assets/Textures/affix_icon_passive_advantage.dds">
+            <String String="Assets/Textures/affix_icon_enemy_boost.dds">
                 <Field Id="Icon" />
             </String>
             <String String="Common">
@@ -3711,6 +3749,9 @@
             </String>
             <Int Int="1">
                 <Field Id="Type" />
+            </Int>
+            <Int Int="1">
+                <Field Id="SkipCurses" />
             </Int>
             <String String="AffixAdded libHRGE_PassiveAdvantage">
                 <Field Id="Trigger" />

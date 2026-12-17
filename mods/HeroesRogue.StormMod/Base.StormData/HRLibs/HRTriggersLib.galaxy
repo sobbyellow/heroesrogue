@@ -414,10 +414,10 @@ bool libHRGE_MemoryShortage (bool testConds, bool runActions) {
 // ============================================================
 bool libHRGE_NoFountain (bool testConds, bool runActions) {
     unitgroup unitGroup = UnitGroup(null, libHRGE_teamOrder, RegionEntireMap(), libCore_gv_filtersStructure, 0);
-    int i = UnitGroupCount(unitGroup, c_unitCountAll);
+    int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
     unit unitvar;
-    for (;; i -= 1) {
-        unitvar = UnitGroupUnitFromEnd(unitGroup, i);
+    for (;; groupCount -= 1) {
+        unitvar = UnitGroupUnitFromEnd(unitGroup, groupCount);
         if (unitvar == null) { break; }
         if (UnitGetType(unitvar) == "TownMoonwellL3" || UnitGetType(unitvar) == "TownMoonwellL2" || UnitGetType(unitvar) == "TownMoonwell") {
             UnitKill(unitvar);
@@ -818,7 +818,6 @@ void libHRGE_FortificationsCreateTower(string unitType, point location, fixed ro
         libHRGE_FortificationsSpawned[libHRGE_FortificationsTotal] = true;
         UnitCreate(1, unitType, c_unitCreateIgnorePlacement, libHRGE_teamChaos, location, rotation, null);
         tower = UnitLastCreated();
-        UnitSetPropertyFixed(tower, c_unitPropLifeMax, StringToFixed(CatalogReferenceGet("Unit," + unitType + ",LifeMax", 0)) * 0.5);
         UnitBehaviorAdd(tower, "AffixFortificationsTowerReveal", tower, 1);
         ActorSend(libNtve_gf_MainActorofUnit(tower), "Signal PlayBuild");
     }
@@ -1691,8 +1690,8 @@ bool libHRGE_GlobeHufferTimerElapsed (bool testConds, bool runActions) {
         heroGroup = libHRGE_PlayerGetRandomUnitGroupFavorHumanPlayer(true, false, 2);
         unitCount = UnitGroupCount(heroGroup, c_unitCountAll);
         for (;; unitCount -= 1) {
-            if (unitCount <= 0) { break; }
             unitVar = UnitGroupUnitFromEnd(heroGroup, unitCount);
+            if (unitVar == null) { break; }
             if (UnitHasBehaviorWithCategoryFlag(unitVar, c_behaviorCategoryTimeStop) == true || UnitHasBehavior2(unitVar, "LongboatRaidHideVikings")
             || UnitHasBehavior2(unitVar, "HallOfStormsProtectionBuff") || !UnitIsAlive(unitVar) || UnitGetType(unitVar) == "HeroLostVikingsController"
             || UnitGetType(unitVar) == "HeroDVaMech") {
@@ -1883,8 +1882,8 @@ bool libHRGE_Injury (bool testConds, bool runActions) {
     unit heroUnit;
     int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
     for (;; groupCount -= 1) {
-        if (groupCount <= 0) { break; }
         heroUnit = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (heroUnit == null) { break; }
         if (UnitGetType(heroUnit) == "HeroLostVikingsController") { continue; }
         if (UnitGetType(heroUnit) == "HeroErik" || UnitGetType(heroUnit) == "HeroRexxar" || UnitGetType(heroUnit) == "HeroDVaMech") {
             libHRGE_CatalogFieldValueSetFixed(c_gameCatalogBehavior, "AffixInjuryBehavior2", "Modification.VitalRegenArray[Life]", libHRGE_player, -UnitGetPropertyFixed(heroUnit, c_unitPropLifeRegen, false) * Pow(1.04, UnitLevel(heroUnit)));
@@ -1922,8 +1921,8 @@ bool libHRGE_InjuryLevelUp (bool testConds, bool runActions) {
     unitGroup = libGame_gv_players[libHRGE_player].lv_heroUnitGroup;
     groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
     for (;; groupCount -= 1) {
-        if (groupCount <= 0) { break; }
         heroUnit = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (heroUnit == null) { break; }
         if (UnitGetType(heroUnit) == "HeroLostVikingsController") { continue; }
         if (UnitGetType(heroUnit) == "HeroErik" || UnitGetType(heroUnit) == "HeroRexxar" || UnitGetType(heroUnit) == "HeroDVaMech") {
             libHRGE_CatalogFieldValueSetFixed(c_gameCatalogBehavior, "AffixInjuryBehavior2", "Modification.VitalRegenArray[Life]", libHRGE_player, -UnitGetPropertyFixed(heroUnit, c_unitPropLifeRegen, false) * Pow(1.04, level));
@@ -2048,8 +2047,8 @@ bool libHRGE_BadMannerismPeriodic (bool testConds, bool runActions) {
     nearbyUnits = UnitGroup(null, libHRGE_player, RegionCircle(UnitGetPosition(bmUnit), 12), null, 0);
     nearbyUnitsCount = UnitGroupCount(nearbyUnits, c_unitCountAll);
     for (;; nearbyUnitsCount -= 1) {
-        if (nearbyUnitsCount <= 0) { break; }
         playerUnit = UnitGroupUnitFromEnd(nearbyUnits, nearbyUnitsCount);
+        if (playerUnit == null) { break; }
         if (UnitTypeTestAttribute(UnitGetType(bmUnit), c_unitAttributeHeroic)) {
             random = RandomInt(1, 100);
             if (random <= 66) {
@@ -2085,8 +2084,8 @@ bool libHRGE_SabotageOncePerGame (bool testConds, bool runActions) {
         libHRGE_AddExcludedUnitTypeFilter(libHRGE_filterSabotage, "KingsCore");
     }
     for (;; structureCount -= 1) {
-        if (structureCount <= 0) { break; }
         structure = UnitGroupUnitFromEnd(structures, structureCount);
+        if (structure == null) { break; }
 
         if (libHRGE_UnitMatchesFilter(structure, libHRGE_filterSabotage)) {
             UnitSetPropertyFixed(structure, c_unitPropLife, UnitGetPropertyFixed(structure, c_unitPropLife, true) * 0.5);
@@ -2236,8 +2235,8 @@ void libHRGE_AffixPurificationProtocolCastBeam() {
     
     while (!applied) {
         for (;; groupCount -= 1) {
-            if (groupCount <= 0) { break; }
             heroUnit = UnitGroupUnitFromEnd(heroGroup, groupCount);
+            if (heroUnit == null) { break; }
             if (UnitGetType(heroUnit) == "HeroLostVikingsController") { continue; }
             
             while (!UnitIsAlive(heroUnit) || UnitHasBehavior2(heroUnit, "HallOfStormsProtectionBuff")) {
@@ -2533,7 +2532,7 @@ bool libHRGE_AutoMULEAffixAdded (bool testConds, bool runActions) {
 bool libHRGE_AutoMULETimerElapsed (bool testConds, bool runActions) {
     unitgroup unitGroup;
     unitgroup structures;
-    int i;
+    int groupCount;
     unit unitVar;
 
     while (!libHRGE_GateIsOpen()) {
@@ -2542,10 +2541,10 @@ bool libHRGE_AutoMULETimerElapsed (bool testConds, bool runActions) {
 
     while (true) {
         unitGroup = UnitGroup(null, libHRGE_teamOrder, RegionEntireMap(), libCore_gv_filtersStructure, 0);
-        i = UnitGroupCount(unitGroup, c_unitCountAll);
+        groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
         structures = UnitGroupEmpty();
-        for (;; i -= 1) {
-            unitVar = UnitGroupUnitFromEnd(unitGroup, i);
+        for (;; groupCount -= 1) {
+            unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
             if (unitVar == null) { break; }
             if (UnitGetType(unitVar) == "TownCannonTowerL2" || UnitGetType(unitVar) == "TownCannonTowerL3" || UnitGetType(unitVar) == "TownCannonTowerL2Standalone" || UnitGetType(unitVar) == "TownCannonTowerL3Standalone" || UnitGetType(unitVar) == "TownTownHallL2" || UnitGetType(unitVar) == "TownTownHallL3" || ( UnitGetType(unitVar) == "KingsCore" && libCore_gv_mAPMapStringID != "TowersOfDoom") ) {
                 if (UnitGetPropertyFixed(unitVar, c_unitPropLife, true) < UnitGetPropertyFixed(unitVar, c_unitPropLifeMax, true)) {
@@ -2613,8 +2612,8 @@ bool libHRGE_WeakPointOncePerGame (bool testConds, bool runActions) {
     unit heroUnit;
     int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
     for (;; groupCount -= 1) {
-        if (groupCount <= 0) { break; }
         heroUnit = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (heroUnit == null) { break; }
         if (UnitGetType(heroUnit) == "HeroLostVikingsController") { continue; }
         libHRGE_AddUnitBehavior(heroUnit, "AffixWeakPointTokenCounter" + IntToString(libHRGE_AffixWeakPointGetHeroIndex(heroUnit)), heroUnit, 1, true);
     }
@@ -2742,11 +2741,10 @@ bool libHRGE_UnyieldingDefenseUnitCreated (bool testConds, bool runActions) {
 bool libHRGE_UnyieldingDefenseAffixAdded (bool testConds, bool runActions) {
     unit unitVar;
     unitgroup unitGroup = UnitGroup(null, libHRGE_teamOrder, RegionEntireMap(), libHRGE_filterAlliedStructures.unitFilter, 0);
-    int i = UnitGroupCount(unitGroup, c_unitCountAll);
-    for (;; i -= 1) {
-        if (i <= 0) { break; }
-        unitVar = UnitGroupUnitFromEnd(unitGroup, i);
-        if (unitVar == null) { continue; }
+    int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
+    for (;; groupCount -= 1) {
+        unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (unitVar == null) { break; }
         libHRGE_AddUnyieldingDefense(unitVar);
     }
     return true;
@@ -3232,5 +3230,206 @@ bool libHRGE_CameraLockHeroRespawn (bool testConds, bool runActions) {
 // ============================================================
 bool libHRGE_DarknessOncePerGame(bool testConds, bool runActions) {
     VisSetFoWAlpha(1, 99);
+    return true;
+}
+// ============================================================
+// Void Rifts
+// ============================================================
+bool libHRGE_VoidRiftsValidPoint(point checkPoint) {
+    unitfilter filter = UnitFilter(0, 0, 1 << c_targetFilterMissile, 1 << (c_targetFilterDead - 32) | 1 << (c_targetFilterHallucination - 32) | 1 << (c_targetFilterHidden - 32));
+    unitgroup unitGroup = UnitGroupSearch(null, libHRGE_player, checkPoint, 50, filter, 0);
+    int unitGroupCount = UnitGroupCount(unitGroup, c_unitCountAlive);
+    fixed distance;
+    unit unitVar;
+    string unitType;
+    fixed maxDistanceToEnemyCore = 25;
+    fixed maxDistanceToAlliedCore = 25;
+    fixed maxDistanceToAlliedStructures = 10;
+    fixed maxDistanceToAlliedUnits = 3;
+
+    for (;; unitGroupCount -= 1) {
+        unitVar = UnitGroupUnitFromEnd(unitGroup, unitGroupCount);
+        if (unitVar == null) { break; }
+        unitType = UnitGetType(unitVar);
+        distance = DistanceBetweenPoints(checkPoint, UnitGetPosition(unitVar));
+        if ((unitVar == libGame_gv_teams[libHRGE_teamOrderIndex].lv_core && distance <= maxDistanceToAlliedCore)
+        || (unitVar == libGame_gv_teams[libHRGE_teamChaosIndex].lv_core && distance <= maxDistanceToEnemyCore)
+        || (UnitTypeTestAttribute(unitType, c_unitAttributeStructure) && (UnitTypeTestFlag(unitType, c_unitFlagTownStructureCannonTower)
+        || UnitTypeTestFlag(unitType, c_unitFlagTownStructureTownHall)) && distance <= maxDistanceToAlliedStructures)
+        || ((libHRGE_UnitIsMinion(unitVar) || UnitTypeTestAttribute(unitType, c_unitAttributeHeroic)) && distance <= maxDistanceToAlliedUnits)) {
+            return false;
+        }
+    }
+    return true;
+}
+bool libHRGE_VoidRiftsTimerElapsed(bool testConds, bool runActions) {
+    unit voidRift;
+    point randomPoint;
+    int spawnAmount = FixedToInt(libHRGE_voidRiftsAmount);
+    while (!libHRGE_GateIsOpen()) {
+        Wait(0.0625, c_timeGame);
+    }
+    while (true) {
+        randomPoint = RegionRandomPoint(RegionEntireMap());
+        if (PointPathingPassable(randomPoint) && libHRGE_VoidRiftsValidPoint(randomPoint)) {
+            UnitCreate(1, "VoidRift", c_unitCreateIgnorePlacement, libHRGE_teamChaos, randomPoint, 0, null);
+            voidRift = UnitLastCreated();
+            UnitBehaviorAdd(voidRift, "VoidRiftRevealed", libGame_gv_teams[libHRGE_teamOrderIndex].lv_core, 1);
+            MinimapPing(PlayerGroupSingle(libHRGE_player), randomPoint, 3, Color(100.00, 0.00, 0.00));
+            spawnAmount -= 1;
+            if (spawnAmount <= 0) {
+                libHRGE_voidRiftsAmount += 0.5;
+                TimerStart(libHRGE_GetCurrentAffixTimer(), 180, false, c_timeGame);
+                return true;
+            }
+        }
+        libHRGE_Wait(0.0625, c_timeGame);
+    }
+    return true;
+}
+bool libHRGE_VoidRiftsLevelUp(bool testConds, bool runActions) {
+    int player = libGame_gf_HeroLevelUpPlayer();
+    int level = libGame_gf_HeroLevelUpLevel();
+    fixed modifier;
+    if (testConds) {
+        if (player != libHRGE_enemy) {
+            return false;
+        }
+    }
+    modifier = Pow(1.03, MaxF(0, level)) - 1;
+    CatalogReferenceModify("Behavior,VoidRiftBuff,Modification.DamageDealtFraction[Basic]", libHRGE_teamChaos, FixedToString(modifier, 2), c_upgradeOperationSet);
+    CatalogReferenceModify("Behavior,VoidRiftBuff,Modification.DamageDealtFraction[Ability]", libHRGE_teamChaos, FixedToString(modifier, 2), c_upgradeOperationSet);
+    CatalogReferenceModify("Behavior,VoidRiftBuff,Modification.VitalMaxFractionArray[Life]", libHRGE_teamChaos, FixedToString(modifier, 2), c_upgradeOperationSet);
+    CatalogReferenceModify("Behavior,VoidRiftBuff,Modification.VitalMaxFractionArray[Shields]", libHRGE_teamChaos, FixedToString(modifier, 2), c_upgradeOperationSet);
+    return true;
+}
+bool libHRGE_VoidRiftsPeriodic(bool testConds, bool runActions) {
+    unit caster = EventPlayerEffectUsedUnit(c_effectUnitCaster);
+    fixed radius = 6;
+    fixed minRadius = 1.5;
+    point randomPoint;
+    point casterPoint = UnitGetPosition(caster);
+    fixed distance;
+    int tries = 100;
+    int spawnAmount = 4;
+    for (;; tries -= 1) {
+        randomPoint = RegionRandomPoint(RegionCircle(casterPoint, radius));
+        distance = DistanceBetweenPoints(casterPoint, randomPoint);
+        if (distance <= minRadius) {
+            randomPoint = PointWithOffsetPolar(randomPoint, distance, AngleBetweenPoints(casterPoint, randomPoint));
+        }
+        if (PointPathingPassable(randomPoint)) {
+            UnitCreateEffectPoint(caster, "VoidRiftCreatePersistent", randomPoint);
+            spawnAmount -= 1;
+            if (spawnAmount <= 0) {
+                libHRGE_Wait(RandomFixed(0, 0.5), c_timeGame);
+                return true;
+            }
+        }
+        libHRGE_Wait(0.0625, c_timeGame);
+    }
+
+    return true;
+}
+void libHRGE_VoidRiftsRegisterUnit(string unitType, int weight) {
+    if (libHRGE_voidRiftsIndex >= libHRGE_VoidRiftsMaxRandomUnits) {
+        return;
+    }
+    libHRGE_voidRiftsIndex += 1;
+    libHRGE_voidRiftsUnitTypes[libHRGE_voidRiftsIndex] = unitType;
+    libHRGE_voidRiftsUnitWeights[libHRGE_voidRiftsIndex] = weight;
+}
+bool libHRGE_VoidRiftsOncePerGame(bool testConds, bool runActions) {
+    int i;
+    string hero;
+    libHRGE_VoidRiftsRegisterUnit("RangedMinion", 400);
+    libHRGE_VoidRiftsRegisterUnit("FootmanMinion", 400);
+    libHRGE_VoidRiftsRegisterUnit("WizardMinion", 250);
+    libHRGE_VoidRiftsRegisterUnit("CatapultMinion", 50);
+    libHRGE_VoidRiftsRegisterUnit("AbathurEvolvedMonstrosity", 25);
+    libHRGE_VoidRiftsRegisterUnit("ArthasArmyOfTheDeadGhoul", 100);
+    libHRGE_VoidRiftsRegisterUnit("AzmodanDemonWarrior", 100);
+    libHRGE_VoidRiftsRegisterUnit("AzmodanDemonLieutenant", 100);
+    libHRGE_VoidRiftsRegisterUnit("AzmodanDemonicInvasionDemonGrunt", 100);
+    libHRGE_VoidRiftsRegisterUnit("JainaWaterElemental", 25);
+    libHRGE_VoidRiftsRegisterUnit("KerriganUltralisk", 25);
+    libHRGE_VoidRiftsRegisterUnit("NecromancerRaiseSkeleton", 100);
+    libHRGE_VoidRiftsRegisterUnit("MalfurionEntanglingRootsVengefulRootsTreant", 100);
+    libHRGE_VoidRiftsRegisterUnit("ZagaraHydralisk", 100);
+    libHRGE_VoidRiftsRegisterUnit("ZagaraRoach", 100);
+    libHRGE_VoidRiftsRegisterUnit("ZagaraMutalisk", 100);
+    libHRGE_VoidRiftsRegisterUnit("MercLanerRangedMage", 50);
+    libHRGE_VoidRiftsRegisterUnit("MercLanerSiegeGiant", 50);
+    libHRGE_VoidRiftsRegisterUnit("MercLanerMeleeKnight", 50);
+    libHRGE_VoidRiftsRegisterUnit("JungleGraveGolemLaner", 1);
+    for (i = 1; i <= libCore_gv_dataHeroesNumberOfHeroes; i += 1) {
+        hero = libCore_gf_GetHeroFromIndex(i);
+        if (hero == "Leoric" || hero == "Medivh" || hero == "Tyrael" || hero == "Uther" || hero == "LostVikings" || hero == "Rexxar"
+        || hero == "LiLi" || hero == libCore_gf_GetHeroFromIndex(libGame_gv_players[libHRGE_player].lv_heroIndex)) {
+            continue;
+        }
+        libHRGE_VoidRiftsRegisterUnit(CatalogFieldValueGet(c_gameCatalogHero, hero, "Unit", c_playerAny), 3);
+    }
+    return true;
+}
+bool libHRGE_VoidRiftsSpawnRandomUnit(bool testConds, bool runActions) {
+    unit caster = EventPlayerEffectUsedUnit(c_effectUnitCaster);
+    int player = UnitGetOwner(caster);
+    point targetPoint = EventPlayerEffectUsedPoint(c_effectLocationTargetPoint);
+    unit createdUnit;
+    string unitType = "RangedMinion";
+    int i;
+    int totalWeight;
+    int random;
+
+    for (i = 1; i <= libHRGE_voidRiftsIndex; i += 1) {
+        totalWeight += MaxI(0, libHRGE_voidRiftsUnitWeights[i]);
+    }
+    random = RandomInt(1, totalWeight);
+    for (i = 1; i <= libHRGE_voidRiftsIndex; i += 1){
+        random -= MaxI(0, libHRGE_voidRiftsUnitWeights[i]);
+        if (random <= 0) {
+            unitType = libHRGE_voidRiftsUnitTypes[i];
+            break;
+        }
+    }
+
+    UnitCreate(1, unitType, c_unitCreateIgnorePlacement, player, targetPoint, 0, null);
+    createdUnit = UnitLastCreated();
+    UnitCreateAIThinkTree(createdUnit);
+    if (unitType == "ZagaraHydralisk" || unitType == "ZagaraMutalisk") {
+        UnitBehaviorAdd(createdUnit, "ZagaraHydraliskAbilityController", caster, 1);
+    } else if (unitType == "ZagaraRoach") {
+        UnitBehaviorAdd(createdUnit, "ZagaraRoachAbilityController", caster, 1);
+    } else if (unitType == "MalfurionEntanglingRootsVengefulRootsTreant") {
+        UnitBehaviorAdd(createdUnit, "MalfurionVengefulRootsTreantAbilityController", caster, 1);
+    } else if (unitType == "ArthasArmyOfTheDeadGhoul") {
+        UnitBehaviorAdd(createdUnit, "ArthasArmyOfTheDeadAbilityController", caster, 1);
+    } else if (unitType == "KerriganUltralisk") {
+        UnitBehaviorAdd(createdUnit, "KerriganUltraliskAbilityController", caster, 1);
+    } else if (unitType == "JainaWaterElemental") {
+        UnitBehaviorAdd(createdUnit, "JainaWaterElementalAttackAbilityController", caster, 1);
+    } else if (unitType == "NecromancerRaiseSkeleton") {
+        UnitBehaviorAdd(createdUnit, "NecromancerRaiseSkeletonAbilityController", caster, 1);
+    }
+    if (unitType == "JainaWaterElemental" || unitType == "KerriganUltralisk" || unitType == "AzmodanDemonicInvasionDemonGrunt"
+    || (UnitTypeTestAttribute(unitType, c_unitAttributeHeroic))) {
+        UnitBehaviorAdd(createdUnit, "VoidRiftOrderBehavior", caster, 1);
+    }
+    UnitBehaviorAdd(createdUnit, "VoidRiftHallucination", caster, 1);
+    UnitBehaviorAdd(createdUnit, "Hallucination", caster, 1);
+    UnitBehaviorAdd(createdUnit, "VoidRiftBuff", caster, 1);
+    UnitSetPropertyFixed(createdUnit, c_unitPropLifeRegen, MaxF(0, UnitGetPropertyFixed(createdUnit, c_unitPropLifeRegen, true)));
+    UnitBehaviorRemove(createdUnit, "LocustTimedLife", 1);
+    UnitBehaviorRemove(createdUnit, "ArthasArmyOfTheDeadGhoulTimedLife", 1);
+    UnitBehaviorRemove(createdUnit, "AzmodanDemonLieutenantTimedLife", 1);
+    UnitBehaviorRemove(createdUnit, "AzmodanDemonicInvasionTimedLife", 1);
+    UnitBehaviorRemove(createdUnit, "JainaWaterElementalTimedLife", 1);
+    UnitBehaviorRemove(createdUnit, "MalfurionEntanglingRootsVengefulRootsTreantTimedLife", 1);
+    UnitBehaviorRemove(createdUnit, "ZagaraHydraliskTimedLife", 1);
+    UnitBehaviorRemove(createdUnit, "ZagaraRoachTimedLife", 1);
+    UnitBehaviorRemove(createdUnit, "ZagaraHydraliskTimedLife", 1);
+    libNtve_gf_SendActorMessageToUnit(createdUnit, "SetTintColor {125,50,125 1}");
+
     return true;
 }

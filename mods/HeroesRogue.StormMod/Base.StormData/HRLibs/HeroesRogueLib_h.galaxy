@@ -190,6 +190,7 @@ const int libHRGE_hotkeyAffix5 = c_key5;
 
 const int libHRGE_milestoneRound = 5;
 const int libHRGE_winningRound = 10;
+const int libHRGE_mythicCurseRound = 3;
 
 const int libHRGE_rerollsStart = 3;
 const int libHRGE_rerollsPerGame = 1; 
@@ -212,9 +213,8 @@ const fixed libHRGE_heroicModifierXP = 0.01;
 const string libHRGE_mythicCurse1 = "Sappers";
 const string libHRGE_mythicCurse2 = "ArmoredUp";
 const string libHRGE_mythicCurse3 = "WeakPoint";
-const string libHRGE_mythicCurse4 = "Placeholder";
-const string libHRGE_mythicCurse5 = "Invasion";
-const string libHRGE_mythicCurse6 = "Eternal";
+const string libHRGE_mythicCurse4 = "VoidRifts";
+const string libHRGE_mythicCurse5 = "Eternal";
 
 // ============================================================
 // Dialog Variables
@@ -1229,6 +1229,7 @@ bool libHRGE_TimerFinished(timer checkTimer); // Check if a timer ran and finish
 void libHRGE_PauseTimerIfRunning(timer timerToPause, bool pause);
 string libHRGE_IntToTimeString(int time);
 text libHRGE_IntToTimeText(int time);
+text libHRGE_HeroName(int heroIndex);
 void libHRGE_Pause(bool pause); // Pauses various game systems.
 void libHRGE_PauseUnpause(); // Pauses when not paused or unpauses when paused.
 string libHRGE_GetAffixRarityLabel(int affix);
@@ -1263,7 +1264,7 @@ bool libHRGE_IsGameoverExitDialogVisible();
 bool libHRGE_IsAchievementsDialogVisible();
 bool libHRGE_IntToBoolean(int value);
 bool libHRGE_StringToBoolean(string value);
-unit libHRGE_GetPlayerDVaMech(int player);
+unit libHRGE_PlayerGetDVaMech(int player);
 bool libHRGE_AnyDialogVisible();
 int libHRGE_CreateDialogControlImage(int dialog, string image, int width, int height, int anchor, int offsetX, int offsetY, text tooltip);
 int libHRGE_CreateDialogControlImageWithColor(int dialog, string image, int width, int height, int anchor, int offsetX, int offsetY, text tooltip, color imageColor);
@@ -1480,7 +1481,7 @@ void libHRGE_Enqueue(int choiceCount, int amountToQueue, int rarity, int level, 
 void libHRGE_EnqueueOverride(int override);
 void libHRGE_QueueBoon(int rarity, int amountToQueue, bool rerollDisabled, bool lockRarity); // Queue a boon
 void libHRGE_QueueBoonWithChoiceCount(int choiceCount, int rarity, int amountToQueue, bool rerollDisabled, bool lockRarity); // Queue a boon with specified choice count.
-void libHRGE_QueueMythicCurse(int amountToQueue); // Queue a mythic curse
+void libHRGE_QueueMythicCurse(string mythicCurse); // Queue a mythic curse
 void libHRGE_QueueCurse(int amountToQueue, bool rerollDisabled); // Queue a curse
 bool libHRGE_IsCurseSwappable();
 bool libHRGE_IsCurseSkippable();
@@ -1504,6 +1505,7 @@ void libHRGE_ApplyDifficulty();
 bool libHRGE_IsBoonLevel(int level);
 bool libHRGE_IsCurseLevel(int level);
 void libHRGE_HeroLevelUp_Init ();
+void libHRGE_GameQueueMythicCurse();
 void libHRGE_GameStartQueueBoons();
 void libHRGE_GameStartQueueCurses();
 void libHRGE_HeroSpawned_Init ();

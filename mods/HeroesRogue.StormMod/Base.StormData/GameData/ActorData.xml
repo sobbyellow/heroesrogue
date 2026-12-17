@@ -20,10 +20,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
       <Image value="Assets\Textures\Storm_UI_InGame_TargetInfoPanel_Unit_Generic_ScoutingDrone.dds" />
     </GroupIcon>
   </CActorUnit>
-  <CModel id="AffixBuddyDrone" parent="Unit">
-    <Model value="Assets\Effects\Storm_Effect_Placeholder_DefenseDrone\Storm_Effect_Placeholder_DefenseDrone.m3" />
-    <SelectionRadius value="0.250000" />
-  </CModel>
 
   <CActorBeamSimple id="AffixBuddyHealBeam" parent="BeamSimpleAnimationStyleContinuous">
     <Flags index="VisionTestCenterOnly" value="1" />
@@ -44,36 +40,10 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <On Terms="Effect.AffixBuddyHealCreatePersistent.Stop" Send="Destroy" />
     <Sound value="Medic_HealingBeam_Loop_Buddy" />
   </CActorSound>
-  <CSound id="Medic_HealingBeam_Loop_Buddy" parent="_FX_Hero_Spell_Loop">
-      <LoopCount value="-1"/>
-      <Volume value="-25.000000,-25.000000"/>
-      <AssetArray File="Assets\Sounds\Heroes\Medic_Base\Medic_HealLoop01.wav" FacialGroup=""/>
-      <Category value="User32"/>
-      <CategoryLocal value="User33"/>
-  </CSound>
 
   <CActorMissile id="AffixBuddyDroneMissile" parent="StormMissileWithDeath" unitName="AffixBuddyDroneMissile">
     <On Terms="ActorCreation" Send="Create Tank_Napalm_Missile_Buddy" />
   </CActorMissile>
-  <CSound id="Tank_Napalm_Missile_Buddy" parent="_FX_Hero_Spell_Warning">
-      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile01.wav" FacialGroup=""/>
-      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile02.wav" FacialGroup=""/>
-      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile03.wav" FacialGroup=""/>
-      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile04.wav" FacialGroup=""/>
-      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile05.wav" Volume="-7.000000,-7.000000" FacialGroup=""/>
-      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile06.wav" FacialGroup=""/>
-      <DopplerLevel value="4.000000"/>
-      <FogFadeOut/>
-      <FogFadeOut Time="500" Volume="-96.000000"/>
-      <Pitch value="-2.000000,0.000000"/>
-      <ResourcePriority value="100"/>
-      <Volume value="-13.000000,-13.000000"/>
-      <VolumeRolloffFadeIn Volume="-96.000000"/>
-      <VolumeRolloffFadeIn Time="250"/>
-      <VolumeRolloffFadeOut/>
-      <VolumeRolloffFadeOut Time="500" Volume="-96.000000"/>
-      <VolumeRolloffPoints index="1" Distance="25.000000" Volume="-96.000000"/>
-  </CSound>
   <CActorAction id="AffixBuddyDroneMissileAttack" parent="GenericAttackPointStorm" effectImpact="AffixBuddyDroneImpactSearch" effectLaunch="AffixBuddyDroneLaunchMissile">
     <LaunchAttachQuery Methods="AMFilterWeapon00FullMatch" />
     <LaunchModel value="AffixBuddyDroneMissileLaunchModel" />
@@ -673,5 +643,70 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
       <Image value="Assets\Textures\storm_ui_ingame_targetinfopanel_unit_braxis_merc_bruiser_hellbat.dds" />
     </GroupIcon>
   </CActorUnit>
+  
+  <CActorUnit id="VoidRift" parent="XalatathVoidConvergencePortalBaseActor" unitName="VoidRift">
+    <On Terms="ActorCreation" Send="SetTintColor {255,100,100 1}" />
+    <On Terms="ActorCreation" Send="SetScale 1.25" />
+    <On Terms="ActorCreation" Send="MinimapIcon Assets/Textures/affix_minimap_icon_void_rift.dds" />
+    <On Terms="ActorCreation" Send="MinimapIconScale 0.3" />
+    <Model value="XalatathVoidConvergencePortalUnit" />
+    <GroupIcon>
+      <Image value="Assets\Textures\Storm_UI_InGame_TargetInfoPanel_Unit_Xalatath_VoidConvergencePortal.dds" />
+    </GroupIcon>
+  </CActorUnit>
+  <CActorSound id="XalatathVoidConvergenceBirthSound">
+    <On Terms="UnitBirth.VoidRift" Send="Create" />
+  </CActorSound>
+  <CActorSound id="XalatathVoidConvergenceDeathSound">
+    <On Terms="UnitDeath.VoidRift" Send="Create" />
+  </CActorSound>
+  
+  <CActorModel id="VoidRiftShadowUnit">
+    <On Terms="Effect.VoidRiftCreatePersistent.Start" Send="Create" />
+    <On Terms="ActorCreation" Send="AnimPlay Spell Spell,B" />
+    <On Terms="ActorCreation" Send="Create GallDreadOrbLaunchAttachmentSite" />
+    <On Terms="ActorCreation" Send="SetTintColor {255,100,100 1}" />
+    <On Terms="ActorCreation" Send="SetOpacity 0" />
+    <On Terms="AnimDone.*.Complete" Send="Destroy" />
+    <HostSiteOps Ops="SOpOriginPoint SOpShadow SOpForwardTargetPoint SOp2DRotation" HoldPosition="1" HoldRotation="1" />
+    <Model value="GallBaseShadowUnit" />
+    <ModelFlags index="AllowHitTest" value="0" />
+    <ModelFlags index="AutomateGlobalLoops" value="1" />
+    <Flags index="VisionTestCenterOnly" value="1" />
+    <Scale value="0.25" />
+  </CActorModel>
+  <CActorModel id="VoidRiftImpactWarningSplat01" parent="StormModelAnimationStyleContinuous">
+    <Inherits index="TeamColor" value="1" />
+    <On Terms="Effect.VoidRiftImpactWarningPersistent1.Start" Send="Create" />
+    <On Terms="Effect.VoidRiftImpactWarningPersistent1.Stop; FromEffectTreeDescendant" Send="Destroy" />
+    <On Terms="ActorCreation" Send="Create GallDreadOrbImpactWarningSplatArrow" />
+    <On Terms="ActorCreation" Target="GallDreadOrbImpactWarningSplatArrow" Send="HostSiteOpsSet ::Host {SOp2DRotation SOpForwardOriginPointInverted SOp2DRotation} 1 1" />
+    <On Terms="ActorDestruction" Target="GallDreadOrbImpactWarningSplatArrow" Send="Destroy" />
+    <AcceptedHostedPropTransfers index="BaseModelScale" value="1" />
+    <AcceptedHostedPropTransfers index="TeamColor" value="1" />
+    <Model value="GallDreadOrbImpactSplat" />
+    <Scale value="0.25" />
+  </CActorModel>
+  <CActorSound id="VoidRiftLaunchSound" parent="SoundOneShot">
+    <On Terms="Effect.VoidRiftLaunchMissile.Start" Send="Create" />
+    <Sound value="Gall_DreadOrb_Launch" />
+    <Layers Sound="Gall_DreadOrb_Launch_Travel" />
+  </CActorSound>
+  <CActorSound id="VoidRiftExplosionSound" parent="SoundOneShot">
+    <On Terms="Effect.VoidRiftSpawnRandomUnitDummy.Start" Send="Create" />
+    <Sound value="Gall_DreadOrb_Explosion" />
+    <Layers Sound="Gall_DreadOrb_Impact_Sweetener" />
+  </CActorSound>
+  <CActorMissile id="VoidRiftMissile" parent="StormMissileWithDeathEarly" unitName="VoidRiftMissile">
+    <On Terms="ActorCreation" Send="AnimPlay GLStrand GLstand PlayForever,RandomStartOffset -1.000000 -1.000000 1.000000 AsTimeScale" />
+    <On Terms="ActorCreation" Send="SetTintColor {255,100,100 1}" />
+    <ModelFlags index="AutomateGlobalLoops" value="0" />
+    <Model value="GallDreadOrbMissile" />
+    <Scale value="0.25" />
+  </CActorMissile>
+  <CActorAction id="VoidRiftAction" parent="GallDreadOrbAction" effectImpact="VoidRiftSpawnRandomUnitDummy" effectLaunch="VoidRiftLaunchMissile">
+    <LaunchRequest Subject="GallDreadOrbLaunchAttachmentSite" Actor="Find" />
+    <Missile value="VoidRiftMissile" />
+  </CActorAction>
 
 </Catalog>

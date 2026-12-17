@@ -1609,9 +1609,11 @@ bool libMHmu_gt_PayloadReachesDestination_Func (bool testConds, bool runActions)
 
     if ((libNPLD_gf_UnitStopsOccupyingVehicleVehicle() == 1)) {
         libMHmu_gf_PayloadsPathCompletedOrder();
+        TriggerSendEvent("HRObjectiveWon");
     }
     else {
         libMHmu_gf_PayloadsPathCompletedChaos();
+        TriggerSendEvent("HRObjectiveLost");
     }
     libMHmu_gf_ElevatorAttempttoLowerMonitor();
     libMHmu_gf_DestroyDestinationIndicator(libGame_gv_teamOrderIndex_C);

@@ -180,8 +180,8 @@ void libHRGE_ResetCooldowns(unit playerUnit) {
     int abilityNumber = libCore_gv_dataHeroesMaxAbilitiesPerHero;
 
     for (;; unitGroupCount -= 1) {
-        if (unitGroupCount <= 0) { break; }
         unitVar = UnitGroupUnitFromEnd(unitGroup, unitGroupCount);
+        if (unitVar == null) { break; }
         libHRGE_DisplayDebugMessage(UnitGetType(unitVar));
         cooldownLink = "";
         chargeLink = "";
@@ -262,7 +262,7 @@ bool libHRGE_DVaRespawnTrigger_Func (bool testConds, bool runActions) {
             return false;
         }
     }
-    libHRGE_SyncBehaviors(respawnUnit, libHRGE_GetPlayerDVaMech(player));
+    libHRGE_SyncBehaviors(respawnUnit, libHRGE_PlayerGetDVaMech(player));
     return true;
 }
 
@@ -339,8 +339,8 @@ bool libHRGE_ChenStormEarthFireTrigger_Func (bool testConds, bool runActions) {
     libHRGE_Wait(0.0625, c_timeGame);
     pandaCount = UnitGroupCount(pandas, c_unitCountAll);
     for (;; pandaCount -= 1) {
-        if (pandaCount <= 0) { break; }
         pandaUnit = UnitGroupUnitFromEnd(pandas, pandaCount);
+        if (pandaUnit == null) { break; }
         libHRGE_DisplayDebugMessage("Syncing behaviors from " + UnitGetType(caster) + " to " + UnitGetType(pandaUnit));
         libHRGE_SyncBehaviors(caster, pandaUnit);
     }
@@ -436,8 +436,8 @@ bool libHRGE_LostVikingsRaidboatTrigger_Func (bool testConds, bool runActions) {
     libHRGE_Wait(0.0625, c_timeGame);
     libHRGE_SyncBehaviors(libGame_gv_players[player].lv_heroUnit, createdUnit);
     for (;; heroGroupCount -= 1) {
-        if (heroGroupCount <= 0) { break; }
         heroUnit = UnitGroupUnitFromEnd(heroGroup, heroGroupCount);
+        if (heroUnit == null) { break; }
         libHRGE_DisplayDebugMessage(UnitGetType(heroUnit));
         if (UnitGetType(heroUnit) != "HeroLostVikingsController") {
             libHRGE_DisplayDebugMessage("Syncing " + UnitGetType(heroUnit) + " behaviors with " + UnitGetType(createdUnit));
@@ -516,6 +516,14 @@ string libHRGE_IntToTimeString(int time) {
 text libHRGE_IntToTimeText(int time) {
     return StringToText(libHRGE_IntToTimeString(time));
 }
+text libHRGE_HeroName(int heroIndex) {
+    string hero = libCore_gf_GetHeroFromIndex(heroIndex);
+    if (hero == null || hero == "") {
+        return null;
+    } else {
+        return StringExternal("Hero/Name/" + hero);
+    }
+}
 
 // ============================================================
 // Pause system
@@ -525,7 +533,11 @@ void libHRGE_Pause(bool pause) {
     string hero;
     string instance;
 
-    if (libHRGE_debug_disablePausing || (!pause && libHRGE_AnyDialogVisible())) { return; }
+    if (!pause) {
+        Wait(0.0625, c_timeGame);
+    }
+
+    if (libHRGE_debug_disablePausing || (!pause && (libHRGE_AnyDialogVisible() || libHRGE_processingQueue))) { return; }
 
     libHRGE_gamePaused = pause;
     libGame_paused = pause;
@@ -1088,15 +1100,15 @@ bool libHRGE_IntToBoolean(int value) {
 bool libHRGE_StringToBoolean(string value) {
     return StringToInt(value) >= 1;
 }
-unit libHRGE_GetPlayerDVaMech (int player) { 
+unit libHRGE_PlayerGetDVaMech (int player) { 
     unitgroup heroUnitGroup = libGame_gv_players[player].lv_heroUnitGroup;
     unit heroUnit;
     unit mechUnit;
     int groupCount = UnitGroupCount(heroUnitGroup, c_unitCountAll);
 
     for (;; groupCount -= 1) {
-        if (groupCount <= 0) { break; }
         heroUnit = UnitGroupUnitFromEnd(heroUnitGroup, groupCount);
+        if (heroUnit == null) { break; }
         if (UnitGetType(heroUnit) == "HeroDVaMech") {
             mechUnit = heroUnit;
         }
@@ -1515,7 +1527,7 @@ void libHRGE_UpdateGameoverDialog() {
     } else {
         kda = takedowns;
     }
-    TextExpressionSetToken("Param/Expression/AffixGameoverStats1", "M", StringToText(StringCase(libHRGE_GetCatalogDefaultValue("Hero," + libCore_gf_GetHeroFromIndex(libGame_gv_players[libHRGE_player].lv_heroIndex) + ",HyperlinkId"), true)));
+    TextExpressionSetToken("Param/Expression/AffixGameoverStats1", "M", libHRGE_HeroName(libGame_gv_players[libHRGE_player].lv_heroIndex));
     TextExpressionSetToken("Param/Expression/AffixGameoverStats1", "A", FormatNumber(boons));
     TextExpressionSetToken("Param/Expression/AffixGameoverStats1", "C", FormatNumber(boonsRarity[libHRGE_rarityCommon]));
     TextExpressionSetToken("Param/Expression/AffixGameoverStats1", "D", FormatNumber(boonsRarity[libHRGE_rarityUncommon]));
@@ -1540,8 +1552,8 @@ void libHRGE_UpdateGameoverDialog() {
     TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "J", FormatNumber(objectivesLost));
     TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "D", FormatNumber(cursesSkipped));
     TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "E", FormatNumber(cursesSwapped));
-    TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "K", StringToText(libHRGE_GetCatalogDefaultValue("Hero," + libCore_gf_GetHeroFromIndex(mostHeroIndex[libHRGE_teamOrderIndex]) + ",HyperlinkId")));
-    TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "L", StringToText(libHRGE_GetCatalogDefaultValue("Hero," + libCore_gf_GetHeroFromIndex(mostHeroIndex[libHRGE_teamChaosIndex]) + ",HyperlinkId")));
+    TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "K", libHRGE_HeroName(mostHeroIndex[libHRGE_teamOrderIndex]));
+    TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "L", libHRGE_HeroName(mostHeroIndex[libHRGE_teamChaosIndex]));
     TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "M", FormatNumber(mostHeroCounter[libHRGE_teamOrderIndex]));
     TextExpressionSetToken("Param/Expression/AffixGameoverStats2", "N", FormatNumber(mostHeroCounter[libHRGE_teamChaosIndex]));
     libHRGE_SetDialogControlText(libHRGE_dialogGameover.middleStats, TextExpressionAssemble("Param/Expression/AffixGameoverStats2"));
@@ -2081,16 +2093,17 @@ void libHRGE_CreateMapSelectionDialog() {
 }
 void libHRGE_UpdateMapSelectionHeroDialogItem(int index, int team, int player, int offsetX, int offsetY) {
     int heroIndex = libHRGE_rolledHeroes[index][team][player];
-    string hero = libHRGE_GetCatalogDefaultValue("Hero," + libCore_gf_GetHeroFromIndex(heroIndex) + ",HyperlinkId");
+    string hero;
     text heroTooltip;
-    if (hero == null || hero == "") {
+    if (heroIndex == 0) {
         hero = "None";
-        heroTooltip = StringToText("Random");
+        heroTooltip = StringExternal("Label/Name/Random");
     } else {
-        heroTooltip = StringToText(hero);
+        hero = libHRGE_GetCatalogDefaultValue("Hero," + libCore_gf_GetHeroFromIndex(heroIndex) + ",HyperlinkId");
+        heroTooltip = libHRGE_HeroName(heroIndex);
     }
     libHRGE_SetDialogControlImage(libHRGE_dialogMapSelection.maps[index].heroIcon[team][player], "Assets/Textures/Heroes/" + hero + ".dds");
-    libHRGE_SetDialogControlTooltip(libHRGE_dialogMapSelection.maps[index].heroIcon[team][player], heroTooltip);
+    libHRGE_SetDialogControlTooltip(libHRGE_dialogMapSelection.maps[index].heroIcon[team][player], TextWithColor(heroTooltip, Color(100, 100, 100)));
     libHRGE_AddDialogControlPosition(libHRGE_dialogMapSelection.maps[index].heroIcon[team][player], offsetX, offsetY);
     libHRGE_AddDialogControlPosition(libHRGE_dialogMapSelection.maps[index].heroIconOverlay[team][player], offsetX, offsetY);
 }
@@ -2181,6 +2194,7 @@ int libHRGE_RollRandomHeroWithRole(int index, int team, int player, bool allowTa
     for (i = 1; i <= libCore_gv_dataHeroesNumberOfHeroes; i += 1) {
         hero = DataTableGetString(true, ("HeroIndex_" + IntToString(i)));
         role = CatalogFieldValueGetAsInt(c_gameCatalogHero, hero, "ExpandedRole", c_playerAny);
+        alreadyRolled = false;
         if (GameIsHeroDisabled(hero)) {
             continue;
         }
@@ -2203,7 +2217,7 @@ int libHRGE_RollRandomHeroWithRole(int index, int team, int player, bool allowTa
             continue;
         }
         for (j = 1; j <= libCore_gv_bALMaxPlayersOnATeam; j += 1) {
-            if (libHRGE_rolledHeroes[index][team][j] == i) {
+            if (libHRGE_rolledHeroes[index][libHRGE_teamOrderIndex][j] == i || libHRGE_rolledHeroes[index][libHRGE_teamChaosIndex][j] == i) {
                 alreadyRolled = true;
             }
         }
@@ -2232,6 +2246,13 @@ int libHRGE_RollRandomHero(int index, int team, int player) {
     int heroIndex;
     int role;
     string hero;
+    if (libHRGE_PlayerIsHumanOrChoGallPair(libHRGE_player) && libHRGE_PlayerIsHumanOrChoGallPair(player) && team == libHRGE_teamOrderIndex) {
+        if (libGDHL_gv_chogallPairs[team].lv_choPlayer == libHRGE_player) {
+            return libCore_gf_GetIndexFromHero("Gall");
+        } else {
+            return libCore_gf_GetIndexFromHero("Cho");
+        }
+    }
     for (i = 1; i <= libCore_gv_bALMaxPlayersOnATeam; i += 1) {
         heroIndex = libHRGE_rolledHeroes[index][team][i];
         if (heroIndex != 0) {
@@ -3203,7 +3224,6 @@ void libHRGE_SelectAllTalentsOnTier(int player, int tier) {
     if (hero == "Alarak" && tier == 4) {
         SetTalentEnabled("AlarakMightOfTheHighlord", false);
     }
-    libHRGE_DisplayDebugMessage("Selecting all tier " + IntToString(tier) + " talents for player " + IntToString(player));
     for (i = 1; i <= libCore_gv_talents_MaxTalentsPerTier_C; i += 1) {
         talentLink = libGame_gv_talents_TalentChoices[player][tier].lv_talentData[i].lv_talentCatalogLink;
         if (talentLink == null || talentLink == "") { continue; }
@@ -3481,6 +3501,9 @@ bool libHRGE_CampIsBoss(int unitType) {
 }
 bool libHRGE_UnitMatchesType(unit unitVar, structref<libHRGE_Filter> filter) {
     int i;
+    if (unitVar == null) {
+        return false;
+    }
     if (filter.requiredUnitTypeIndex <= 0) { return true; }
     for (i = 1; i <= filter.requiredUnitTypeIndex; i += 1) {
         if (filter.requiredUnitTypes[i] != null && filter.requiredUnitTypes[i] != "" && UnitGetType(unitVar) == filter.requiredUnitTypes[i]) {
@@ -3491,6 +3514,9 @@ bool libHRGE_UnitMatchesType(unit unitVar, structref<libHRGE_Filter> filter) {
 }
 bool libHRGE_UnitMatchesFilter(unit unitVar, structref<libHRGE_Filter> filter) {
     int i;
+    if (unitVar == null) {
+        return false;
+    }
     if (UnitGetType(unitVar) == "KingsCore" && libCore_gv_mAPMapStringID == "TowersOfDoom") {
         return false;
     }
@@ -3514,11 +3540,10 @@ unitgroup libHRGE_UnitGroupFilter(structref<libHRGE_Filter> filter) {
     unit unitVar;
     unitgroup unitGroup = UnitGroup(null, c_playerAny, RegionEntireMap(), filter.unitFilter, 0);
     unitgroup groupFiltered = UnitGroupEmpty();
-    int i = UnitGroupCount(unitGroup, c_unitCountAll);
-    for (;; i -= 1) {
-        if (i <= 0) { break; }
-        unitVar = UnitGroupUnitFromEnd(unitGroup, i);
-        if (unitVar == null) { continue; }
+    int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
+    for (;; groupCount -= 1) {
+        unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (unitVar == null) { break; }
         if (libHRGE_UnitMatchesFilter(unitVar, filter)) {
             UnitGroupAdd(groupFiltered, unitVar);
         }
@@ -3529,9 +3554,8 @@ bool libHRGE_UnitGroupHasBehavior(unitgroup unitGroup, string behavior) {
     int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
     unit unitVar;
     for (;; groupCount -= 1) {
-        if (groupCount <= 0) { break; }
         unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
-        if (unitVar == null) { continue; }
+        if (unitVar == null) { break; }
         if (UnitHasBehavior2(unitVar, behavior)) {
             return true;
         }
@@ -3542,9 +3566,8 @@ void libHRGE_UnitGroupAddBehavior(unitgroup unitGroup, unit caster, string behav
     int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
     unit unitVar;
     for (;; groupCount -= 1) {
-        if (groupCount <= 0) { break; }
         unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
-        if (unitVar == null) { continue; }
+        if (unitVar == null) { break; }
         if (caster == null) {
             caster = unitVar;
         }
@@ -3555,9 +3578,8 @@ void libHRGE_UnitGroupCreateEffectUnit(unitgroup unitGroup, unit caster, string 
     int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
     unit unitVar;
     for (;; groupCount -= 1) {
-        if (groupCount <= 0) { break; }
         unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
-        if (unitVar == null) { continue; }
+        if (unitVar == null) { break; }
         if (caster == null) {
             caster = unitVar;
         }
@@ -3584,11 +3606,10 @@ void libHRGE_SetUnitPropertyFilter(unit unitVar, int inProp, fixed value, struct
 void libHRGE_UnitCreateEffectUnitToAllFilter (unit caster, string effect, structref<libHRGE_Filter> filter) {
     unit unitVar;
     unitgroup unitGroup = UnitGroup(null, c_playerAny, RegionEntireMap(), filter.unitFilter, 0);
-    int i = UnitGroupCount(unitGroup, c_unitCountAll);
-    for (;; i -= 1) {
-        if (i <= 0) { break; }
-        unitVar = UnitGroupUnitFromEnd(unitGroup, i);
-        if (unitVar == null) { continue; }
+    int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
+    for (;; groupCount -= 1) {
+        unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (unitVar == null) { break; }
         if (libHRGE_UnitMatchesFilter(unitVar, filter)) {
             UnitCreateEffectUnit(caster, effect, unitVar);
         }
@@ -3597,11 +3618,10 @@ void libHRGE_UnitCreateEffectUnitToAllFilter (unit caster, string effect, struct
 void libHRGE_UnitSetPropertyFixedToAllFilter (int inProp, fixed value, structref<libHRGE_Filter> filter) {
     unit unitVar;
     unitgroup unitGroup = UnitGroup(null, c_playerAny, RegionEntireMap(), filter.unitFilter, 0);
-    int i = UnitGroupCount(unitGroup, c_unitCountAll);
-    for (;; i -= 1) {
-        if (i <= 0) { break; }
-        unitVar = UnitGroupUnitFromEnd(unitGroup, i);
-        if (unitVar == null) { continue; }
+    int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
+    for (;; groupCount -= 1) {
+        unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (unitVar == null) { break; }
         if (libHRGE_UnitMatchesFilter(unitVar, filter)) {
             UnitSetPropertyFixed(unitVar, inProp, value);
         }
@@ -3610,11 +3630,10 @@ void libHRGE_UnitSetPropertyFixedToAllFilter (int inProp, fixed value, structref
 void libHRGE_AddUnitBehaviorToAllFilter (string behavior, int stacks, structref<libHRGE_Filter> filter) {
     unit unitVar;
     unitgroup unitGroup = UnitGroup(null, c_playerAny, RegionEntireMap(), filter.unitFilter, 0);
-    int i = UnitGroupCount(unitGroup, c_unitCountAll);
-    for (;; i -= 1) {
-        if (i <= 0) { break; }
-        unitVar = UnitGroupUnitFromEnd(unitGroup, i);
-        if (unitVar == null) { continue; }
+    int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
+    for (;; groupCount -= 1) {
+        unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (unitVar == null) { break; }
         if (libHRGE_UnitMatchesFilter(unitVar, filter)) {
             libHRGE_AddUnitBehavior(unitVar, behavior, unitVar, stacks, true);
         }
@@ -3623,11 +3642,10 @@ void libHRGE_AddUnitBehaviorToAllFilter (string behavior, int stacks, structref<
 void libHRGE_RemoveUnitBehaviorFromAllFilter (string behavior, int stacks, structref<libHRGE_Filter> filter) {
     unit unitVar;
     unitgroup unitGroup = UnitGroup(null, c_playerAny, RegionEntireMap(), filter.unitFilter, 0);
-    int i = UnitGroupCount(unitGroup, c_unitCountAll);
-    for (;; i -= 1) {
-        if (i <= 0) { break; }
-        unitVar = UnitGroupUnitFromEnd(unitGroup, i);
-        if (unitVar == null) { continue; }
+    int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
+    for (;; groupCount -= 1) {
+        unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (unitVar == null) { break; }
         if (libHRGE_UnitMatchesFilter(unitVar, filter)) {
             UnitBehaviorRemove(unitVar, behavior, stacks);
         }
@@ -3636,11 +3654,10 @@ void libHRGE_RemoveUnitBehaviorFromAllFilter (string behavior, int stacks, struc
 void libHRGE_SendActorMessageToPlayer(int player, string actorMessage) {
     unit unitVar;
     unitgroup unitGroup = libGame_gv_players[player].lv_heroUnitGroup;
-    int i = UnitGroupCount(unitGroup, c_unitCountAll);
-    for (;; i -= 1) {
-        if (i <= 0) { break; }
-        unitVar = UnitGroupUnitFromEnd(unitGroup, i);
-        if (unitVar == null) { continue; }
+    int groupCount = UnitGroupCount(unitGroup, c_unitCountAll);
+    for (;; groupCount -= 1) {
+        unitVar = UnitGroupUnitFromEnd(unitGroup, groupCount);
+        if (unitVar == null) { break; }
         if (UnitGetType(unitVar) != "HeroLostVikingsController") {
             libNtve_gf_SendActorMessageToUnit(unitVar, actorMessage);
         }
@@ -3653,8 +3670,8 @@ void libHRGE_SetPlayerPropertyFixed (int player, int inProp, fixed value, bool a
     unit heroUnit;
     if (applyToAllUnits) {
         for (;; unitGroupCount -= 1) {
-            if (unitGroupCount <= 0) { break; }
             heroUnit = UnitGroupUnitFromEnd(unitGroup, unitGroupCount);
+            if (heroUnit == null) { break; }
             if (UnitGetType(heroUnit) != "HeroLostVikingsController") {
                 UnitSetPropertyFixed(heroUnit, inProp, value);
             }
@@ -3878,8 +3895,8 @@ unit libHRGE_PlayerGetHeroUnit (int player) {
         heroGroup = libGame_gv_players[player].lv_heroUnitGroup;
         unitGroupCount = UnitGroupCount(heroGroup, c_unitCountAll);
         for (;; unitGroupCount -= 1) {
-            if (unitGroupCount <= 0) { break; }
             heroUnit = UnitGroupUnitFromEnd(heroGroup, unitGroupCount);
+            if (heroUnit == null) { break; }
             if (UnitGetType(heroUnit) == "HeroOlaf") {
                 return heroUnit;
             }
@@ -3894,8 +3911,8 @@ unit libHRGE_PlayerGetUnitWithBehavior(int player, string behavior) {
     unit heroUnit;
     int unitGroupCount = UnitGroupCount(heroGroup, c_unitCountAll);
     for (;; unitGroupCount -= 1) {
-        if (unitGroupCount <= 0) { break; }
         heroUnit = UnitGroupUnitFromEnd(heroGroup, unitGroupCount);
+        if (heroUnit == null) { break; }
         if (UnitHasBehavior2(heroUnit, behavior)) {
             return heroUnit;
         }
@@ -3963,7 +3980,6 @@ unitgroup libHRGE_PlayerGetRandomUnitGroupFavorHumanPlayer(bool includeTeamOrder
     for (;; maxRolls -= 1) {
         if (maxRolls <= 0) { break; }
         heroGroup = libHRGE_PlayerGetRandomUnitGroup(includeTeamOrder, includeTeamChaos);
-        if (heroGroup == null) { continue; }
         hero = UnitGroupUnit(heroGroup, 1);
         if (hero == null || UnitGetOwner(hero) == libHRGE_player) {
             return heroGroup;
@@ -4335,8 +4351,8 @@ void libHRGE_SaveBank() {
                 if (fieldInstance == "" || fieldInstance == null) { continue; }
                 groupCount = UnitGroupCount(heroGroup, c_unitCountAll);
                 for (;; groupCount -= 1) {
-                    if (groupCount <= 0) { break; }
                     heroUnit = UnitGroupUnitFromEnd(heroGroup, groupCount);
+                    if (heroUnit == null) { break; }
                     libHRGE_SetAffixQuestToken(instance, j, UnitGetTokenCount(heroUnit, StringWord(fieldInstance, 1)) * StringToFixed(StringWord(fieldInstance, 2)));
                     break;
                 }
@@ -4818,25 +4834,6 @@ void libHRGE_RollAffixChoices() {
     if (libHRGE_currentQueue.overrideAffix != 0) {
         libHRGE_rolledAffixes[1] = libHRGE_currentQueue.overrideAffix;
         libHRGE_ShowRolledAffixes();
-    } else if (libHRGE_currentQueue.rarity == libHRGE_rarityMythic) {
-        if (libHRGE_currentRun == 1) {
-            libHRGE_rolledAffixes[1] = libHRGE_GetAffixIndex(libHRGE_mythicCurse1);
-        } else if (libHRGE_currentRun == 3) {
-            libHRGE_rolledAffixes[1] = libHRGE_GetAffixIndex(libHRGE_mythicCurse2);
-        } else if (libHRGE_currentRun == 5) {
-            libHRGE_rolledAffixes[1] = libHRGE_GetAffixIndex(libHRGE_mythicCurse3);
-        } else if (libHRGE_currentRun == 7) {
-            libHRGE_rolledAffixes[1] = libHRGE_GetAffixIndex(libHRGE_mythicCurse4);
-        } else if (libHRGE_currentRun == 9) {
-            libHRGE_rolledAffixes[1] = libHRGE_GetAffixIndex(libHRGE_mythicCurse5);
-        } else {
-            libHRGE_rolledAffixes[1] = libHRGE_GetAffixIndex(libHRGE_mythicCurse6);
-        }
-        if (libHRGE_rolledAffixes[1] == 0) {
-            libHRGE_AdvanceQueue();
-        } else {
-            libHRGE_ShowRolledAffixes();
-        }
     } else {
         for (i = 1; i <= libHRGE_currentQueue.choiceCount; i += 1) {
             libHRGE_RollForSlot(i);
@@ -4933,8 +4930,8 @@ void libHRGE_QueueBoon(int rarity, int amountToQueue, bool rerollDisabled, bool 
 void libHRGE_QueueBoonWithChoiceCount(int choiceCount, int rarity, int amountToQueue, bool rerollDisabled, bool lockRarity) {
     libHRGE_Enqueue(choiceCount, amountToQueue, rarity, UnitLevel(libGame_gv_players[libHRGE_player].lv_heroUnit), false, lockRarity, rerollDisabled);
 }
-void libHRGE_QueueMythicCurse(int amountToQueue) {
-    libHRGE_Enqueue(1, amountToQueue, libHRGE_rarityMythic, UnitLevel(libGame_gv_players[libHRGE_enemy].lv_heroUnit), true, true, true);
+void libHRGE_QueueMythicCurse(string mythicCurse) {
+    libHRGE_EnqueueOverride(libHRGE_GetAffixIndex(mythicCurse));
 }
 void libHRGE_QueueCurse(int amountToQueue, bool rerollDisabled) {
     libHRGE_Enqueue(libHRGE_currentAffixSelection, amountToQueue, libHRGE_rarityCommon, UnitLevel(libGame_gv_players[libHRGE_enemy].lv_heroUnit), true, false, rerollDisabled);
@@ -5080,13 +5077,13 @@ void libHRGE_BanAffix(int selectionIndex) {
 void libHRGE_SelectAffix(int selectionIndex) {
     int i;
     string instance = libHRGE_GetAffixInstance(libHRGE_rolledAffixes[selectionIndex]);
-    if (libNtve_gf_DialogItemIsChecked(libHRGE_dialogControlOptionsDisplayPicksBans, libHRGE_player) && libHRGE_currentQueue.choiceCount > 1) {
+    if (libNtve_gf_DialogItemIsChecked(libHRGE_dialogControlOptionsDisplayPicksBans, libHRGE_player) && libHRGE_currentQueue.choiceCount >= 1) {
         libHRGE_DisplayChatMessage(StringExternal("Message/Pick") + TextWithColor(StringExternal("Affix/Name/" + instance), libHRGE_GetAffixColor(instance)) + StringToText("."));
     }
     
-    libHRGE_ShowAffixSelectionDialog(false);
     libHRGE_AddAffix(libHRGE_rolledAffixes[selectionIndex], 1);
     libHRGE_AdvanceQueue();
+    libHRGE_ShowAffixSelectionDialog(false);
     libHRGE_UpdateOwnedAffixesDialog();
 }
 
@@ -5301,8 +5298,8 @@ bool libHRGE_ObjectiveLostTrigger_Func (bool testConds, bool runActions) {
 void libHRGE_ObjectiveTriggers_Init() {
     libHRGE_ObjectiveWonTrigger = TriggerCreate("libHRGE_ObjectiveWonTrigger_Func");
     libHRGE_ObjectiveLostTrigger = TriggerCreate("libHRGE_ObjectiveLostTrigger_Func");
-    TriggerAddEventGeneric(libHRGE_ObjectiveWonTrigger, "AffixObjectiveWon");
-    TriggerAddEventGeneric(libHRGE_ObjectiveLostTrigger, "AffixObjectiveLost");
+    TriggerAddEventGeneric(libHRGE_ObjectiveWonTrigger, "HRObjectiveWon");
+    TriggerAddEventGeneric(libHRGE_ObjectiveLostTrigger, "HRObjectiveLost");
 }
 
 bool libHRGE_ResetCommandTrigger_Func (bool testConds, bool runActions) {
@@ -5807,11 +5804,26 @@ void libHRGE_HeroLevelUp_Init () {
     libHRGE_HeroLevelUpTrigger = TriggerCreate("libHRGE_HeroLevelUp_Func");
     libGame_gf_HeroLevelUp(libHRGE_HeroLevelUpTrigger);
 }
+void libHRGE_GameQueueMythicCurse() {
+    string mythicCurse;
+    if (libHRGE_GetAffixCount(libHRGE_mythicCurse1) <= 0) {
+        mythicCurse = libHRGE_mythicCurse1;
+    } else if (libHRGE_GetAffixCount(libHRGE_mythicCurse2) <= 0) {
+        mythicCurse = libHRGE_mythicCurse2;
+    } else if (libHRGE_GetAffixCount(libHRGE_mythicCurse3) <= 0) {
+        mythicCurse = libHRGE_mythicCurse3;
+    } else if (libHRGE_GetAffixCount(libHRGE_mythicCurse4) <= 0) {
+        mythicCurse = libHRGE_mythicCurse4;
+    } else {
+        mythicCurse = libHRGE_mythicCurse5;
+    }
+    libHRGE_QueueMythicCurse(mythicCurse);
+    libHRGE_mythicCurseAddedToQueue = true;
+}
 
 void libHRGE_GameStartQueueBoons() {
-    if ((libHRGE_currentRun - 1) % 2 == 0 && libHRGE_difficulty == libHRGE_difficultyMythic && !libHRGE_mythicCurseAddedToQueue) {
-        libHRGE_QueueMythicCurse(1);
-        libHRGE_mythicCurseAddedToQueue = true;
+    if ((libHRGE_currentRun - 1) % libHRGE_mythicCurseRound == 0 && libHRGE_difficulty == libHRGE_difficultyMythic && !libHRGE_mythicCurseAddedToQueue) {
+        libHRGE_GameQueueMythicCurse();
     }
     if (libHRGE_currentRun == libHRGE_milestoneRound && !libHRGE_milestoneAddedToQueue) {
         libHRGE_QueueBoon(libHRGE_rarityMilestone, 1, true, true);

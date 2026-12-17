@@ -4281,6 +4281,11 @@ bool libSCHO_gt_MMHOHiveControlBeaconMonitor_Func (bool testConds, bool runActio
         else {
         }
         if (((libSCHO_gv_mMHO_TeamProgress[libGame_gv_teamOrderIndex_C] >= 100.0) || (libSCHO_gv_mMHO_TeamProgress[libGame_gv_teamChaosIndex_C] >= 100.0))) {
+            if (libSCHO_gv_mMHO_TeamProgress[libGame_gv_teamOrderIndex_C] >= 100.0) {
+                TriggerSendEvent("HRObjectiveWon");
+            } else {
+                TriggerSendEvent("HRObjectiveLost");
+            }
             libSCHO_gf_MMHOTransmissionBeaconsFullyCaptured(libSCHO_gv_mMHO_TeamProgress[libGame_gv_teamOrderIndex_C], libSCHO_gv_mMHO_TeamProgress[libGame_gv_teamChaosIndex_C]);
             libSCHO_gf_MMHOHiveCageFullyCharged();
             return true;

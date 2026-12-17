@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Catalog>
+  <CSound id="Medic_HealingBeam_Loop_Buddy" parent="_FX_Hero_Spell_Loop">
+      <LoopCount value="-1"/>
+      <Volume value="-25.000000,-25.000000"/>
+      <AssetArray File="Assets\Sounds\Heroes\Medic_Base\Medic_HealLoop01.wav" FacialGroup=""/>
+      <Category value="User32"/>
+      <CategoryLocal value="User33"/>
+  </CSound>
+
+  <CSound id="Tank_Napalm_Missile_Buddy" parent="_FX_Hero_Spell_Warning">
+      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile01.wav" FacialGroup=""/>
+      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile02.wav" FacialGroup=""/>
+      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile03.wav" FacialGroup=""/>
+      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile04.wav" FacialGroup=""/>
+      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile05.wav" Volume="-7.000000,-7.000000" FacialGroup=""/>
+      <AssetArray File="Assets\Sounds\Heroes\Tank_Base\Tank_Napalm_Missile06.wav" FacialGroup=""/>
+      <DopplerLevel value="4.000000"/>
+      <FogFadeOut/>
+      <FogFadeOut Time="500" Volume="-96.000000"/>
+      <Pitch value="-2.000000,0.000000"/>
+      <ResourcePriority value="100"/>
+      <Volume value="-13.000000,-13.000000"/>
+      <VolumeRolloffFadeIn Volume="-96.000000"/>
+      <VolumeRolloffFadeIn Time="250"/>
+      <VolumeRolloffFadeOut/>
+      <VolumeRolloffFadeOut Time="500" Volume="-96.000000"/>
+      <VolumeRolloffPoints index="1" Distance="25.000000" Volume="-96.000000"/>
+  </CSound>
     <CSound id="DVaCrashStressSound" parent="TV">
         <AssetArray File="Base.StormAssets\Assets\Sounds\DVaCrashStressSound.ogg" FacialGroup=""/>
     </CSound>

@@ -1230,4 +1230,55 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Death value="Fire" />
   </CEffectDamage>
 
+  <CEffectSet id="VoidRiftPeriodicDummy" />
+  <CEffectCreatePersistent id="VoidRiftCreatePersistent">
+    <InitialDelay value="0.1875" />
+    <InitialEffect value="VoidRiftCastSet" />
+  </CEffectCreatePersistent>
+  <CEffectSet id="VoidRiftCastSet">
+    <EffectArray value="VoidRiftLaunchMissile" />
+    <TargetLocationType value="Point" />
+  </CEffectSet>
+  <CEffectLaunchMissile id="VoidRiftLaunchMissile">
+    <ImpactLocation Value="TargetPoint" />
+    <ImpactEffect value="VoidRiftSpawnRandomUnitDummy" />
+    <AmmoUnit value="VoidRiftMissile" />
+    <Movers Link="GallDreadOrbLobMissile1Mover" />
+    <LaunchEffect value="VoidRiftImpactWarningPersistent1" />
+  </CEffectLaunchMissile>
+  <CEffectCreatePersistent id="VoidRiftImpactWarningPersistent1">
+    <InitialDelay value="1.125" />
+    <WhichLocation Effect="VoidRiftLaunchMissile" />
+  </CEffectCreatePersistent>
+  <CEffectSet id="VoidRiftSpawnRandomUnitDummy" />
+
+  <CEffectEnumArea id="VoidRiftRevealerSearch">
+    <SearchFilters value="-;Player,Ally,ImmuneToAOE,Structure,Item,Stasis,Dead" />
+    <AreaArray Effect="VoidRiftRevealerSearchImpactDummy">
+      <Radius value="6" />
+    </AreaArray>
+    <RevealerParams Duration="0.25" ShapeExpansion="0.5">
+      <RevealFlags index="Unfog" value="1" />
+    </RevealerParams>
+    <SearchFlags index="ExtendByUnitRadius" value="1" />
+  </CEffectEnumArea>
+  <CEffectSet id="VoidRiftRevealerSearchImpactDummy" />
+
+  <CEffectEnumArea id="VoidRiftSearchForEnemies">
+    <SearchFilters value="-;Self,Player,Ally,Neutral,ImmuneToAOE,ImmuneToSkillshots,NoMinionAggro,Missile,Benign,Stasis,Dead,Hidden,Invulnerable" />
+    <AreaArray MaxCount="1" Effect="VoidRiftOrderAttack">
+      <Radius value="500" />
+    </AreaArray>
+    <TargetSorts>
+      <SortArray value="TSDistance" />
+    </TargetSorts>
+  </CEffectEnumArea>
+
+  <CEffectIssueOrder id="VoidRiftOrderAttack">
+    <WhichUnit Value="Source" />
+    <Abil value="attack" />
+    <Target Value="TargetPoint" />
+  </CEffectIssueOrder>
+
+
 </Catalog>

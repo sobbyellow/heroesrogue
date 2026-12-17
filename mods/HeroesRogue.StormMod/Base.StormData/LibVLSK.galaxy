@@ -412,6 +412,11 @@ void libVLSK_gf_AwardCapturePointVictorytoTeam (int lp_capturePointIndex, int lp
     StatEventSend(StatEventLastCreated());
     if ((libVLSK_gv_grantStandardCapturePointRewards == true)) {
         libVLSK_gf_AwardGiantRobottoTeam(lp_victoryTeam, libVLSK_gv_capturePoints[lp_capturePointIndex].lv_robotSpawnPoint);
+        if (lp_victoryTeam == libGame_gv_teamOrderIndex_C) {
+            TriggerSendEvent("HRObjectiveWon");
+        } else {
+            TriggerSendEvent("HRObjectiveLost");
+        }
     }
 
 }

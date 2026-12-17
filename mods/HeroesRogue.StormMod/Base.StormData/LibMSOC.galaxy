@@ -534,14 +534,14 @@ void libMSOC_gf_MMTombSpiderQueenSoulCollectionThresholdReached (int lp_winningT
 
     // Implementation
     if ((lp_winningTeam == libGame_gf_TeamNumberOfPlayer(libCore_gv_cOMPUTER_TeamOrder))) {
-        TriggerSendEvent("AffixObjectiveWon");
+        TriggerSendEvent("HRObjectiveWon");
         libMSOC_gf_MMTombSpiderQueenTurnInPointTeamColor(1);
         libMSOC_gf_MMTombSpiderQueenSpawnSoulEaters(libCore_gv_cOMPUTER_TeamChaos);
         SoundPlayForPlayer(SoundLink("UI_Game_Ping_Shrine_Captured_Ally", -1), c_maxPlayers, libGame_gf_PlayersOnTeamHeroes(1, false), 100.0, 0.0);
         SoundPlayForPlayer(SoundLink("UI_Game_Ping_Shrine_Captured_Enemy", -1), c_maxPlayers, libGame_gf_PlayersOnTeamHeroes(2, false), 100.0, 0.0);
     }
     else {
-        TriggerSendEvent("AffixObjectiveLost");
+        TriggerSendEvent("HRObjectiveLost");
         libMSOC_gf_MMTombSpiderQueenTurnInPointTeamColor(2);
         libMSOC_gf_MMTombSpiderQueenSpawnSoulEaters(libCore_gv_cOMPUTER_TeamOrder);
         SoundPlayForPlayer(SoundLink("UI_Game_Ping_Shrine_Captured_Ally", -1), c_maxPlayers, libGame_gf_PlayersOnTeamHeroes(2, false), 100.0, 0.0);

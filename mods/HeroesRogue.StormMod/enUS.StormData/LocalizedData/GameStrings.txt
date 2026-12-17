@@ -20,7 +20,7 @@ Param/Expression/AffixCurseSkips=<n/><n/><c val="FFDE36">Skips the next Curse.</
 Param/Expression/AffixCurseSkipsMultiple=<n/><n/><c val="FFDE36">Skips the next ~A~ Curses.</c>
 Param/Expression/AffixCurseSkipsEachStack=<n/><n/><c val="FFDE36">Each stack skips the next Curse.</c>
 Param/Expression/AffixCurseSkipsMultipleEachStack=<n/><n/><c val="FFDE36">Each stack skips the next ~A~ Curses.</c>
-Param/Expression/Mythic=<n/><n/><c val="A84987">Round 1</c>: ~A~<n/><c val="A84987">Round 3</c>: ~B~<n/><c val="A84987">Round 5</c>: ~C~<n/><c val="A84987">Round 7</c>: ~D~<n/><c val="A84987">Round 9</c>: ~E~<n/><c val="A84987">Round 11</c> and beyond: ~F~
+Param/Expression/Mythic=<n/><n/><c val="A84987">Round 1</c>: ~A~<n/><c val="A84987">Round 4</c>: ~B~<n/><c val="A84987">Round 7</c>: ~C~<n/><c val="A84987">Round 10</c>: ~D~<n/><c val="A84987">Round 13</c> and beyond: ~E~
 Param/Expression/AffixGameoverStats1=<c val="#TooltipNumbers">~M~</c><n/>Total boons: <c val="#TooltipNumbers">~A~</c><n/>    - <c val="ffffff">Commons:</c> <c val="#TooltipNumbers">~C~</c><n/>    - <c val="00ff55">Uncommons:</c> <c val="#TooltipNumbers">~D~</c><n/>    - <c val="0070dd">Rares:</c> <c val="#TooltipNumbers">~E~</c><n/>    - <c val="a335ee">Epics:</c> <c val="#TooltipNumbers">~F~</c><n/>    - <c val="ff8000">Legendaries:</c> <c val="#TooltipNumbers">~G~</c><n/>    - <c val="e6cc80">Starters:</c> <c val="#TooltipNumbers">~H~</c><n/>    - <c val="01ffff">Milestones:</c> <c val="#TooltipNumbers">~I~</c><n/>Total curses: <c val="#TooltipNumbers">~B~</c><n/>    - <c val="c52020">Curses:</c> <c val="#TooltipNumbers">~J~</c><n/>    - <c val="9B2400">Challenges:</c> <c val="#TooltipNumbers">~K~</c><n/>    - <c val="A84987">Mythics:</c> <c val="#TooltipNumbers">~L~</c>
 Param/Expression/AffixGameoverStats2=Boon rerolls used: <c val="#TooltipNumbers">~A~</c><n/>Curse rerolls used: <c val="#TooltipNumbers">~B~</c><n/>Bans used: <c val="#TooltipNumbers">~C~</c><n/>Minions killed: <c val="#TooltipNumbers">~F~</c><n/>Mercenaries captured: <c val="#TooltipNumbers">~G~</c><n/>Regeneration globes: <c val="#TooltipNumbers">~H~</c><n/>Objectives won: <c val="#TooltipNumbers">~I~</c><n/>Objectives lost: <c val="#TooltipNumbers">~J~</c><n/>Curses skipped: <c val="#TooltipNumbers">~D~</c><n/>Curses swapped to boons: <c val="#TooltipNumbers">~E~</c><n/>Most common ally: <c val="#TooltipNumbers">~K~ (~M~)</c><n/>Most common enemy: <c val="#TooltipNumbers">~L~ (~N~)</c>
 Param/Expression/AffixGameoverStats3=Game time: <c val="#TooltipNumbers">~L~</c><n/>Siege damage dealt: <c val="#TooltipNumbers">~M~</c><n/>Hero damage dealt: <c val="#TooltipNumbers">~N~</c><n/>Spell damage: <c val="#TooltipNumbers">~B~</c><n/>Physical damage: <c val="#TooltipNumbers">~C~</c><n/>Total damage dealt: <c val="#TooltipNumbers">~A~</c><n/>Healing: <c val="#TooltipNumbers">~D~</c><n/>Damage taken: <c val="#TooltipNumbers">~E~</c><n/>Experience: <c val="#TooltipNumbers">~F~</c><n/>Takedowns: <c val="#TooltipNumbers">~G~</c><n/>Kills: <c val="#TooltipNumbers">~H~</c><n/>Assists: <c val="#TooltipNumbers">~I~</c><n/>Deaths: <c val="#TooltipNumbers">~J~</c><n/>KDA Ratio: <c val="#TooltipNumbers">~K~</c>
@@ -416,7 +416,7 @@ Button/Name/Heroic=Heroic
 Button/Name/Mythic=Mythic
 Button/Tooltip/Normal=No changes.
 Button/Tooltip/Heroic=Enemy Heroes:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_heroicModifier$*100" precision="2" />%</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration per round.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_heroicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/><S val="TooltipSubscript">Damage, Health, Mana, and Regeneration stats scale multiplicatively.</S>
-Button/Tooltip/Mythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="2" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="2" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers">2</c> games afterwards:
+Button/Tooltip/Mythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="2" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="1" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers">2</c> games afterwards:
 Button/Tooltip/AffixShowTooltip=<n/><n/><c val="#TooltipNumbers">Hold (<c val="00FFFF">Alt</c>) for more information</c>
 Button/Tooltip/ToggleActiveOn=<c val="dd5588">Active</c> ability: <c val="#TooltipGreen">ON</c><n/>Click to toggle ability.
 Button/Tooltip/ToggleActiveOff=<c val="dd5588">Active</c> ability: <c val="#TooltipRed">OFF</c><n/>Click to toggle ability.
@@ -437,7 +437,7 @@ Affix/SimpleDisplayText/DifficultyHeroic=Enemy Heroes become stronger over time.
 Affix/Tooltip/Append/DifficultyHeroic=<n/><n/>Current Total:<n/><c val="#TooltipRed">+<d ref="Behavior,AffixDifficultyBehavior,Modification.DamageDealtFraction[Ability]*100" precision="2"/>%</c> Stats<n/><c val="#TooltipRed">+<d ref="($GalaxyVar:libHRGE_heroicDifficultyXPModifier$)*100" precision="0"/>%</c> Experience Gain
 
 Affix/Name/DifficultyMythic=Mythic
-Affix/Tooltip/DifficultyMythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="2" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="2" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers">2</c> games afterwards.
+Affix/Tooltip/DifficultyMythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="1" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="2" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers">2</c> games afterwards.
 Affix/SimpleDisplayText/DifficultyMythic=All enemies become stronger over time.
 Affix/Tooltip/Append/DifficultyMythic=<n/><n/>Current Total:<n/><c val="#TooltipRed">+<d ref="Behavior,AffixDifficultyBehavior,Modification.DamageDealtFraction[Ability]*100" precision="2"/>%</c> Stats<n/><c val="#TooltipRed">+<d ref="($GalaxyVar:libHRGE_mythicDifficultyXPModifier$)*100" precision="0"/>%</c> Experience Gain
 
@@ -666,7 +666,7 @@ Affix/Tooltip/QuickMount=Allied Heroes:<n/><c val="#TooltipGreen">+20%</c> Mount
 Affix/SimpleDisplayText/QuickMount=Reduces Mount cast time and cooldown for allied Heroes.
 Affix/Tooltip/Append/QuickMount=
 
-Affix/Name/Experienced=Experienced
+Affix/Name/Experienced=Boost
 Affix/Tooltip/Experienced=<c val="#TooltipGreen">+15%</c> <c val="747A84">(+10% per stack)</c> Experience Gain for all allied Heroes.
 Affix/SimpleDisplayText/Experienced=Increases Experience Gain for allied Heroes.
 Affix/Tooltip/Append/Experienced=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="$GalaxyVar:libHRGE_ExperiencedCurrentModifier$*100" precision="0" />%</c>
@@ -2569,6 +2569,10 @@ Affix/Tooltip/Invasion=Enemy Minions:<n/><c val="#TooltipRed">+25%</c> Spawn Rat
 Affix/SimpleDisplayText/Invasion=Enemy Minions become stronger, spawn more frequently, and provide less experience over time.
 Affix/Tooltip/Append/Invasion=<n/><n/>Current Total:<n/><c val="#TooltipRed">+<d ref="(($GalaxyVar:libCore_gv_bALMinionWaveInterval$/$GalaxyVar:libHRGE_InvasionSpawnRate$)-1)*100" precision="1"/>%</c> Spawn Rate<n/><c val="#TooltipRed"><d ref="$GalaxyVar:libHRGE_InvasionExp$*100" precision="1"/>%</c> Minion Experience<n/><c val="#TooltipRed">+<d ref="Behavior,AffixInvasionBehavior,Modification.DamageDealtFraction[Ability]*100" precision="1" player="12" />%</c> Maximum Health and Damage
 
+Affix/Name/VoidRifts=Void Rifts
+Affix/Tooltip/VoidRifts=Void Rifts appear now and every <c val="#TooltipNumbers">180</c> seconds in random locations and spawn random enemy units until destroyed.<n/><n/>The number of spawned rifts increase over time. 
+Affix/SimpleDisplayText/VoidRifts=Void Rifts periodically appear in random locations.
+Affix/Tooltip/Append/VoidRifts=
 
 
 Affix/Name/Possession=Possession
@@ -2719,7 +2723,7 @@ Affix/SimpleDisplayText/SlowStart=AI Teammates are Time Stopped.
 Affix/Tooltip/Append/SlowStart=<n/><n/>Current Total: <c val="#TooltipNumbers"><d ref="Behavior,AffixSlowStartBehavior,Duration" player="3" precision="2"/>s</c> Time Stop
 Behavior/Name/AffixSlowStartBehavior=Slow Start
 
-Affix/Name/PassiveAdvantage=Passive Advantage
+Affix/Name/PassiveAdvantage=Passive Boost
 Affix/Tooltip/PassiveAdvantage=<c val="#TooltipRed">+25%</c> Passive Experience Gain for all enemy Heroes.
 Affix/SimpleDisplayText/PassiveAdvantage=Increases Passive Experience for enemy Heroes.
 Affix/Tooltip/Append/PassiveAdvantage=

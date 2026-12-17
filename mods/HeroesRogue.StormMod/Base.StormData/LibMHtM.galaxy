@@ -426,9 +426,9 @@ bool libMHtM_gf_MMUnderworldCleared () {
     // Implementation
     if (((libMHtM_gv_mMUnderworldSkullCollected[1] >= libMHtM_gv_mMUnderworldTotalSkulls_C) || (libMHtM_gv_mMUnderworldSkullCollected[2] >= libMHtM_gv_mMUnderworldTotalSkulls_C))) {
         if (libMHtM_gv_mMUnderworldSkullCollected[1] > libMHtM_gv_mMUnderworldSkullCollected[2]) {
-            TriggerSendEvent("AffixObjectiveWon");
+            TriggerSendEvent("HRObjectiveWon");
         } else if (libMHtM_gv_mMUnderworldSkullCollected[2] > libMHtM_gv_mMUnderworldSkullCollected[1]) {
-            TriggerSendEvent("AffixObjectiveLost");
+            TriggerSendEvent("HRObjectiveLost");
         }
         return true;
     }

@@ -91,6 +91,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CUnit>
 
   <CUnit id="CallinReinforcementsGoliath" parent="StormSummonActive">
+    <Attributes index="Merc" value="1" />
     <AbilArray Link="stop" />
     <AbilArray Link="AttackAlly" />
     <AbilArray Link="move" />
@@ -124,6 +125,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CUnit>
 
   <CUnit id="CallinReinforcementsHellbat" parent="StormSummonActive">
+    <Attributes index="Merc" value="1" />
     <AbilArray Link="stop" />
     <AbilArray Link="AttackAlly" />
     <AbilArray Link="move" />
@@ -148,5 +150,26 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <BehaviorArray Link="HeroicSummon" />
   </CUnit>
 
+  <CUnit id="VoidRift" parent="StormMinorUnit">
+    <Sight value="9" />
+    <Attributes index="ImmuneToFriendlyAbilities" value="1" />
+    <Collide index="Ground" value="0" />
+    <Collide index="Structure" value="1" />
+    <Collide index="ForceField" value="0" />
+    <LifeStart value="3000" />
+    <LifeMax value="3000" />
+    <AttackTargetPriority value="20" />
+    <TargetingHitTestPriority value="11" />
+    <FlagArray index="AlwaysThreatens" value="1" />
+    <AbilArray Link="HeroGenericSummonedUnitSpecialCaseInteraction" />
+    <BehaviorArray Link="VoidRiftBehavior" />
+    <BehaviorArray Link="VoidRiftUnstoppable" />
+    <Radius value="1.5" />
+    <SeparationRadius value="1" />
+    <InnerRadius value="1.25" />
+    <DeathTime value="1.5" />
+    <Height value="-1" />
+  </CUnit>
+  <CUnit id="VoidRiftMissile" parent="MISSILE_INVULNERABLE" />
 
 </Catalog>

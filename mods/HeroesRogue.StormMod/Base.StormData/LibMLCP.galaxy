@@ -1441,12 +1441,12 @@ bool auto_libMLCP_gf_MMSkyTempleBlessingProgress_TriggerFunc (bool testConds, bo
                 if (UnitGetOwner(libMLCP_gv_mMSkyTemples[lp_templeIndex].lv_temple) == libCore_gv_cOMPUTER_TeamChaos) {
                     controlAmount[libGame_gv_teamChaosIndex_C] += 1;
                     if (controlAmount[libGame_gv_teamChaosIndex_C] == controlRequired) {
-                        TriggerSendEvent("AffixObjectiveLost");
+                        TriggerSendEvent("HRObjectiveLost");
                     }
                 } else if (UnitGetOwner(libMLCP_gv_mMSkyTemples[lp_templeIndex].lv_temple) == libCore_gv_cOMPUTER_TeamOrder) {
                     controlAmount[libGame_gv_teamOrderIndex_C] += 1;
                     if (controlAmount[libGame_gv_teamOrderIndex_C] == controlRequired) {
-                        TriggerSendEvent("AffixObjectiveWon");
+                        TriggerSendEvent("HRObjectiveWon");
                     }
                 }
             }

@@ -36,6 +36,7 @@ const fixed libHRGE_PrivateMedivacCooldown = 60;
 const fixed libHRGE_WeakenModifier = 0.1;
 const fixed libHRGE_QuickMountModifier = 0.5;
 const fixed libHRGE_ExperienceHoarderModifier = 0.2;
+const int libHRGE_VoidRiftsMaxRandomUnits = 120;
 
 fixed libHRGE_InvasionSpawnRate = 0.25;
 fixed libHRGE_InvasionExp = 0.2;
@@ -84,6 +85,10 @@ bool libHRGE_invasionActive;
 int libHRGE_invasionModifier;
 unit libHRGE_payloadBoosterUnit;
 int libHRGE_microTransactionsCounter;
+fixed libHRGE_voidRiftsAmount = 1;
+string[libHRGE_VoidRiftsMaxRandomUnits + 1] libHRGE_voidRiftsUnitTypes;
+int[libHRGE_VoidRiftsMaxRandomUnits + 1] libHRGE_voidRiftsUnitWeights;
+int libHRGE_voidRiftsIndex;
 
 bool libHRGE_achievementNeverLeftSpawn;
 

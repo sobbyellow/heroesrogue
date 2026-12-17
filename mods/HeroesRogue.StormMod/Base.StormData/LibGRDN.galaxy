@@ -262,9 +262,9 @@ bool auto_libGRDN_gf_SpawnSeedDefender_TriggerFunc (bool testConds, bool runActi
 void libGRDN_gf_EndSeedPhase (int lp_winningTeam) {
 
     if (lp_winningTeam == libGame_gv_teamOrderIndex_C) {
-        TriggerSendEvent("AffixObjectiveWon");
+        TriggerSendEvent("HRObjectiveWon");
     } else {
-        TriggerSendEvent("AffixObjectiveLost");
+        TriggerSendEvent("HRObjectiveLost");
     }
     // Automatic Variable Declarations
     // Implementation

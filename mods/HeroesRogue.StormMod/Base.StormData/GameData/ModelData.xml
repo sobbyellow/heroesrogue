@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Catalog>
+  <CModel id="AffixBuddyDrone" parent="Unit">
+    <Model value="Assets\Effects\Storm_Effect_Placeholder_DefenseDrone\Storm_Effect_Placeholder_DefenseDrone.m3" />
+    <SelectionRadius value="0.250000" />
+  </CModel>
+  
 <CModel id="SlivanBossMovetoCenterMovingFX" parent="PersistentSpellFX">
     <Model value="Assets\Effects\Storm_Effect_Anubarak_Base_BurrowCharge_Burrow\Storm_Effect_Anubarak_Base_BurrowCharge_Burrow.m3" />
     <ScaleMax X="1.500000" Y="1.500000" Z="1.500000" />

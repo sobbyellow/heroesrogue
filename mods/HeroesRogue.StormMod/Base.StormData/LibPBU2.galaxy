@@ -557,7 +557,6 @@ void libPBU2_gf_CurateHSUIInitialize () {
     TextExpressionSetToken("Param/Expression/Mythic", "C", StringExternal("Affix/SimpleDisplayText/" + libHRGE_mythicCurse3));
     TextExpressionSetToken("Param/Expression/Mythic", "D", StringExternal("Affix/SimpleDisplayText/" + libHRGE_mythicCurse4));
     TextExpressionSetToken("Param/Expression/Mythic", "E", StringExternal("Affix/SimpleDisplayText/" + libHRGE_mythicCurse5));
-    TextExpressionSetToken("Param/Expression/Mythic", "F", StringExternal("Affix/SimpleDisplayText/" + libHRGE_mythicCurse6));
     libNtve_gf_SetDialogItemTooltip(libPBU2_difficultyDialogMythic, StringExternal("Button/Tooltip/Mythic") + TextExpressionAssemble("Param/Expression/Mythic"), PlayerGroupAll());
 
     DialogControlSetEnabled(libPBU2_difficultyDialogNormal, PlayerGroupAll(), false);

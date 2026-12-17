@@ -526,15 +526,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </Modification>
 </CBehaviorBuff>
 
-<CBehaviorBuff id="NightElfBondMalfurion" parent="CarryBehaviorParent">
-  <PeriodicEffect value="NightElfBondMalfurionOrderSet" />
-  <Period value="0.25" />
-  <Modification>
-    <UnifiedMoveSpeedFactor value="0.3" />
-    <VitalRegenArray index="Energy" value="497" />
-  </Modification>
-</CBehaviorBuff>
-
 <CBehaviorBuff id="AffixBlindfoldedBehavior" parent="CarryBehaviorParent">
   <Modification>
     <SightBonus value="-1" />
@@ -1415,6 +1406,40 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   
   <CBehaviorBuff id="ReinforcementsGoliathAttackMonitorBehavior">
     <DisableValidatorArray value="SourceWeaponFiring" />
+  </CBehaviorBuff>
+  
+  <CBehaviorBuff id="VoidRiftRevealed" parent="StormReveal">
+    <Period value="0.25" />
+    <PeriodicEffect value="VoidRiftRevealerSearch" />
+  </CBehaviorBuff>
+  <CBehaviorBuff id="VoidRiftBehavior">
+    <Period value="20" />
+    <PeriodicEffect value="VoidRiftPeriodicDummy" />
+    <InitialEffect value="VoidRiftPeriodicDummy" />
+  </CBehaviorBuff>
+  <CBehaviorBuff id="VoidRiftUnstoppable" parent="StormUnstoppableParent" />
+  
+  <CBehaviorBuff id="VoidRiftBuff">
+    <Modification>
+      <DamageDealtFraction index="Basic" value="0" />
+      <DamageDealtFraction index="Ability" value="0" />
+      <VitalMaxFractionArray index="Life" value="0" />
+      <VitalMaxFractionArray index="Shields" value="0" />
+    </Modification>
+  </CBehaviorBuff>
+  <CBehaviorBuff id="VoidRiftOrderBehavior">
+    <PeriodicEffect value="VoidRiftSearchForEnemies" />
+    <Period value="1" />
+  </CBehaviorBuff>
+
+  <CBehaviorBuff id="VoidRiftHallucination">
+    <Modification>
+      <StateFlags index="Hallucination" value="1" />
+      <AbilLinkDisableArray value="MapMechanicAbilityInstant" />
+      <AbilLinkDisableArray value="MapMechanicAbilityTarget" />
+      <AbilLinkDisableArray value="MapMechanicAbilityTarget2" />
+    </Modification>
+    <BehaviorFlags index="EnabledWhileDead" value="1" />
   </CBehaviorBuff>
 
 </Catalog>

@@ -555,6 +555,12 @@ void libMLBD_gf_MMBOEDuelEnd () {
     // Variable Initialization
     lv_losingTeam = libGame_gf_EnemyTeam(libMLBD_gv_mMBOEEventWinningTeam);
 
+    if (libMLBD_gv_mMBOEEventWinningTeam == libGame_gv_teamOrderIndex_C) {
+        TriggerSendEvent("HRObjectiveWon");
+    } else {
+        TriggerSendEvent("HRObjectiveLost");
+    }
+
     // Implementation
     libMLBD_gv_mMBOESuppressExplosions = true;
     TriggerEnable(libMLBD_gt_MMBOEDuelDurationTimer, false);

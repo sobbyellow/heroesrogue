@@ -1610,9 +1610,9 @@ bool libBBAY_gt_MMBBCannonballsBallsHandedIn_Func (bool testConds, bool runActio
     libBBAY_gf_MMBBCannonballsSetHeroCannonballsCount(lv_handInPlayer, lv_handInHeroUnit, (libBBAY_gf_MMBBCannonballsHeroCannonballsCount(lv_handInPlayer, lv_handInHeroUnit) - lv_cannonballsHandedIn));
     if ((libBBAY_gf_MMBBCannonballsTeamCannonballsCount(lv_handInTeam) >= libBBAY_gf_MMBBCannonballsPirateShipCost(lv_handInTeam))) {
         if (lv_handInTeam == libGame_gv_teamOrderIndex_C) {
-            TriggerSendEvent("AffixObjectiveWon");
+            TriggerSendEvent("HRObjectiveWon");
         } else {
-            TriggerSendEvent("AffixObjectiveLost");
+            TriggerSendEvent("HRObjectiveLost");
         }
         libBBAY_gv_mMBBEventsStarted[lv_handInTeam] += 1;
         libGame_gf_DropLootBannerinSconce(libBBAY_gv_mMBBBlackheartsLootBannerSconce, libGame_gv_players[lv_handInPlayer].lv_lootContent.lv_loot_Banner.lv_bannerID, lv_handInPlayer, true);
