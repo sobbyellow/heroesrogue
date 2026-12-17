@@ -589,7 +589,11 @@ void libHRGE_Pause(bool pause) {
     }
 
     // Map specific pause logic
-    if (libCore_gv_mAPMapStringID == "Volskaya" && libHRGE_PauseVLSKTrigger != null) {
+    if (libCore_gv_mAPMapStringID == "Warhead Junction" && libHRGE_PauseMSC2Trigger != null) {
+        TriggerExecute(libHRGE_PauseMSC2Trigger, true, false);
+    } else if (libCore_gv_mAPMapStringID == "AlteracPass" && libHRGE_PauseMMAPTrigger != null) {
+        TriggerExecute(libHRGE_PauseMMAPTrigger, true, false);
+    } else if (libCore_gv_mAPMapStringID == "Volskaya" && libHRGE_PauseVLSKTrigger != null) {
         TriggerExecute(libHRGE_PauseVLSKTrigger, true, false);
     } else if (libCore_gv_mAPMapStringID == "CursedHollow") {
         libMapM_gf_PauseUnpauseCurseHollowTimers(pause);
@@ -6093,6 +6097,8 @@ void libHRGE_InitTriggers () {
     libHRGE_PauseMHMUTrigger = TriggerCreate("libMHMU_PauseTrigger_Func");
     libHRGE_PauseMLBDTrigger = TriggerCreate("libMLBD_PauseTrigger_Func");
     libHRGE_PauseSCHOTrigger = TriggerCreate("libSCHO_PauseTrigger_Func");
+    libHRGE_PauseMMAPTrigger = TriggerCreate("libMMAP_PauseTrigger_Func");
+    libHRGE_PauseMSC2Trigger = TriggerCreate("libMSC2_PauseTrigger_Func");
 
     libHRGE_InitTriggers_completed = true;
 }
@@ -7908,6 +7914,8 @@ void libHRGE_InitMaps() {
     libHRGE_RegisterMap("BattlefieldOfEternity", libHRGE_textureBattlefieldOfEternity, "battlefieldofeternity.stormmap");
     libHRGE_RegisterMap("BraxisHoldout", libHRGE_textureBraxisHoldout, "braxisholdout.stormmap");
     libHRGE_RegisterMap("Volskaya", libHRGE_textureVolskaya, "volskayafoundry.stormmap");
+    libHRGE_RegisterMap("AlteracPass", libHRGE_textureAlteracPass, "alteracpass.stormmap");
+    libHRGE_RegisterMap("Warhead Junction", libHRGE_textureWarheadJunction, "warheadjunction.stormmap");
 
     libHRGE_InitMaps_completed = true;
 }

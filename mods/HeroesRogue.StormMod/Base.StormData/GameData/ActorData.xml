@@ -709,4 +709,9 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Missile value="VoidRiftMissile" />
   </CActorAction>
 
+  <CActorSplat id="CallinReinforcementsCursorSplat" parent="StormGuideVisualCircle" abil="CallinReinforcements">
+    <Model value="HRAOECursorFantasy" />
+    <Scale value="2.000000,2.00000,2.00000" />
+  </CActorSplat>
+
 </Catalog>

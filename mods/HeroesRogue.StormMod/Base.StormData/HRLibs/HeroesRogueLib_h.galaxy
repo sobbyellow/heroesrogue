@@ -27,7 +27,7 @@ const int libHRGE_maxSkinsDialogs = 9;
 const int libHRGE_maxAchievements = libHRGE_maxHeroes + 11;
 const int libHRGE_maxGeneralBehaviors = 1000;
 const int libHRGE_maxScalingTriggers = 1000;
-const int libHRGE_maxMaps = 13;
+const int libHRGE_maxMaps = 15;
 
 const int libHRGE_affixTypeBoon     = 1;
 const int libHRGE_affixTypeCurse    = 2;
@@ -537,6 +537,8 @@ const string libHRGE_textureTombOfTheSpiderQueen = "Assets/Textures/storm_ui_map
 const string libHRGE_textureTowersOfDoom = "Assets/Textures/storm_ui_mapselection_towersofdoom.dds";
 const string libHRGE_textureBraxisHoldout = "Assets/Textures/storm_ui_mapselection_braxisholdout.dds";
 const string libHRGE_textureVolskaya = "Assets/Textures/storm_ui_mapselection_volskaya.dds";
+const string libHRGE_textureAlteracPass = "Assets/Textures/storm_ui_mapselection_alterac_pass.dds";
+const string libHRGE_textureWarheadJunction = "Assets/Textures/storm_ui_mapselection_warhead_junction.dds";
 const string libHRGE_textureHeroSelf = "Assets/Textures/icon_overlay_self.dds";
 const string libHRGE_textureHeroAlly = "Assets/Textures/icon_overlay_ally.dds";
 const string libHRGE_textureHeroEnemy = "Assets/Textures/icon_overlay_enemy.dds";
@@ -1153,6 +1155,8 @@ trigger libHRGE_PauseMLCPTrigger;
 trigger libHRGE_PauseMHMUTrigger;
 trigger libHRGE_PauseMLBDTrigger;
 trigger libHRGE_PauseSCHOTrigger;
+trigger libHRGE_PauseMMAPTrigger;
+trigger libHRGE_PauseMSC2Trigger;
 trigger libHRGE_AffixHotkeyPressedTrigger;
 trigger libHRGE_ObjectiveWonTrigger;
 trigger libHRGE_ObjectiveLostTrigger;

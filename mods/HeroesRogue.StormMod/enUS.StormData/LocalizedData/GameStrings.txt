@@ -337,6 +337,8 @@ Label/Name/MapHanamura=Hanamura Temple
 Label/Name/MapBattlefieldOfEternity=Battlefield of Eternity
 Label/Name/MapBraxisHoldout=Braxis Holdout
 Label/Name/MapVolskaya=Volskaya Foundry
+Label/Name/MapAlteracPass=Alterac Pass
+Label/Name/MapWarhead Junction=Warhead Junction
 Label/Name/MapVersus=vs.
 
 Message/AchievementsReset=<c val="FFDE36">All achievements have been reset!</c>
@@ -710,10 +712,10 @@ Affix/SimpleDisplayText/EmergencyMeasure=Teammates gain a Shield on fatal damage
 Affix/Tooltip/Append/EmergencyMeasure=
 
 Affix/Name/CriticalMass=Critical Mass
-Affix/Tooltip/CriticalMass=Getting a Takedown will refresh the cooldown on all of your Abilities.
-Affix/Tooltip/CriticalMass/Cho=Getting a Takedown will refresh the cooldown on all of your and Gall's Abilities.
-Affix/Tooltip/CriticalMass/Gall=Getting a Takedown will refresh the cooldown on all of your and Cho's Abilities.
-Affix/SimpleDisplayText/CriticalMass=Takedowns refresh Ability cooldowns.
+Affix/Tooltip/CriticalMass=Getting a Takedown will refresh the cooldown on your Heroic, Trait, and Basic Abilities.
+Affix/Tooltip/CriticalMass/Cho=Getting a Takedown will refresh the cooldown on your and Gall's Heroic, Trait, and Basic Abilities.
+Affix/Tooltip/CriticalMass/Gall=Getting a Takedown will refresh the cooldown on your and Cho's Heroic, Trait, and Basic Abilities.
+Affix/SimpleDisplayText/CriticalMass=Takedowns refresh Heroic, Trait, and Basic Abilities.
 Affix/Tooltip/Append/CriticalMass=
 
 Affix/Name/NazeeboTantrum=Tantrum
@@ -2494,8 +2496,8 @@ Affix/SimpleDisplayText/Cleanse=<c val="dd5588">Active:</c> Activate to make an 
 Affix/Tooltip/Append/Cleanse=<n/><n/>Cooldown: <c val="#TooltipNumbers"><d ref="Abil,TalentCleanse,Cost[0].Cooldown.TimeUse" precision="2"/></c> seconds<n/>Unstoppable Duration: <c val="#TooltipNumbers"><d ref="Behavior,TalentCleanseBuff,Duration" precision="2"/></c> seconds
 
 Affix/Name/CallinReinforcements=Call in Reinforcements
-Affix/Tooltip/CallinReinforcements=<c val="#TooltipNumbers">Cooldown: 120 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to call in <c val="#TooltipNumbers">3</c> Goliaths and <c val="#TooltipNumbers">2</c> Hellbats to fight for you.
-Affix/SimpleDisplayText/CallinReinforcements=<c val="dd5588">Active:</c> Activate to call in a wave of Goliaths and Hellbats.
+Affix/Tooltip/CallinReinforcements=<c val="#TooltipNumbers">Cooldown: 120 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to call in <c val="#TooltipNumbers">3</c> Goliaths and <c val="#TooltipNumbers">2</c> Hellbats to fight for you anywhere on the map.
+Affix/SimpleDisplayText/CallinReinforcements=<c val="dd5588">Active:</c> Activate to call in a wave of Goliaths and Hellbats anywhere on the map.
 Affix/Tooltip/Append/CallinReinforcements=
 Button/Name/CallinReinforcements=Call in Reinforcements
 Button/SimpleDisplayText/CallinReinforcements=Call in a wave of Goliaths and Hellbats.
