@@ -128,6 +128,11 @@ void libHRGE_ModifyAllCooldowns (unit targetUnit, fixed cooldownChange, bool inc
     string abilLink;
     string cooldownLink;
     string chargeLink;
+    fixed chargeRegen;
+    fixed chargeRegenFull;
+    fixed chargeUsed;
+    fixed chargesToRestore;
+    int chargeMax;
     int player = UnitGetOwner(targetUnit);
     int ability = 1;
     int maxAbilities = libGame_gv_players[player].lv_heroData.lv_numberOfAbilities;
@@ -158,7 +163,19 @@ void libHRGE_ModifyAllCooldowns (unit targetUnit, fixed cooldownChange, bool inc
                 }
                 UnitModifyCooldown(targetUnit, cooldownLink, cooldownChange, c_cooldownOperationAdd);
                 if (libGame_gv_players[player].lv_heroData.lv_abilities[ability].lv_usesCharges || chargeLink != "") {
-                    UnitAddChargeRegenRemaining(targetUnit, chargeLink, cooldownChange);
+                    chargeMax = CatalogFieldValueGetAsInt(c_gameCatalogAbil, abilLink, "Cost[0].Charge.CountMax", player);
+                    chargeUsed = UnitGetChargeUsed(targetUnit, chargeLink);
+                    chargeRegen = UnitGetChargeRegen(targetUnit, chargeLink);
+                    chargeRegenFull = UnitGetChargeRegenFull(targetUnit, chargeLink, false);
+                    if (cooldownChange < 0 && chargeUsed > 0 && -cooldownChange >= chargeRegen) {
+                        chargesToRestore = MinI(1 + FloorI((-cooldownChange - chargeRegen) / chargeRegenFull), FloorI(chargeUsed));
+                        UnitAddChargeUsed(targetUnit, chargeLink, -chargesToRestore);
+                        if (chargesToRestore < chargeUsed) {
+                            UnitAddChargeRegenRemaining(targetUnit, chargeLink, (chargesToRestore * chargeRegenFull) + cooldownChange);
+                        }
+                    } else {
+                        UnitAddChargeRegenRemaining(targetUnit, chargeLink, cooldownChange);
+                    }
                 }
             }
         }
@@ -5565,6 +5582,10 @@ bool libHRGE_TestCommandTrigger_Func (bool testConds, bool runActions) {
             TextExpressionSetToken("Message/TestCommand/CooldownSet", "A", StringToText(instance));
             libHRGE_DisplayChatMessage(TextExpressionAssemble("Message/TestCommand/CooldownSet"));
         }
+    } else if (chatMessage == "modifycooldowns" || chatMessage == "mc") {
+        TextExpressionSetToken("Message/TestCommand/ModifyCooldowns", "A", FixedToText(StringToFixed(argument1), 2));
+        libHRGE_DisplayChatMessage(TextExpressionAssemble("Message/TestCommand/ModifyCooldowns"));
+        libHRGE_ModifyAllCooldowns(libHRGE_PlayerGetHeroUnit(libHRGE_player), StringToFixed(argument1), true, true, true);
     } else if (chatMessage == "forcepause") {
         libHRGE_DisplayChatMessage(StringExternal("Message/TestCommand/ForcedPause"));
         libHRGE_Pause(true);
@@ -5698,6 +5719,8 @@ void libHRGE_TestCommandTrigger_Init () {
     libHRGE_AddTestCommand("forcequeue");
     libHRGE_AddTestCommand("fq");
     libHRGE_AddTestCommand("enablecheatcommands");
+    libHRGE_AddTestCommand("modifycooldowns");
+    libHRGE_AddTestCommand("mc");
 }
 
 bool libHRGE_DifficultyUnitCreated_Func (bool testConds, bool runActions) {
@@ -7023,6 +7046,7 @@ void libHRGE_ResolveImmediateTriggers() {
     int i;
     int j;
     int k;
+    bool resolving;
     for (i = 1; i <= instanceCount; i += 1) {
         instance = UserDataInstance(libHRGE_affixUserData, i);
         if (instance == "" || instance == null) { continue; }
@@ -7056,8 +7080,11 @@ void libHRGE_ResolveImmediateTriggers() {
     } 
 
     for (i = 1; i <= libCore_gv_bALMaxPlayers; i += 1) {
-        for (;; k += 1) {
-            if (k > libHRGE_scalingIndex) { break; }
+        resolving = true;
+        for (k = 1; resolving; k += 1) {
+            if (k > libHRGE_scalingIndex) {
+                resolving = false;
+            }
             libHRGE_ResolveScaling(k, i);
         }
     }

@@ -1786,13 +1786,10 @@
             <String String="PlayerEffectUsed libHRGE_VoidRiftsSpawnRandomUnit VoidRiftSpawnRandomUnitDummy">
                 <Field Id="Trigger" Index="2" />
             </String>
-            <String String="HeroLevelUp libHRGE_VoidRiftsLevelUp">
+            <String String="OncePerGame libHRGE_VoidRiftsOncePerGame">
                 <Field Id="Trigger" Index="3" />
             </String>
-            <String String="OncePerGame libHRGE_VoidRiftsOncePerGame">
-                <Field Id="Trigger" Index="4" />
-            </String>
-            <Int Int="5">
+            <Int Int="4">
                 <Field Id="TriggerCount" />
             </Int>
         </Instances>
@@ -12708,7 +12705,7 @@
             <String String="Assets/Textures/storm_ui_icon_garrosh_armor_up.dds">
                 <Field Id="Icon" />
             </String>
-            <String String="Legendary">
+            <String String="Epic">
                 <Field Id="Rarity" />
             </String>
             <String String="Garrosh">
@@ -14228,6 +14225,114 @@
             </String>
             <Int Int="6">
                 <Field Id="ScalingCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Incubation">
+            <String String="Assets/Textures/affix_icon_incubation.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <String String="UnitDied libHRGE_IncubationUnitDied">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="NuclearArsenal">
+            <String String="Assets/Textures/affix_icon_nuke.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Type" />
+            </Int>
+            <String String="12 Effect,NuclearArsenalDamage,Amount 0.04">
+                <Field Id="Scaling" />
+            </String>
+            <Int Int="1">
+                <Field Id="ScalingCount" />
+            </Int>
+            <String String="Timer libHRGE_NuclearArsenalTimerElapsed 20 0 1 1">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Inspired">
+            <String String="Assets/Textures/affix_icon_inspire.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="12 PerStackDelta Add Behavior,InspirationBuff,Duration 12">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="Extermination">
+            <String String="Assets/Textures/affix_icon_extermination.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Quest libHRGE_ExterminationQuest">
+                <Field Id="Trigger" />
+            </String>
+            <String String="PlayerEffectUsed libHRGE_ExterminationQuestComplete ExterminationQuestComplete">
+                <Field Id="Trigger" Index="1" />
+            </String>
+            <String String="NPCTakedown libHRGE_ExterminationNpcTakedown">
+                <Field Id="Trigger" Index="2" />
+            </String>
+            <Int Int="3">
+                <Field Id="TriggerCount" />
+            </Int>
+            <String String="ExterminationTokenCounter 1.0">
+                <Field Id="QuestRetain" />
+            </String>
+            <Int Int="1">
+                <Field Id="QuestRetainCount" />
+            </Int>
+        </Instances>
+        <Instances Id="ExperienceMagnet">
+            <String String="Assets/Textures/affix_icon_globes_4.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="11 PerStackDelta Multiply Effect,ExperienceGlobeMagnetSearch,AreaArray[0].Radius 2">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="SwiftStorm">
+            <String String="Assets/Textures/affix_icon_swift_storm.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="OncePerGame libHRGE_SwiftStormOncePerGame">
+                <Field Id="Trigger" />
+            </String>
+            <Int Int="1">
+                <Field Id="TriggerCount" />
             </Int>
         </Instances>
     </CUser>

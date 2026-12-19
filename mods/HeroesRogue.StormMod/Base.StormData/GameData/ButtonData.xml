@@ -52,4 +52,12 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Icon value="Assets\Textures\affix_icon_call_in_reinforcements.dds" />
   </CButton>
 
+  <CButton id="NuclearArsenal" parent="StormButtonParent">
+      <Icon value="Assets/Textures/affix_icon_nuke.dds"/>
+  </CButton>
+
+  <CButton id="ExterminationTokenCounter" parent="StormButtonParent">
+    <Icon value="Assets\Textures\affix_icon_extermination.dds" />
+  </CButton>
+
 </Catalog>

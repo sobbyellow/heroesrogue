@@ -713,5 +713,29 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Model value="HRAOECursorFantasy" />
     <Scale value="2.000000,2.00000,2.00000" />
   </CActorSplat>
+  
+  <CActorModel id="NuclearArsenalWarningFX" parent="StormModelAnimationStyleContinuous">
+    <On Terms="Effect.NuclearArsenalCreatePersistent.Start; At Effect" Send="Create" />
+    <On Terms="Effect.NuclearArsenalCreatePersistent.Stop" Send="Destroy" />
+    <On Terms="ActorCreation" Send="TimerSet 3.75 MissileTimer" />
+    <On Terms="TimerExpired; TimerName MissileTimer" Send="Create TychusOdinRagnarokMissilesNuclearBlastMissileDropFX" />
+    <Model value="TychusOdinNuclearBlastWarning" />
+    <VisibilityShape Shape="NuclearArsenalVisibilityShape" />
+    <Scale value="2" />
+  </CActorModel>
+  <CActorModel id="NuclearArsenalExplosionFX" parent="StormModelAnimationStyleOneShot">
+    <Remove Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentPlayOnce" />
+    <On Terms="Effect.NuclearArsenalSearchArea.Start; At Effect" Send="Create" />
+    <On Terms="ActorCreation" Send="AnimPlay Death Death 0 -1.000000 -1.000000 2.000000 AsTimeScale" />
+    <On Terms="AnimDone; AnimName Death" Send="Destroy" />
+    <On Terms="ActorCreation" Send="Create TychusOdinRagnarokMissilesNuclearBlastExplosionSound" />
+    <Model value="TychusOdinNuclearBlastExplosion" />
+    <VisibilityShape Shape="NuclearArsenalVisibilityShape" />
+    <Scale value="2" />
+  </CActorModel>
+  <CShapeArc id="NuclearArsenalVisibilityShape">
+    <Arc value="360" />
+    <Radius value="10" />
+  </CShapeArc>
 
 </Catalog>

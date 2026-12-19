@@ -3326,22 +3326,6 @@ bool libHRGE_VoidRiftsTimerElapsed(bool testConds, bool runActions) {
     }
     return true;
 }
-bool libHRGE_VoidRiftsLevelUp(bool testConds, bool runActions) {
-    int player = libGame_gf_HeroLevelUpPlayer();
-    int level = libGame_gf_HeroLevelUpLevel();
-    fixed modifier;
-    if (testConds) {
-        if (player != libHRGE_enemy) {
-            return false;
-        }
-    }
-    modifier = Pow(1.03, MaxF(0, level)) - 1;
-    CatalogReferenceModify("Behavior,VoidRiftBuff,Modification.DamageDealtFraction[Basic]", libHRGE_teamChaos, FixedToString(modifier, 2), c_upgradeOperationSet);
-    CatalogReferenceModify("Behavior,VoidRiftBuff,Modification.DamageDealtFraction[Ability]", libHRGE_teamChaos, FixedToString(modifier, 2), c_upgradeOperationSet);
-    CatalogReferenceModify("Behavior,VoidRiftBuff,Modification.VitalMaxFractionArray[Life]", libHRGE_teamChaos, FixedToString(modifier, 2), c_upgradeOperationSet);
-    CatalogReferenceModify("Behavior,VoidRiftBuff,Modification.VitalMaxFractionArray[Shields]", libHRGE_teamChaos, FixedToString(modifier, 2), c_upgradeOperationSet);
-    return true;
-}
 bool libHRGE_VoidRiftsPeriodic(bool testConds, bool runActions) {
     unit caster = EventPlayerEffectUsedUnit(c_effectUnitCaster);
     fixed radius = 6;
@@ -3453,11 +3437,11 @@ bool libHRGE_VoidRiftsSpawnRandomUnit(bool testConds, bool runActions) {
     }
     if (unitType == "JainaWaterElemental" || unitType == "KerriganUltralisk" || unitType == "AzmodanDemonicInvasionDemonGrunt"
     || (UnitTypeTestAttribute(unitType, c_unitAttributeHeroic))) {
-        UnitBehaviorAdd(createdUnit, "VoidRiftOrderBehavior", caster, 1);
+        UnitBehaviorAdd(createdUnit, "AttackNearestTargetBehavior", caster, 1);
     }
     UnitBehaviorAdd(createdUnit, "VoidRiftHallucination", caster, 1);
     UnitBehaviorAdd(createdUnit, "Hallucination", caster, 1);
-    UnitBehaviorAdd(createdUnit, "VoidRiftBuff", caster, 1);
+    UnitBehaviorAdd(createdUnit, "SimpleScalingBehavior", caster, UnitLevel(libHRGE_PlayerGetHeroUnit(libHRGE_enemy)));
     UnitSetPropertyFixed(createdUnit, c_unitPropLifeRegen, MaxF(0, UnitGetPropertyFixed(createdUnit, c_unitPropLifeRegen, true)));
     UnitBehaviorRemove(createdUnit, "LocustTimedLife", 1);
     UnitBehaviorRemove(createdUnit, "ArthasArmyOfTheDeadGhoulTimedLife", 1);
@@ -3470,5 +3454,133 @@ bool libHRGE_VoidRiftsSpawnRandomUnit(bool testConds, bool runActions) {
     UnitBehaviorRemove(createdUnit, "ZagaraHydraliskTimedLife", 1);
     libNtve_gf_SendActorMessageToUnit(createdUnit, "SetTintColor {125,50,125 1}");
 
+    return true;
+}
+
+// ============================================================
+// Incubation
+// ============================================================
+bool libHRGE_IncubationUnitDied (bool testConds, bool runActions) {
+    unit eventUnit = EventUnit();
+    string unitType = UnitGetType(eventUnit);
+    int player = UnitGetOwner(eventUnit);
+    int team = libGame_gf_TeamNumberOfPlayer(player);
+    int random;
+    point deadPoint = UnitGetPosition(eventUnit);
+    unit locust;
+
+    if (testConds) {
+        if (unitType == "AbathurLocustBombardStrain" || unitType == "AbathurLocustNormal"
+        || unitType == "AbathurLocustAssaultStrain") {
+            return false;
+        }
+        if (team != libHRGE_teamChaosIndex) {
+            return false;
+        }
+        if (UnitTestState(eventUnit, c_unitStateHallucination)) {
+            return false;
+        }
+        if (UnitTypeTestFlag(unitType, c_unitFlagMissile) || UnitTypeTestFlag(unitType, c_unitFlagUnselectable) || UnitTypeTestFlag(unitType, c_unitFlagUntargetable)) {
+            return false;
+        }
+        if (!UnitTypeTestAttribute(unitType, c_unitAttributeHeroic) && RandomInt(1, 100) <= 15) {
+            return false;
+        }
+    }
+    random = RandomInt(1, 3);
+
+    if (random == 1) {
+        libNtve_gf_CreateUnitsWithDefaultFacing(1, "AbathurLocustBombardStrain", c_unitCreateIgnorePlacement, libHRGE_teamChaos, deadPoint, null);
+    } else if (random == 2) {
+        libNtve_gf_CreateUnitsWithDefaultFacing(1, "AbathurLocustAssaultStrain", c_unitCreateIgnorePlacement, libHRGE_teamChaos, deadPoint, null);
+    } else {
+        libNtve_gf_CreateUnitsWithDefaultFacing(1, "AbathurLocustNormal", c_unitCreateIgnorePlacement, libHRGE_teamChaos, deadPoint, null);
+    }
+    locust = UnitLastCreated();
+    UnitBehaviorAdd(locust, "SimpleScalingBehavior", locust, UnitLevel(libHRGE_PlayerGetHeroUnit(libHRGE_enemy)));
+    UnitSetPropertyFixed(locust, c_unitPropLifeRegen, -UnitGetPropertyFixed(locust, c_unitPropLifeMax, true) * 0.03);
+    UnitBehaviorRemove(locust, "AbathurLocustKillCreditAura", 1);
+    UnitCreateAIThinkTree(locust);
+    
+    return true;
+}
+
+// ============================================================
+// Nuclear Arsenal
+// ============================================================
+bool libHRGE_NuclearArsenalTimerElapsed (bool testConds, bool runActions) {
+    unitgroup nuclearTargets;
+    unitgroup alliedStructures;
+    fixed excludeStructuresRadius = 11;
+    fixed nukeRandomRadius = 25;
+    unit selectedUnit;
+    point selectedUnitPoint;
+    point randomPoint;
+
+    while (true) {
+        nuclearTargets = libHRGE_UnitGroupFilter(libHRGE_filterAllAllies);
+        alliedStructures = libHRGE_UnitGroupFilter(libHRGE_filterAlliedStructures);
+        UnitGroupRemoveUnitGroup(nuclearTargets, alliedStructures);
+        selectedUnit = UnitGroupRandomUnit(nuclearTargets, c_unitCountAlive);
+        selectedUnitPoint = UnitGetPosition(selectedUnit);
+        randomPoint = RegionRandomPoint(RegionCircle(selectedUnitPoint, nukeRandomRadius));
+
+        if (PointPathingPassable(randomPoint) && UnitGroupCount(UnitGroupSearch(null, libHRGE_teamOrder, randomPoint, excludeStructuresRadius, libHRGE_filterAlliedStructures.unitFilter, 0), c_unitCountAlive) <= 0) {
+            UnitCreateEffectPoint(libGame_gv_teams[libHRGE_teamChaosIndex].lv_core, "NuclearArsenalCreatePersistent", randomPoint);
+            SoundPlayAtPoint(SoundLink("Tychus_Odin_Nuclear_Blast_Launch", -1), PlayerGroupAll(), randomPoint, 1, 100, 0);
+            VisRevealArea(libHRGE_player, RegionCircle(randomPoint, 10), 7.5, false);
+            TimerStart(libHRGE_GetCurrentAffixTimer(), 20, false, c_timeGame);
+            return true;
+        }
+        libHRGE_Wait(0.0625, c_timeGame);
+    }
+    
+    return true;
+}
+
+// ============================================================
+// Extermination
+// ============================================================
+bool libHRGE_ExterminationQuest (bool testConds, bool runActions) {
+    libHRGE_AddPlayerBehavior(libHRGE_player, "ExterminationTokenCounter", 1, false);
+    return true;
+}
+bool libHRGE_ExterminationQuestComplete (bool testConds, bool runActions) {
+    if (testConds) {
+        if (libHRGE_AffixQuestDone(libHRGE_instanceExtermination)) {
+            return false;
+        }
+    }
+    libHRGE_QueueBoon(libHRGE_rarityUncommon, 2, false, false);
+    libHRGE_SetAffixQuestDone(libHRGE_instanceExtermination, true);
+    
+    return true;
+}
+bool libHRGE_ExterminationNpcTakedown (bool testConds, bool runActions) {
+    int killingPlayer = libGame_gf_HeroParticipatedInNPCTakedownKillingPlayer();
+    unit eventUnit = libGame_gf_HeroParticipatedInNPCTakedownMinion();
+    string unitType = UnitGetType(eventUnit);
+    unit playerUnit = libGame_gv_players[killingPlayer].lv_heroUnit;
+    if (testConds) {
+        if (!UnitTypeTestAttribute(unitType, c_unitAttributeMinion) || !UnitFilterMatch(eventUnit, killingPlayer, UnitFilter(0, 0, (1 << c_targetFilterCreep) | (1 << c_targetFilterMerc), 0))) {
+            return false;
+        }
+        if (!UnitHasBehavior2(playerUnit, "ExterminationTokenCounter")) {
+            return false;
+        }
+    }
+
+    UnitCreateEffectUnit(playerUnit, "ExterminationAddTokenCount", playerUnit);
+
+    return true;
+}
+// ============================================================
+// Swift Storm
+// ============================================================
+bool libHRGE_SwiftStormOncePerGame (bool testConds, bool runActions) {
+    int i;
+    for (i = 1; i <= 5; i += 1) {
+        libHRGE_AddTalent(i, "GenericTalentSwiftStorm");
+    }
     return true;
 }

@@ -389,6 +389,7 @@ Message/TestCommand/PrintHeroIndex=Player ~A~: ~B~
 Message/TestCommand/Teleport=Teleports the player to a point.<n/>teleport <x> <y>
 Message/TestCommand/Teleported=Teleported player to ~A~.
 Message/TestCommand/Viking=Adding ~A~ to unit ~B~.
+Message/TestCommand/ModifyCooldowns=Modifying all cooldowns by ~A~.
 Message/CheatsEnabled=Cheats enabled!
 Message/DebugEnabled=Debug mode enabled!
 Message/MapHandlerRunning=Map manager is <c val="#TooltipGreen">active</c>.
@@ -2503,6 +2504,28 @@ Button/Name/CallinReinforcements=Call in Reinforcements
 Button/SimpleDisplayText/CallinReinforcements=Call in a wave of Goliaths and Hellbats.
 Button/Tooltip/CallinReinforcements=Activate to call in <c val="#TooltipNumbers">3</c> Goliaths and <c val="#TooltipNumbers">2</c> Hellbats to fight for you.
 
+Affix/Name/Inspired=Inspired
+Affix/Tooltip/Inspired=<c val="#TooltipGreen">+12s</c> Allied Minion Inspiration Buff Duration
+Affix/SimpleDisplayText/Inspired=Increases Minion Inspiration buff duration.
+Affix/Tooltip/Append/Inspired=
+
+Affix/Name/Extermination=Extermination
+Affix/Tooltip/Extermination=<img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C" width="20" height="22"/><c val="#TooltipQuest">Quest:</c> Kill enemy Minions. Retain progress between rounds.<n/><n/><c val="#TooltipQuest">Reward (500 Stacks):</c> <c val="#TooltipGreen">+2</c> <c val="00ff55">Uncommon Boons</c> with a chance for higher rarity boons.
+Affix/SimpleDisplayText/Extermination=<c val="#TooltipQuest">Quest:</c> Kill enemy Minions to obtain Boons.
+Affix/Tooltip/Append/Extermination=
+Button/Name/ExterminationTokenCounter=Extermination
+Button/Tooltip/ExterminationTokenCounter=<c val="#TooltipQuest">Killed Minions: <c val="#TooltipNumbers"><d ref="$BehaviorStackCount:ExterminationTokenCounter$"/> / <d ref="Behavior,ExterminationTokenCounter,Max"/></c>
+
+Affix/Name/ExperienceMagnet=XP Magnet
+Affix/Tooltip/ExperienceMagnet=<c val="#TooltipGreen">+100%</c> Experience Globe Collection Range
+Affix/SimpleDisplayText/ExperienceMagnet=Increases experience globe collection range.
+Affix/Tooltip/Append/ExperienceMagnet=
+
+Affix/Name/SwiftStorm=Swift Storm
+Affix/Tooltip/SwiftStorm=You and allied Heroes no longer dismount when taking damage.
+Affix/SimpleDisplayText/SwiftStorm=You and allied Heroes no longer dismount when taking damage.
+Affix/Tooltip/Append/SwiftStorm=
+
 
 Affix/Name/MoreOptions=More Options
 Affix/Tooltip/MoreOptions=<c val="#TooltipGreen">+1</c> Option when selecting Boons or Curses.<n/><c val="#TooltipGreen">+2</c> Boon and Curse Rerolls.
@@ -2658,7 +2681,7 @@ Affix/SimpleDisplayText/RaenaKnight=Shrines passively convert to the enemy Team.
 Affix/Tooltip/Append/RaenaKnight=
 
 Affix/Name/Fortifications=Fortifications
-Affix/Tooltip/Fortifications=Several enemy Towers with appear around the map. These Towers reveal everything in range and have <c val="#TooltipNumbers">50%</c> Base Maximum Health.<n/><n/>Additional stacks increases the amount of Towers on the map.<n/><n/><S val="TooltipSubscript">Extra towers do not provide Experience.</S>
+Affix/Tooltip/Fortifications=Several enemy Towers with appear around the map. These Towers reveal everything in range and have <c val="#TooltipNumbers">50%</c> base Maximum Health.<n/><n/>Additional stacks increases the amount of Towers on the map.<n/><n/><S val="TooltipSubscript">Extra towers do not provide Experience.</S>
 Affix/SimpleDisplayText/Fortifications=Several enemy Towers appear around the map.
 Affix/Tooltip/Append/Fortifications=<n/><n/>Current Total: <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_FortificationsTotal$" precision="0"/></c> Towers
 
@@ -2866,7 +2889,7 @@ Affix/SimpleDisplayText/VeryBadBargain=Reduces Spell Power and Attack Damage ove
 Affix/Tooltip/Append/VeryBadBargain=<n/><n/>Current Total: <c val="#TooltipRed">-<d ref="-Behavior,VeryBadBargainDebuff,Modification.DamageDealtFraction[Basic]*100" precision="0" />%</c> Spell Power and Attack Damage
 
 Affix/Name/PurificationProtocol=Purification Protocol
-Affix/Tooltip/PurificationProtocol=Purifier Beam is cast on you and will chase you forever. This beam has <c val="#TooltipNumbers">50%</c> Base Movement Speed and <c val="#TooltipNumbers">200%</c> Base Radius.<n/><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
+Affix/Tooltip/PurificationProtocol=Purifier Beam is cast on you and will chase you forever. This beam has <c val="#TooltipNumbers">50%</c> base Movement Speed and <c val="#TooltipNumbers">200%</c> base Radius.<n/><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
 Affix/SimpleDisplayText/PurificationProtocol=Purifier Beam is cast on you and will chase you forever.
 Affix/Tooltip/Append/PurificationProtocol=
 
@@ -3012,3 +3035,16 @@ Affix/Name/Darkness=Darkness
 Affix/Tooltip/Darkness=Everything outside of your or your team's vision range becomes pitch black.
 Affix/SimpleDisplayText/Darkness=Everything outside of your or your team's vision range becomes pitch black.
 Affix/Tooltip/Append/Darkness=
+
+Affix/Name/Incubation=Incubation
+Affix/Tooltip/Incubation=All enemy units have a <c val="#TooltipNumbers">15%</c> chance to spawn a Locust upon death, guaranteed for enemy Heroes.
+Affix/SimpleDisplayText/Incubation=All enemy units have a chance to spawn a Locust upon death.
+Affix/Tooltip/Append/Incubation=
+
+Affix/Name/NuclearArsenal=Nuclear Arsenal
+Affix/Tooltip/NuclearArsenal=Enemy nukes are launched every <c val="#TooltipNumbers">20</c> seconds at random locations on the map.<n/><n/>Nukes detonate after <c val="#TooltipNumbers">5</c> seconds and deal <c val="#TooltipNumbers"><d ref="Effect,NuclearArsenalDamage,Amount" precision="0" player="12" /></c> damage.<n/><n/><S val="TooltipSubscript">Nukes will not be launched at allied Structures.</S><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
+Affix/SimpleDisplayText/NuclearArsenal=All enemy units have a chance to spawn a Locust upon death.
+Affix/Tooltip/Append/NuclearArsenal=
+Button/Name/NuclearArsenal=Nuclear Arsenal
+Button/Tooltip/NuclearArsenal=Nuke deals a large amount of damage.
+Button/SimpleDisplayText/NuclearArsenal=Nuke deals a large amount of damage.

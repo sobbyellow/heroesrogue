@@ -1418,19 +1418,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <InitialEffect value="VoidRiftPeriodicDummy" />
   </CBehaviorBuff>
   <CBehaviorBuff id="VoidRiftUnstoppable" parent="StormUnstoppableParent" />
-  
-  <CBehaviorBuff id="VoidRiftBuff">
-    <Modification>
-      <DamageDealtFraction index="Basic" value="0" />
-      <DamageDealtFraction index="Ability" value="0" />
-      <VitalMaxFractionArray index="Life" value="0" />
-      <VitalMaxFractionArray index="Shields" value="0" />
-    </Modification>
-  </CBehaviorBuff>
-  <CBehaviorBuff id="VoidRiftOrderBehavior">
-    <PeriodicEffect value="VoidRiftSearchForEnemies" />
-    <Period value="1" />
-  </CBehaviorBuff>
 
   <CBehaviorBuff id="VoidRiftHallucination">
     <Modification>
@@ -1441,5 +1428,33 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     </Modification>
     <BehaviorFlags index="EnabledWhileDead" value="1" />
   </CBehaviorBuff>
+
+  <CBehaviorBuff id="AttackNearestTargetBehavior">
+    <PeriodicEffect value="AttackNearestTargetSearch" />
+    <Period value="1" />
+  </CBehaviorBuff>
+
+  <CBehaviorBuff id="AttackAllyNearestTargetBehavior">
+    <PeriodicEffect value="AttackAllyNearestTargetSearch" />
+    <Period value="1" />
+  </CBehaviorBuff>
+
+  <CBehaviorBuff id="SimpleScalingBehavior">
+    <MaxStackCount value="30" />
+    <Modification>
+      <DamageDealtFraction index="Basic" value="0.04" />
+      <DamageDealtFraction index="Ability" value="0.04" />
+      <VitalMaxFractionArray index="Life" value="0.04" />
+      <VitalMaxFractionArray index="Shields" value="0.04" />
+    </Modification>
+  </CBehaviorBuff>
+
+  <CBehaviorTokenCounter id="ExterminationTokenCounter" parent="StormQuestToken">
+    <Max value="500" />
+    <AtMaxEvents index="0" EventId="QuestComplete" Effect="ExterminationQuestComplete" />
+    <IncreaseEvents EventId="QuestIncrease" />
+    <AtMinEvents EventId="QuestReset" />
+    <SortIndex value="20" />
+  </CBehaviorTokenCounter>
 
 </Catalog>

@@ -1264,21 +1264,72 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CEffectEnumArea>
   <CEffectSet id="VoidRiftRevealerSearchImpactDummy" />
 
-  <CEffectEnumArea id="VoidRiftSearchForEnemies">
+  <CEffectEnumArea id="AttackNearestTargetSearch">
     <SearchFilters value="-;Self,Player,Ally,Neutral,ImmuneToAOE,ImmuneToSkillshots,NoMinionAggro,Missile,Benign,Stasis,Dead,Hidden,Invulnerable" />
-    <AreaArray MaxCount="1" Effect="VoidRiftOrderAttack">
+    <AreaArray MaxCount="1" Effect="AttackNearestTargetSearchSet">
       <Radius value="500" />
     </AreaArray>
     <TargetSorts>
       <SortArray value="TSDistance" />
     </TargetSorts>
   </CEffectEnumArea>
+  <CEffectSet id="AttackNearestTargetSearchSet">
+    <EffectArray value="AttackNearestTargetAttackOrder" />
+  </CEffectSet>
 
-  <CEffectIssueOrder id="VoidRiftOrderAttack">
+  <CEffectIssueOrder id="AttackNearestTargetAttackOrder">
     <WhichUnit Value="Source" />
     <Abil value="attack" />
     <Target Value="TargetPoint" />
   </CEffectIssueOrder>
 
+  <CEffectEnumArea id="AttackAllyNearestTargetSearch">
+    <SearchFilters value="-;Self,Player,Ally,Neutral,ImmuneToAOE,ImmuneToSkillshots,NoMinionAggro,Missile,Benign,Stasis,Dead,Hidden,Invulnerable" />
+    <AreaArray MaxCount="1" Effect="AttackAllyNearestTargetSearchSet">
+      <Radius value="500" />
+    </AreaArray>
+    <TargetSorts>
+      <SortArray value="TSDistance" />
+    </TargetSorts>
+  </CEffectEnumArea>
+  <CEffectSet id="AttackAllyNearestTargetSearchSet">
+    <EffectArray value="AttackAllyNearestTargetAttackOrder" />
+  </CEffectSet>
+
+  <CEffectIssueOrder id="AttackAllyNearestTargetAttackOrder">
+    <WhichUnit Value="Source" />
+    <Abil value="AttackAlly" />
+    <Target Value="TargetPoint" />
+  </CEffectIssueOrder>
+  
+  <CEffectCreatePersistent id="NuclearArsenalCreatePersistent">
+    <FinalEffect value="NuclearArsenalSearchArea" />
+    <PeriodCount value="1" />
+    <PeriodicPeriodArray value="5" />
+    <AINotifySettings AreaEffect="NuclearArsenalSearchArea">
+      <Flags index="HurtsEnemy" value="1" />
+    </AINotifySettings>
+  </CEffectCreatePersistent>
+  <CEffectEnumArea id="NuclearArsenalSearchArea">
+    <ImpactLocation Value="TargetPoint" />
+    <SearchFilters value="-;Player,Ally,Neutral,ImmuneToAOE,Missile,Stasis,Dead,Hidden,Invulnerable" />
+    <AreaArray Effect="NuclearArsenalImpactSet">
+      <Radius value="10" />
+    </AreaArray>
+  </CEffectEnumArea>
+  <CEffectSet id="NuclearArsenalImpactSet">
+    <EffectArray value="NuclearArsenalDamage" />
+  </CEffectSet>
+  <CEffectDamage id="NuclearArsenalDamage" parent="StormSpell">
+    <SourceButtonFace value="NuclearArsenal" />
+    <Amount value="1500" />
+  </CEffectDamage>
+
+  <CEffectSet id="ExterminationQuestComplete" />
+  <CEffectModifyTokenCount id="ExterminationAddTokenCount" parent="BaseEffectModifyTokenCount">
+    <EffectCategory index="Quest" value="1" />
+    <TokenId value="ExterminationTokenCounter" />
+    <Value value="1" />
+  </CEffectModifyTokenCount>
 
 </Catalog>
