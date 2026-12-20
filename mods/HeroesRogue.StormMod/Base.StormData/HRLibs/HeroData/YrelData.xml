@@ -474,6 +474,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CEffectSet id="YrelDivinePurposeInitialSet">
     <EffectArray value="YrelDivinePurposeMinorGiftOfTheNaaruSearchArea" />
     <EffectArray value="YrelDivinePurposeManaRestore" />
+    <EffectArray value="YrelSwiftJusticeSet" />
   </CEffectSet>
 
   <CEffectCreateHealer id="YrelDivinePurposeManaRestore" parent="StormManaRestore">
@@ -489,7 +490,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
       <SortArray value="TSLifeFraction" />
       <SortArray value="TSDistance" />
     </TargetSorts>
-    <AreaArray MaxCount="3" Effect="YrelDivinePurposeGiftOfTheNaaruCreateHealer">
+    <AreaArray MaxCount="4" Effect="YrelDivinePurposeGiftOfTheNaaruCreateHealer">
       <Radius value="8" />
     </AreaArray>
   </CEffectEnumArea>
@@ -542,7 +543,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CAccumulatorToken id="YrelConsecrationVindicationAccumulator" parent="BaseTokenAccumulator">
     <ApplicationRule value="Add" />
     <TokenId value="YrelConsecrationTokenCounter" />
-    <Scale value="0.75" />
+    <Scale value="1" />
   </CAccumulatorToken>
   <CBehaviorTokenCounter id="YrelConsecrationTokenCounter" parent="StormQuestToken">
     <Face value="YrelConsecration" />
@@ -872,8 +873,15 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <MultiplicativeModifierArray index="YrelVindicated" Modifier="0" />
   </CEffectDamage>
 
+  <CValidatorCombine id="YrelVindicationCasterHasMaxChargeAndTargetIsMinionOrMercOrMonster">
+    <Type value="And" />
+    <CombineArray value="YrelVindicationCasterHasMaxChargeBehavior" />
+    <CombineArray value="TargetIsMinionOrMercOrMonster" />
+  </CValidatorCombine>
+  
   <CEffectDamage id="YrelVindicationDamage">
     <FlatModifierArray index="YrelConsecration" Validator="YrelHasConcentratedVindication" Accumulator="YrelConsecrationVindicationAccumulator" />
+    <MultiplicativeModifierArray index="YrelRighteousVerdict" Validator="YrelVindicationCasterHasMaxChargeAndTargetIsMinionOrMercOrMonster" Modifier="0" Crit="0" />
     <MultiplicativeModifierArray index="YrelVindicated" Modifier="0" />
   </CEffectDamage>
   <CEffectCreateHealer id="YrelVindicationCreateHealer">
@@ -895,6 +903,136 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <Behavior value="YrelConcentratedVindicationCarry" />
   </CValidatorUnitCompareBehaviorCount>
 
+  <CBehaviorBuff id="YrelLeapCarry" parent="CarryBehaviorParent" />
+  <CValidatorUnitCompareBehaviorCount id="YrelHasLeap">
+    <WhichUnit Value="Caster" />
+    <Compare value="GT" />
+    <Behavior value="YrelLeapCarry" />
+  </CValidatorUnitCompareBehaviorCount>
+  <CValidatorUnitCompareBehaviorCount id="YrelDoesNotHaveLeap">
+    <WhichUnit Value="Caster" />
+    <Behavior value="YrelLeapCarry" />
+  </CValidatorUnitCompareBehaviorCount>
+
+  <CBehaviorBuff id="YrelRighteousSprintCarry" parent="CarryBehaviorParent">
+    <DisableValidatorArray value="YrelRighteousHammerCasterHasMaxChargeBehavior" />
+    <Modification>
+      <UnifiedMoveSpeedFactor value="0.3" />
+    </Modification>
+  </CBehaviorBuff>
+
+  <CEffectDamage id="YrelRighteousHammerTemplarsVerdictDamage">
+    <ValidatorArray index="1" value="TargetIsHeroOrYrelHasYrelsVerdictAndTargetIsNonStructureNonHero" />
+  </CEffectDamage>
+  <CEffectApplyBehavior id="YrelRighteousHammerTemplarsVerdictDebuffApplyBehavior">
+    <ValidatorArray index="0" value="TargetIsHeroOrYrelHasYrelsVerdictAndTargetIsNonStructureNonHero" />
+  </CEffectApplyBehavior>
+
+  <CValidatorCombine id="TargetIsHeroOrYrelHasYrelsVerdictAndTargetIsNonStructureNonHero">
+    <CombineArray value="TargetIsHero" />
+    <CombineArray value="YrelHasYrelsVerdictAndTargetIsNonStructureNonHero" />
+  </CValidatorCombine>
+
+  <CValidatorCombine id="YrelHasYrelsVerdictAndTargetIsNonStructureNonHero">
+    <Type value="And" />
+    <CombineArray value="YrelHasYrelsVerdict" />
+    <CombineArray value="NotHeroorStructure" />
+  </CValidatorCombine>
+
+  <CEffectSet id="YrelRighteousHammerImpactSet">
+    <EffectArray value="YrelRighteousHammerYrelsVerdictDebuffApplyBehavior" />
+  </CEffectSet>
+
+  <CEffectApplyBehavior id="YrelRighteousHammerYrelsVerdictDebuffApplyBehavior">
+    <Chance value="0" />
+    <ValidatorArray value="YrelRighteousHammerCasterHasMaxChargeBehavior" />
+    <ValidatorArray value="TargetIsHeroOrYrelHasYrelsVerdictAndTargetIsNonStructureNonHero" />
+    <Behavior value="YrelRighteousHammerYrelsVerdictDebuff" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelRighteousHammerYrelsVerdictDebuff" parent="StormArmor">
+    <Alignment value="Negative" />
+    <BehaviorCategories index="DebuffVulnerable" value="1" />
+    <Duration value="4" />
+    <ArmorModification>
+      <AllArmorBonus value="-25" />
+    </ArmorModification>
+  </CBehaviorBuff>
+
+  <CBehaviorBuff id="YrelYrelsVerdictCarry" parent="CarryBehaviorParent" />
+  <CValidatorUnitCompareBehaviorCount id="YrelHasYrelsVerdict">
+    <WhichUnit Value="Caster" />
+    <Compare value="GT" />
+    <Behavior value="YrelYrelsVerdictCarry" />
+  </CValidatorUnitCompareBehaviorCount>
+
+  <CBehaviorBuff id="YrelKaraborsAvengerCarry" parent="CarryBehaviorParent" />
+  <CValidatorUnitCompareBehaviorCount id="YrelHasKaraborsAvenger">
+    <WhichUnit Value="Caster" />
+    <Compare value="GT" />
+    <Behavior value="YrelKaraborsAvengerCarry" />
+  </CValidatorUnitCompareBehaviorCount>
+  <CValidatorUnitCompareBehaviorCount id="YrelDoesNotHaveKaraborsAvenger">
+    <WhichUnit Value="Caster" />
+    <Behavior value="YrelKaraborsAvengerCarry" />
+  </CValidatorUnitCompareBehaviorCount>
+  
+  <CValidatorCombine id="YrelDoesNotHaveLeapAndDoesNotHaveKaraborsAvenger">
+    <Type value="And" />
+    <CombineArray value="YrelDoesNotHaveLeap" />
+    <CombineArray value="YrelDoesNotHaveKaraborsAvenger" />
+  </CValidatorCombine>
+  <CValidatorCombine id="YrelHasLeapAndDoesNotHaveKaraborsAvenger">
+    <Type value="And" />
+    <CombineArray value="YrelHasLeap" />
+    <CombineArray value="YrelDoesNotHaveKaraborsAvenger" />
+  </CValidatorCombine>
+  <CValidatorCombine id="YrelDoesNotHaveLeapAndHasKaraborsAvenger">
+    <Type value="And" />
+    <CombineArray value="YrelDoesNotHaveLeap" />
+    <CombineArray value="YrelHasKaraborsAvenger" />
+  </CValidatorCombine>
+  <CValidatorCombine id="YrelHasLeapAndHasKaraborsAvenger">
+    <Type value="And" />
+    <CombineArray value="YrelHasLeap" />
+    <CombineArray value="YrelHasKaraborsAvenger" />
+  </CValidatorCombine>
+  
+  <CEffectSet id="YrelMaraadsInsightImpactSet">
+    <EffectArray value="YrelMaraadsInsightManaRestore" />
+  </CEffectSet>
+  <CEffectCreateHealer id="YrelMaraadsInsightManaRestore" parent="StormManaRestore">
+    <Chance value="0" />
+    <ImpactUnit Value="Caster" />
+    <RechargeVitalRate value="10" />
+    <SourceButtonFace value="YrelMaraadsInsight" />
+  </CEffectCreateHealer>
+
+  <CBehaviorBuff id="YrelLightoftheNaaruCarry" parent="CarryBehaviorParent" />
+  <CValidatorUnitCompareBehaviorCount id="YrelHasLightoftheNaaru">
+    <WhichUnit Value="Caster" />
+    <Compare value="GT" />
+    <Behavior value="YrelLightoftheNaaruCarry" />
+  </CValidatorUnitCompareBehaviorCount>
+  
+  <CActorSplat id="YrelAvengingWrathCastRangeSplat">
+    <On index="7" Terms="ActorCreation; ValidateUnit YrelDoesNotHaveLeapAndDoesNotHaveKaraborsAvenger" Send="SetScale 8.000000 1.500000" />
+    <On Terms="ActorCreation; ValidateUnit YrelHasLeapAndDoesNotHaveKaraborsAvenger" Send="SetScale 10.000000 1.500000" />
+    <On Terms="ActorCreation; ValidateUnit YrelDoesNotHaveLeapAndHasKaraborsAvenger" Send="SetScale 8.000000 0.750000" />
+    <On Terms="ActorCreation; ValidateUnit YrelHasLeapAndHasKaraborsAvenger" Send="SetScale 10.000000 0.7500000" />
+  </CActorSplat>
+  <CActorModel id="YrelAvengingWrathChannelFX">
+    <On Terms="ActorCreation; ValidateUnit YrelHasKaraborsAvenger" Send="AnimSetTimeScale Birth 2" />
+    <On Terms="ActorCreation; ValidateUnit YrelHasKaraborsAvenger" Send="AnimSetTimeScale Custom 2" />
+  </CActorModel>
+  
+  <CActorModel id="YrelVindicationChannelFX">
+    <On Terms="ActorCreation; ValidateUnit YrelHasLightoftheNaaru" Send="AnimSetTimeScale Birth 2" />
+    <On Terms="ActorCreation; ValidateUnit YrelHasLightoftheNaaru" Send="AnimSetTimeScale Custom 2" />
+  </CActorModel>
+  <CActorArc id="YrelVindicationCastGuide">
+    <On Terms="ActorCreation; ValidateUnit YrelHasLightoftheNaaru" Send="AnimSetTimeScale BSD 2" />
+  </CActorArc>
+
   <CEffectSet id="YrelWeaponImpactSet">
     <EffectArray value="YrelPurposefulModifyCooldown" />
   </CEffectSet>
@@ -906,10 +1044,79 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <ValidatorArray value="CasterNotBlindedAndTargetNotEvading" />
   </CEffectModifyUnit>
 
+  <CEffectSet id="YrelWeaponPostImpactSet">
+    <EffectArray value="YrelSwiftJusticeAttackSet" />
+  </CEffectSet>
+
+  <CBehaviorBuff id="YrelSwiftJusticeBuff">
+    <RemoveValidatorArray value="YrelHasSwiftJusticeTokens" />
+    <Duration value="3" />
+    <Modification>
+      <AdditiveAttackSpeedFactor value="3" />
+    </Modification>
+    <FinalEffect value="YrelSwiftJusticeRemoveTokenCounter" />
+  </CBehaviorBuff>
+  <CBehaviorTokenCounter id="YrelSwiftJusticeTokenCounter" parent="StormGenericToken">
+    <Max value="3" />
+    <Init value="3" />
+  </CBehaviorTokenCounter>
+  <CEffectApplyBehavior id="YrelSwiftJusticeApplyBuff">
+    <WhichUnit Value="Caster" />
+    <Behavior value="YrelSwiftJusticeBuff" />
+    <Count value="3" />
+  </CEffectApplyBehavior>
+  <CEffectRemoveBehavior id="YrelSwiftJusticeRemoveBuff">
+    <WhichUnit Value="Caster" />
+    <BehaviorLink value="YrelSwiftJusticeBuff" />
+    <Count value="1" />
+  </CEffectRemoveBehavior>
+  <CEffectModifyTokenCount id="YrelSwiftJusticeModifyToken" parent="BaseEffectModifyTokenCount">
+    <TokenId value="YrelSwiftJusticeTokenCounter" />
+    <Value value="-1" />
+  </CEffectModifyTokenCount>
+  <CEffectApplyBehavior id="YrelSwiftJusticeCounterApplyBehavior">
+    <WhichUnit Value="Caster" />
+    <Behavior value="YrelSwiftJusticeTokenCounter" />
+  </CEffectApplyBehavior>
+  <CEffectRemoveBehavior id="YrelSwiftJusticeRemoveTokenCounter">
+    <WhichUnit Value="Caster" />
+    <BehaviorLink value="YrelSwiftJusticeTokenCounter" />
+  </CEffectRemoveBehavior>
+  <CValidatorUnitCompareTokenCount id="YrelHasSwiftJusticeTokens">
+    <WhichUnit Value="Caster" />
+    <Compare value="GT" />
+    <TokenId value="YrelSwiftJusticeTokenCounter" />
+  </CValidatorUnitCompareTokenCount>
+  <CValidatorUnitCompareTokenCount id="YrelHasNoSwiftJusticeTokens">
+    <WhichUnit Value="Caster" />
+    <TokenId value="YrelSwiftJusticeTokenCounter" />
+  </CValidatorUnitCompareTokenCount>
+  <CEffectSet id="YrelSwiftJusticeAttackSet">
+    <ValidatorArray value="YrelHasSwiftJusticeTokens" />
+    <EffectArray value="YrelSwiftJusticeModifyToken" />
+    <EffectArray value="YrelSwiftJusticeRemoveSet" />
+  </CEffectSet>
+  <CEffectSet id="YrelSwiftJusticeRemoveSet">
+    <ValidatorArray value="YrelHasNoSwiftJusticeTokens" />
+    <EffectArray value="YrelSwiftJusticeRemoveTokenCounter" />
+    <EffectArray value="YrelSwiftJusticeRemoveBuff" />
+  </CEffectSet>
+
+  <CEffectSet id="YrelSwiftJusticeSet">
+    <Chance value="0" />
+    <EffectArray value="YrelSwiftJusticeCounterApplyBehavior" />
+    <EffectArray value="YrelSwiftJusticeApplyBuff" />
+  </CEffectSet>
+  
+  <CActorSplat id="YrelAvengingWrathCastRangeSplat">
+    <On index="7" Terms="ActorCreation; ValidateUnit YrelDoesNotHaveLeap" Send="SetScale 8.000000 1.500000" />
+    <On Terms="ActorCreation; ValidateUnit YrelHasLeap" Send="SetScale 10.000000 1.500000" />
+  </CActorSplat>
+
   <CActorModel id="YrelConsecrationModel" parent="StormModelAnimationStyleContinuous">
     <On Terms="Effect.YrelConsecrationCreatePersistent.Start" Send="Create" />
     <On Terms="Effect.YrelConsecrationCreatePersistent.Stop; FromEffectTreeDescendant" Send="Destroy" />
-    <On Terms="ActorCreation" Send="SetTintColor 255,70,10" />
+    <On Terms="ActorCreation" Send="SetTintColor {255,70,10 3}" />
     <Scale value="1.55" />
   </CActorModel>
   <CModel id="YrelConsecrationModel" parent="Unit" Race="Zerg">

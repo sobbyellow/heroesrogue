@@ -2403,7 +2403,7 @@ Affix/SimpleDisplayText/YrelWrathful=Increases Avenging Wrath's damage.
 Affix/Tooltip/Append/YrelWrathful=<n/><n/>Current Total: <c val="#TooltipGreen">+<d ref="Effect,YrelAvengingWrathDamage,MultiplicativeModifierArray[YrelWrathful].Modifier*100" player="1" precision="0"/>%</c> Damage
 
 Affix/Name/YrelMinorGiftoftheNaaru=Minor Gift of the Naaru
-Affix/Tooltip/YrelMinorGiftoftheNaaru=Gain <c val="#TooltipNumbers">Gift of the Naaru</c>.<n/><n/>Gift of the Naaru additionally heals the <c val="#TooltipNumbers">3</c> nearest lowest Health allied Minions, Mercenaries, and Summons.
+Affix/Tooltip/YrelMinorGiftoftheNaaru=Gain <c val="#TooltipNumbers">Gift of the Naaru</c>.<n/><n/>Gift of the Naaru additionally heals the <c val="#TooltipNumbers"><d ref="Effect,YrelDivinePurposeMinorGiftOfTheNaaruSearchArea,AreaArray[0].MaxCount" /></c> nearest lowest Health allied Minions, Mercenaries, and Summons.
 Affix/SimpleDisplayText/YrelMinorGiftoftheNaaru=Gain Gift of the Naaru and heal non-Heroes.
 Affix/Tooltip/Append/YrelMinorGiftoftheNaaru=
 
@@ -2417,13 +2417,65 @@ Affix/Tooltip/YrelWideSwing=<c val="#TooltipGreen">+15%</c> Righteous Hammer Are
 Affix/SimpleDisplayText/YrelWideSwing=Increases Righteous Hammer's area.
 Affix/Tooltip/Append/YrelWideSwing=
 
+Affix/Name/YrelLeap=Leap
+Affix/Tooltip/YrelLeap=<c val="#TooltipGreen">+25%</c> Avenging Wrath Range
+Affix/SimpleDisplayText/YrelLeap=Increases Avenging Wrath's range.
+Affix/Tooltip/Append/YrelLeap=
+
+Affix/Name/YrelSwiftJustice=Swift Justice
+Affix/Tooltip/YrelSwiftJustice=Divine Purpose grants <c val="#TooltipNumbers"><d ref="Behavior,YrelSwiftJusticeBuff,Modification.AdditiveAttackSpeedFactor*100" />%</c> Attack Speed. Lasts <c val="#TooltipNumbers"><d ref="Behavior,YrelSwiftJusticeBuff,Duration" /></c> seconds or <c val="#TooltipNumbers"><d ref="Behavior,YrelSwiftJusticeTokenCounter,Max" /></c> Basic Attacks.
+Affix/SimpleDisplayText/YrelSwiftJustice=Divine Purpose grants Attack Speed for a few attacks.
+Affix/Tooltip/Append/YrelSwiftJustice=
+
+Affix/Name/YrelSamaarasLight=Samaara's Light
+Affix/Tooltip/YrelSamaarasLight=While above <c val="#TooltipNumbers">50%</c> Health, gain <c val="#TooltipNumbers"><d ref="Behavior,YrelSamaarasLightBuff,Modification.UnifiedMoveSpeedFactor*100" />%</c> Movement Speed.
+Affix/SimpleDisplayText/YrelSamaarasLight=Increases Movement Speed while above half Health.
+Affix/Tooltip/Append/YrelSamaarasLight=
+
+Affix/Name/YrelRighteousVerdict=Righteous Verdict
+Affix/Tooltip/YrelRighteousVerdict=Vindication at maximum charge deals <c val="#TooltipNumbers">125%</c> additional damage to Minions, Mercenaries, and Monsters.
+Affix/SimpleDisplayText/YrelRighteousVerdict=Increases Movement Speed while above half Health.
+Affix/Tooltip/Append/YrelRighteousVerdict=
+
+Affix/Name/YrelRighteousSprint=Righteous Sprint
+Affix/Tooltip/YrelRighteousSprint=Gain <c val="#TooltipNumbers">Righteous Momentum</c>.<n/><n/>While channeling Righteous Hammer at maximum charge, increase the Movement Speed bonus to <c val="#TooltipNumbers"><d ref="Behavior,YrelRighteousSprintCarry,Modification.UnifiedMoveSpeedFactor*100" />%</c>.
+Affix/SimpleDisplayText/YrelRighteousSprint=Gain Righteous Momentum and increase Movement Speed at maximum charge.
+Affix/Tooltip/Append/YrelRighteousSprint=
+
+Affix/Name/YrelYrelsVerdict=Yrel's Verdict
+Affix/Tooltip/YrelYrelsVerdict=Gain <c val="#TooltipNumbers">Templar's Verdict</c>.<n/><n/>Templar's Verdict affects non-Structure non-Heroic targets and reduces Armor by an additional <c val="#TooltipNumbers">10</c> when cast at maximum charge.
+Affix/SimpleDisplayText/YrelYrelsVerdict=Gain Templar's Verdict and it affects non-Structure non-Heroes.
+Affix/Tooltip/Append/YrelYrelsVerdict=
+
+Affix/Name/YrelKaraborsAvenger=Karabor's Avenger
+Affix/Tooltip/YrelKaraborsAvenger=Gain <c val="#TooltipNumbers">Holy Avenger</c>.<n/><n/>Avenging Wrath charges up twice as fast.
+Affix/SimpleDisplayText/YrelKaraborsAvenger=Gain Holy Avenger. Avenging Wrath charges up twice as fast.
+Affix/Tooltip/Append/YrelKaraborsAvenger=
+
+Affix/Name/YrelMaraadsInsight=Maraad's Insight
+Affix/Tooltip/YrelMaraadsInsight=Gain <c val="#TooltipNumbers">Maraad's Insight</c>.<n/><n/>Maraad's Insight also restores <c val="#TooltipNumbers"><d ref="Effect,YrelMaraadsInsightManaRestore,RechargeVitalRate" /></c> Mana.
+Affix/SimpleDisplayText/YrelMaraadsInsight=Gain Maraad's Insight and also restore Mana.
+Affix/Tooltip/Append/YrelMaraadsInsight=
+
+Affix/Name/YrelRepentance=Repentance
+Affix/Tooltip/YrelRepentance=Gain <c val="#TooltipNumbers">Repentance</c>.<n/><n/>Yrel is no longer Slowed while channeling Avenging Wrath.
+Affix/SimpleDisplayText/YrelRepentance=Gain Repentance, channeling no longer Slows.
+Affix/Tooltip/Append/YrelRepentance=
+
+Affix/Name/YrelLightoftheNaaru=Light of the Naaru
+Affix/Tooltip/YrelLightoftheNaaru=Vindication charges up twice as fast and Yrel is no longer Slowed while channeling Vindication.
+Affix/SimpleDisplayText/YrelLightoftheNaaru=Vindication charges up twice as fast, channeling no longer Slows.
+Affix/Tooltip/Append/YrelLightoftheNaaru=
+
+
+
 Affix/Name/YrelDivineRest=Divine Rest
 Affix/Tooltip/YrelDivineRest=Divine Purpose restores <c val="#TooltipNumbers">25</c> Mana.
 Affix/SimpleDisplayText/YrelDivineRest=Divine Purpose restores Mana.
 Affix/Tooltip/Append/YrelDivineRest=
 
 Affix/Name/YrelHolyFire=Holy Fire
-Affix/Tooltip/YrelHolyFire=Consecration grants <c val="#TooltipNumbers">10</c> Armor to allies and reduces the Armor of enemies by <c val="#TooltipNumbers">10</c> within its area.<n/><n/>Does not affect allied or enemy Structures.
+Affix/Tooltip/YrelHolyFire=Consecration grants <c val="#TooltipNumbers">10</c> Armor to allies and reduces the Armor of enemies by <c val="#TooltipNumbers">10</c> within its area.<n/><n/>Does not affect Structures.
 Affix/SimpleDisplayText/YrelHolyFire=Consecration grants Armor to allies, reduces enemy Armor.
 Affix/Tooltip/Append/YrelHolyFire=
 

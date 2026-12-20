@@ -3483,7 +3483,7 @@ bool libHRGE_IncubationUnitDied (bool testConds, bool runActions) {
         if (UnitTypeTestFlag(unitType, c_unitFlagMissile) || UnitTypeTestFlag(unitType, c_unitFlagUnselectable) || UnitTypeTestFlag(unitType, c_unitFlagUntargetable)) {
             return false;
         }
-        if (!UnitTypeTestAttribute(unitType, c_unitAttributeHeroic) && RandomInt(1, 100) <= 15) {
+        if (!UnitTypeTestAttribute(unitType, c_unitAttributeHeroic) && RandomInt(1, 100) > 15) {
             return false;
         }
     }

@@ -6536,6 +6536,8 @@ bool libHRGE_HeroFailsTag(string tag, string hero) {
         return UnitHasBehavior2(libHRGE_PlayerGetHeroUnit(libHRGE_player), "NotManaUserDummy");
     } else if (tag == libHRGE_affixUserTagMelee) {
         return !libHRGE_HeroIsMelee(hero);
+    } else if (tag == libHRGE_affixUserTagRanged) {
+        return !libHRGE_HeroIsRanged(hero);
     } else if (tag == libHRGE_affixUserTagStarter) {
         return !libHRGE_HeroIsGolden(hero);
     } else if (tag == libHRGE_affixUserTagTank) {

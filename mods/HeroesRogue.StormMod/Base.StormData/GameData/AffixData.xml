@@ -1768,6 +1768,9 @@
             <Int Int="1">
                 <Field Id="Type" />
             </Int>
+            <Int Int="1">
+                <Field Id="NoRoll" />
+            </Int>
             <String String="12 Unit,VoidRift,LifeStart 0.04">
                 <Field Id="Scaling" />
             </String>
@@ -13573,6 +13576,284 @@
                 <Field Id="CatalogModification" Index="6" />
             </String>
             <Int Int="7">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelLeap">
+            <String String="Assets/Textures/storm_ui_icon_yrel_avenging_wrath.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 YrelLeapCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Abil,YrelAvengingWrath,Range 2">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Abil,YrelAvengingWrathDivinePurpose,Range 2">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStackDelta Add Accumulator,YrelAvengingWrathRangeAccumulator,MaxAccumulation 2">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <String String="1 PerStackDelta Add Accumulator,YrelAvengingWrathRangeAccumulator,Scale 0.083333333">
+                <Field Id="CatalogModification" Index="3" />
+            </String>
+            <String String="1 PerStackDelta Add Actor,YrelAvengingWrathChannelRangeSplat,Scale 2">
+                <Field Id="CatalogModification" Index="4" />
+            </String>
+            <String String="1 PerStackDelta Add Actor,YrelAvengingWrathDivinePurposeRangeSplat,Scale 2">
+                <Field Id="CatalogModification" Index="5" />
+            </String>
+            <String String="1 PerStackDelta Add Actor,YrelAvengingWrathCastMaxRangeIndicator,Range 2">
+                <Field Id="CatalogModification" Index="6" />
+            </String>
+            <Int Int="7">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelSwiftJustice">
+            <String String="Assets/Textures/affix_icon_divine_purpose_a.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 Flat Set Effect,YrelSwiftJusticeSet,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelSamaarasLight">
+            <String String="Assets/Textures/storm_ui_icon_yrel_samaaras_light.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 YrelSamaarasLightBuff">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelRighteousVerdict">
+            <String String="Assets/Textures/storm_ui_icon_yrel_vindication.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 Flat Set Effect,YrelVindicationDamage,MultiplicativeModifierArray[YrelRighteousVerdict].Modifier 1.25">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 Flat Set Effect,YrelVindicationDamage,MultiplicativeModifierArray[YrelRighteousVerdict].Crit 1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelRighteousSprint">
+            <String String="Assets/Textures/storm_ui_icon_yrel_righteous_hammer.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelRighteousHammerRighteousMomentum">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <User Type="Affix" Instance="YrelHammerofLight">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 YrelRighteousSprintCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelYrelsVerdict">
+            <String String="Assets/Textures/storm_ui_icon_yrel_righteous_hammer.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelRighteousHammerTemplarsVerdict">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <User Type="Affix" Instance="YrelHammerofLight">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 YrelYrelsVerdictCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelRighteousHammerYrelsVerdictDebuffApplyBehavior,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelKaraborsAvenger">
+            <String String="Assets/Textures/storm_ui_icon_yrel_avenging_wrath.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelAvengingWrathHolyAvenger">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <User Type="Affix" Instance="YrelAvengingStomp">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 YrelKaraborsAvengerCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelAvengingWrathChannelTokenAdd,Value 2">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelRepentance">
+            <String String="Assets/Textures/storm_ui_icon_yrel_avenging_wrath.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Epic">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelAvengingWrathRepentance">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <User Type="Affix" Instance="YrelAvengingStomp">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,YrelAvengingWrathChannelBuff,Modification.UnifiedMoveSpeedFactor 0.25">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelMaraadsInsight">
+            <String String="Assets/Textures/storm_ui_icon_talent_autoattack_heal.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelMaraadsInsight">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelMaraadsInsightManaRestore,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelLightoftheNaaru">
+            <String String="Assets/Textures/storm_ui_icon_yrel_vindication.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Rare">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <User Type="Affix" Instance="YrelConsecration">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 YrelLightoftheNaaruCarry">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelVindicationChannelTokenAdd,Value 2">
+                <Field Id="CatalogModification" />
+            </String>
+            <String String="1 PerStackDelta Add Behavior,YrelVindicationChannelBuff,Modification.UnifiedMoveSpeedFactor 0.25">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <Int Int="2">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
