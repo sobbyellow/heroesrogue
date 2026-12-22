@@ -13372,7 +13372,13 @@
             <String String="1 PerStack Set Effect,YrelAvengingWrathDamage,MultiplicativeModifierArray[YrelWrathful].Modifier 0.1">
                 <Field Id="CatalogModification" />
             </String>
-            <Int Int="1">
+            <String String="1 PerStack Set Effect,YrelAvengingWrathEarthShattererDamage,MultiplicativeModifierArray[YrelWrathful].Modifier 0.1">
+                <Field Id="CatalogModification" Index="1" />
+            </String>
+            <String String="1 PerStack Set Effect,YrelAvengingWrathEarthShatterer2Damage,MultiplicativeModifierArray[YrelWrathful].Modifier 0.1">
+                <Field Id="CatalogModification" Index="2" />
+            </String>
+            <Int Int="3">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -13854,6 +13860,93 @@
                 <Field Id="CatalogModification" Index="1" />
             </String>
             <Int Int="2">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelSwinging">
+            <String String="Assets/Textures/storm_ui_icon_yrel_righteous_hammer.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Legendary">
+                <Field Id="Rarity" />
+            </String>
+            <Int Int="1">
+                <Field Id="Active" />
+            </Int>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="Abil/YrelSwinging">
+                <Field Id="CooldownLink" />
+            </String>
+            <User Type="Affix" Instance="YrelHammerofLight">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 YrelSwinging">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <String String="1 YrelSwingingRangeBuff">
+                <Field Id="BehaviorsAdd" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelSwingingSwitch,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelEarthShatterer">
+            <String String="Assets/Textures/storm_ui_icon_yrel_avenging_wrath.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Legendary">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <User Type="Affix" Instance="YrelAvengingStomp">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 Effect,YrelAvengingWrathEarthShattererDamage,Amount 0.04">
+                <Field Id="Scaling" />
+            </String>
+            <String String="1 Effect,YrelAvengingWrathEarthShatterer2Damage,Amount 0.04">
+                <Field Id="Scaling" Index="1" />
+            </String>
+            <Int Int="2">
+                <Field Id="ScalingCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelEarthShattererCreatePersistent,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelUnboundWrath">
+            <String String="Assets/Textures/storm_ui_icon_yrel_avenging_wrath.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Common">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="1 PerStackDelta Add Abil,YrelAvengingWrathChannel,Cost.Vital[Energy] -25">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
@@ -14569,6 +14662,9 @@
             <String String="Common">
                 <Field Id="Rarity" />
             </String>
+            <Int Int="1">
+                <Field Id="Quest" />
+            </Int>
             <String String="Quest libHRGE_ExterminationQuest">
                 <Field Id="Trigger" />
             </String>

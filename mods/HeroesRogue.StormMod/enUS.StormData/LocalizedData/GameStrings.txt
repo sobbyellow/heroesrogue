@@ -30,6 +30,13 @@ Param/Expression/AffixTalentsPreview=<c val="#TooltipNumbers">Talents:</c>
 Param/Expression/AffixTalentTooltip=<n/><n/><c val="FFDE36">[~A~]:</c> ~B~
 Param/Expression/AffixUnlocksPreview=<c val="#TooltipNumbers">Boons/curses requiring ~A~:</c>
 Param/Expression/AffixUnlockTooltip=<n/><n/>~A~ 
+Param/Expression/AffixRequiresMaxStacksOf=<n/><n/><c val="FFDE36">Requires maximum stacks of the following: </c>
+Param/Expression/AffixRequiresStacksOf=<n/><n/><c val="FFDE36">Requires the following: </c>
+Param/Expression/AffixRequiresMap=<n/><n/><c val="FFDE36">Only rolls on ~A~.</c>
+Param/Expression/AFfixExcludedMaps=<n/><n/><c val="FFDE36">Does NOT roll on the following maps: </c>
+Param/Expression/AffixRequiresMinMaxLevel=<n/><n/><c val="FFDE36">Only rolls between levels ~A~-~B~.</c>
+Param/Expression/AffixRequiresMinLevel=<n/><n/><c val="FFDE36">Only rolls if at least level ~A~.</c>
+Param/Expression/AffixRequiresMaxLevel=<n/><n/><c val="FFDE36">Only rolls while below level ~A~.</c>
 
 Achievement/Tooltip/HighestDifficultyNormal=<n/><n/>Highest difficulty: <c val="ffffff">Normal</c>
 Achievement/Tooltip/HighestDifficultyHeroic=<n/><n/>Highest difficulty: <c val="ff8000">Heroic</c>
@@ -266,7 +273,9 @@ UI/MapLoadingScreen/LibHRGE/Title3=Persistence
 
 Text/ExcludeChoGallForAIEffect=<n/><n/><c val="FFDE32">AI teammate effect does not apply to Cho'Gall.</c>
 Text/ExcludeChoGall=<n/><n/><c val="FFDE32">Does not apply to Cho'Gall.</c>
-Text/Information=Welcome to Heroes Rogue! This is a singleplayer rogue-like mod for Heroes of the Storm. Throughout the game, you will have to choose <c val="#TooltipNumbers">Boons</c> providing various permanent buffs and <c val="c52020">Curses</c> which make the game more difficult. Your boons and curses are automatically saved after destroying the enemy Core, carrying them over into the next game. The game can be quit and played at another time, and will resume where you left off. You win by getting to round <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_winningRound$" /></c>! If your Core gets destroyed, the run ends and all boons and curses are reset.<n/><n/>The following Heroes have special interactions with boons and curses:<n/>• <c val="#TooltipNumbers">Lost Vikings, Rexxar, Samuro, and Nova:</c> Boons and curses apply to all controlled units/clones.<n/>• <c val="#TooltipNumbers">Abathur:</c> Boons and curses apply to Symbiote (NOT the host) and Ultimate Evolution.<n/>• <c val="#TooltipNumbers">Cho'Gall:</c> Cho and Gall share all boons and curses.<n/><n/><c val="FFDE36">Golden Heroes:</c> These Heroes have access to unique boons and curses, in addition to the generic ones that all Heroes have access to.<n/><n/><c val="#TooltipNumbers">Boons:</c> Obtained when reaching level <c val="#TooltipNumbers">1</c>, <c val="#TooltipNumbers">4</c>, <c val="#TooltipNumbers">7</c>, and <c val="#TooltipNumbers">10</c>. If you win early and skip any boons, those skipped boons will be offered in the next game, up to the level <c val="#TooltipNumbers">10</c> boons. Completing a map objective (for example getting three tributes on Cursed Hollow) also replaces a future curse with a boon, once per game. Boons can be <c val="ffffff">Common</c>, <c val="00ff55">Uncommon</c>, <c val="0070dd">Rare</c>, <c val="a335ee">Epic</c>, or <c val="ff8000">Legendary</c>, increasing in rarity and power. You are guaranteed at least a <c val="0070dd">Rare Boon</c> at the start of every game, and a <c val="ff8000">Legendary Boon</c> every <c val="#TooltipNumbers">4</c> games.<n/><n/><c val="01ffff">Milestone Boons:</c> These are boons with unique effects that are obtained when reaching round <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_milestoneRound$" /></c> on any difficulty as a milestone reward.<n/><n/><c val="e6cc80">Starter Boons:</c> These are potent boons that can only be obtained at the start of the game. Some boons only show up with specific starter boons.<n/><n/><c val="c52020">Curses:</c> Obtained every time the enemy Team reaches a talent tier, as well as level <c val="#TooltipNumbers">24</c>, <c val="#TooltipNumbers">27</c>, and <c val="#TooltipNumbers">30</c>. If you win early and skip any curses, those skipped curses will be offered in the next game, up to the level <c val="#TooltipNumbers">10</c> curses.<n/><n/><c val="A84987">Mythic Curses:</c> These are powerful and unique curses that show up at the start of the game and every <c val="#TooltipNumbers">2</c> games afterwards on <c val="#TooltipNumbers">Mythic</c> difficulty.<n/><n/><c val="9B2400">Challenge Curses:</c> These are curses that can be difficult to deal with but offer great rewards.<n/><n/><c val="FFDE36">Rerolls:</c> Obtain <c val="#TooltipNumbers">3</c> rerolls at the start of a run and <c val="#TooltipNumbers">1</c> additional reroll at the start of every subsequent game which can be used to reroll the selection of boons and curses. Boon rerolls and curse rerolls are separate.<n/><n/><c val="FC4747">Bans:</c> Obtain <c val="#TooltipNumbers">3</c> bans at the start of a run and <c val="#TooltipNumbers">1</c> additional ban at the start of every subsequent game which can be used to ban boons and curses, preventing them from showing up for the rest of the run. Infinite boons/curses, starter boons, mythic curses, and milestone boons cannot be banned.
+Text/Information=Welcome to Heroes Rogue! This is a singleplayer rogue-like mod for Heroes of the Storm. Throughout the game, you will have to choose <c val="#TooltipNumbers">Boons</c> providing various permanent buffs and <c val="c52020">Curses</c> which make the game more difficult. Your boons and curses are automatically saved after destroying the enemy Core, carrying them over into the next game. The game can be quit and played at another time, and will resume where you left off. You win by getting to round <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_winningRound$" /></c>! If your Core gets destroyed, the run ends and all boons and curses are reset.<n/><n/>The following Heroes have special interactions with boons and curses:<n/>• <c val="#TooltipNumbers">Lost Vikings, Rexxar, Samuro, and Nova:</c> Boons and curses apply to all controlled units/clones.<n/>• <c val="#TooltipNumbers">Abathur:</c> Boons and curses apply to Symbiote (NOT the host) and Ultimate Evolution.<n/>• <c val="#TooltipNumbers">Cho'Gall:</c> Cho and Gall share all boons and curses.<n/><n/><c val="FFDE36">Golden Heroes:</c> These Heroes have access to unique boons and curses, in addition to the generic ones that all Heroes have access to.<n/><n/><c val="#TooltipNumbers">Boons:</c> Obtained when reaching level <c val="#TooltipNumbers">1</c>, <c val="#TooltipNumbers">4</c>, <c val="#TooltipNumbers">7</c>, and <c val="#TooltipNumbers">10</c>. If you win early and skip any boons, those skipped boons will be offered in the next game, up to the level <c val="#TooltipNumbers">10</c> boons. Completing a map objective (for example getting three tributes on Cursed Hollow) also replaces a future curse with a boon, once per game. Boons can be <c val="ffffff">Common</c>, <c val="00ff55">Uncommon</c>, <c val="0070dd">Rare</c>, <c val="a335ee">Epic</c>, or <c val="ff8000">Legendary</c>, increasing in rarity and power. You are guaranteed at least a <c val="0070dd">Rare Boon</c> at the start of every game, and a <c val="ff8000">Legendary Boon</c> every <c val="#TooltipNumbers">4</c> games.<n/><n/><c val="01ffff">Milestone Boons:</c> These are boons with unique effects that are obtained when reaching round <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_milestoneRound$" /></c> on any difficulty as a milestone reward.<n/><n/><c val="e6cc80">Starter Boons:</c> These are potent boons that can only be obtained at the start of the game. Some boons only show up with specific starter boons.<n/><n/><c val="c52020">Curses:</c> Obtained every time the enemy Team reaches a talent tier, as well as level <c val="#TooltipNumbers">24</c>, <c val="#TooltipNumbers">27</c>, and <c val="#TooltipNumbers">30</c>. If you win early and skip any curses, those skipped curses will be offered in the next game, up to the level <c val="#TooltipNumbers">10</c> curses.<n/><n/><c val="A84987">Mythic Curses:</c> These are powerful and unique curses that show up at the start of the game and every <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_mythicCurseRound$" /></c> games afterwards on <c val="A84987">Mythic</c> difficulty.<n/><n/><c val="9B2400">Challenge Curses:</c> These are curses that can be difficult to deal with but offer great rewards.<n/><n/><c val="FFDE36">Rerolls:</c> Obtain <c val="#TooltipNumbers">3</c> rerolls at the start of a run and <c val="#TooltipNumbers">1</c> additional reroll at the start of every subsequent game which can be used to reroll the selection of boons and curses. Boon rerolls and curse rerolls are separate.<n/><n/><c val="FC4747">Bans:</c> Obtain <c val="#TooltipNumbers">3</c> bans at the start of a run and <c val="#TooltipNumbers">1</c> additional ban at the start of every subsequent game which can be used to ban boons and curses, preventing them from showing up for the rest of the run. Infinite boons/curses, starter boons, mythic curses, and milestone boons cannot be banned.
+
+UI/AffixesButton=Boons & Curses
 
 Label/Name/RarityCommon=<c val="ffffff">Common
 Label/Name/RarityUncommon=<c val="00ff55">Uncommon
@@ -278,6 +287,16 @@ Label/Name/RarityMythic=<c val="A84987">
 Label/Name/RarityMilestone=<c val="01ffff">Milestone
 Label/Name/RarityCurse=<c val="c52020">Curse
 Label/Name/RarityCurseChallenge=<c val="9B2400">Challenge
+Label/Name/RarityPluralCommon=<c val="ffffff">Commons
+Label/Name/RarityPluralUncommon=<c val="00ff55">Uncommons
+Label/Name/RarityPluralRare=<c val="0070dd">Rares
+Label/Name/RarityPluralEpic=<c val="a335ee">Epics
+Label/Name/RarityPluralLegendary=<c val="ff8000">Legendaries
+Label/Name/RarityPluralStarter=<c val="e6cc80">Starters
+Label/Name/RarityPluralMythic=<c val="A84987">
+Label/Name/RarityPluralMilestone=<c val="01ffff">Milestones
+Label/Name/RarityPluralCurse=<c val="c52020">Curses
+Label/Name/RarityPluralCurseChallenge=<c val="9B2400">Challenges
 Label/Name/RaritySuffixStackable= - Stackable</c>
 Label/Name/RaritySuffixInfinite= - Infinite</c>
 Label/Name/RaritySuffixNone=</c>
@@ -340,6 +359,8 @@ Label/Name/MapVolskaya=Volskaya Foundry
 Label/Name/MapAlteracPass=Alterac Pass
 Label/Name/MapWarhead Junction=Warhead Junction
 Label/Name/MapVersus=vs.
+Label/Name/ShowGenericAffixes=Show Generic Boons & Curses
+Label/Name/NoHeroAffixes=No Hero-specific boons & curses available.
 
 Message/AchievementsReset=<c val="FFDE36">All achievements have been reset!</c>
 Message/CurseToBoon=<c val="FFDE36">The next Curse you obtain will become a Boon!</c>
@@ -394,6 +415,7 @@ Message/CheatsEnabled=Cheats enabled!
 Message/DebugEnabled=Debug mode enabled!
 Message/MapHandlerRunning=Map manager is <c val="#TooltipGreen">active</c>.
 Message/MapHandlerNotRunning=Map manager is <c val="#TooltipRed">no longer active</c>.
+Message/MigratedBank=Migrated data from ~A~ (~B~) to ~C~.
 
 Button/Name/ResetAchievements=Reset all achievements
 Button/Name/GameoverContinue=Continue into Endless
@@ -414,12 +436,12 @@ Button/Name/Yes=Yes
 Button/Name/No=No
 Button/Name/PreviousPage=Previous
 Button/Name/NextPage=Next
-Button/Name/Normal=Normal
-Button/Name/Heroic=Heroic
-Button/Name/Mythic=Mythic
+Button/Name/Normal=<c val="ffffff">Normal</c>
+Button/Name/Heroic=<c val="ff8000">Heroic</c>
+Button/Name/Mythic=<c val="A84987">Mythic</c>
 Button/Tooltip/Normal=No changes.
 Button/Tooltip/Heroic=Enemy Heroes:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_heroicModifier$*100" precision="2" />%</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration per round.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_heroicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/><S val="TooltipSubscript">Damage, Health, Mana, and Regeneration stats scale multiplicatively.</S>
-Button/Tooltip/Mythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="2" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="1" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers">2</c> games afterwards:
+Button/Tooltip/Mythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="2" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="1" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_mythicCurseRound$" /></c> games afterwards:
 Button/Tooltip/AffixShowTooltip=<n/><n/><c val="#TooltipNumbers">Hold (<c val="00FFFF">Alt</c>) for more information</c>
 Button/Tooltip/ToggleActiveOn=<c val="dd5588">Active</c> ability: <c val="#TooltipGreen">ON</c><n/>Click to toggle ability.
 Button/Tooltip/ToggleActiveOff=<c val="dd5588">Active</c> ability: <c val="#TooltipRed">OFF</c><n/>Click to toggle ability.
@@ -440,7 +462,7 @@ Affix/SimpleDisplayText/DifficultyHeroic=Enemy Heroes become stronger over time.
 Affix/Tooltip/Append/DifficultyHeroic=<n/><n/>Current Total:<n/><c val="#TooltipRed">+<d ref="Behavior,AffixDifficultyBehavior,Modification.DamageDealtFraction[Ability]*100" precision="2"/>%</c> Stats<n/><c val="#TooltipRed">+<d ref="($GalaxyVar:libHRGE_heroicDifficultyXPModifier$)*100" precision="0"/>%</c> Experience Gain
 
 Affix/Name/DifficultyMythic=Mythic
-Affix/Tooltip/DifficultyMythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="1" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="2" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers">2</c> games afterwards.
+Affix/Tooltip/DifficultyMythic=ALL enemies:<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifier$*100" precision="1" />%</c> <c val="747A84">(+<d ref="$GalaxyVar:libHRGE_mythicModifierPerRound$*100" precision="2" />% per round)</c> Damage, Maximum Health, Maximum Mana, Health Regeneration, and Mana Regeneration, multiplied by the number of rounds.<n/><c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_mythicModifierXP$*100" precision="0" />%</c> Experience Gain per round.<n/><n/>After <c val="#TooltipNumbers">Round <d ref="$GalaxyVar:libHRGE_winningRound$" /></c>, curses will no longer swap to boons.<n/><n/>Obtain a powerful <c val="A84987">Mythic Curse</c> at the start of the game and every <c val="#TooltipNumbers"><d ref="$GalaxyVar:libHRGE_mythicCurseRound$" /></c> games afterwards.
 Affix/SimpleDisplayText/DifficultyMythic=All enemies become stronger over time.
 Affix/Tooltip/Append/DifficultyMythic=<n/><n/>Current Total:<n/><c val="#TooltipRed">+<d ref="Behavior,AffixDifficultyBehavior,Modification.DamageDealtFraction[Ability]*100" precision="2"/>%</c> Stats<n/><c val="#TooltipRed">+<d ref="($GalaxyVar:libHRGE_mythicDifficultyXPModifier$)*100" precision="0"/>%</c> Experience Gain
 
@@ -2459,15 +2481,13 @@ Affix/Tooltip/Append/YrelMaraadsInsight=
 
 Affix/Name/YrelRepentance=Repentance
 Affix/Tooltip/YrelRepentance=Gain <c val="#TooltipNumbers">Repentance</c>.<n/><n/>Yrel is no longer Slowed while channeling Avenging Wrath.
-Affix/SimpleDisplayText/YrelRepentance=Gain Repentance, channeling no longer Slows.
+Affix/SimpleDisplayText/YrelRepentance=Gain Repentance. Avenging Wrath's channel no longer Slows.
 Affix/Tooltip/Append/YrelRepentance=
 
 Affix/Name/YrelLightoftheNaaru=Light of the Naaru
 Affix/Tooltip/YrelLightoftheNaaru=Vindication charges up twice as fast and Yrel is no longer Slowed while channeling Vindication.
-Affix/SimpleDisplayText/YrelLightoftheNaaru=Vindication charges up twice as fast, channeling no longer Slows.
+Affix/SimpleDisplayText/YrelLightoftheNaaru=Vindication charges up twice as fast and the channel no longer Slows.
 Affix/Tooltip/Append/YrelLightoftheNaaru=
-
-
 
 Affix/Name/YrelDivineRest=Divine Rest
 Affix/Tooltip/YrelDivineRest=Divine Purpose restores <c val="#TooltipNumbers">25</c> Mana.
@@ -2488,6 +2508,26 @@ Affix/Name/YrelConcentratedVindication=Concentrated Vindication
 Affix/Tooltip/YrelConcentratedVindication=<c val="#TooltipGreen">+50%</c> Consecration Radius and Duration.<n/><n/>Consecration increases Vindication's damage and healing by <c val="#TooltipNumbers"><d ref="Accumulator,YrelConsecrationVindicationAccumulator,Scale" precision="2" /></c> per stack.
 Affix/SimpleDisplayText/YrelConcentratedVindication=Increases Consecration's radius and duration. Stacks affect Vindication's damage and healing.
 Affix/Tooltip/Append/YrelConcentratedVindication=
+
+Affix/Name/YrelSwinging=Swingin'
+Affix/Tooltip/YrelSwinging=<c val="#TooltipNumbers">Cooldown: 90 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to reset the cooldown of Righteous Hammer. For the next <c val="#TooltipNumbers">8</c> seconds, Righteous Hammer has a <c val="#TooltipNumbers">1</c> second cooldown and no Mana cost. Each enemy Hero hit by Righteous Hammer at maximum charge reduces this cooldown by <c val="#TooltipNumbers">5</c> seconds.<n/><n/><c val="#AbilityPassive">Passive:</c><n/><c val="#TooltipGreen">+0.75</c> Attack Range<n/>Every <c val="#TooltipNumbers">3rd</c> Basic Attack hits in a wide area and Stuns enemies hit for <c val="#TooltipNumbers">0.25</c> seconds.
+Affix/SimpleDisplayText/YrelSwinging=<c val="dd5588">Active:</c> Activate to reset the cooldown of Righteous Hammer.
+Affix/Tooltip/Append/YrelSwinging=
+Abil/Name/YrelSwinging=Swingin'
+Behavior/Name/YrelSwingingBuff=Swingin'
+Button/Name/YrelSwinging=Swingin'
+Button/Tooltip/YrelSwinging=Activate to reset the cooldown of Righteous Hammer. For the next <c val="#TooltipNumbers">8</c> seconds, Righteous Hammer has a <c val="#TooltipNumbers">1</c> second cooldown and no Mana cost. Each enemy Hero hit by Righteous Hammer at maximum charge reduces this cooldown by <c val="#TooltipNumbers">5</c> seconds.
+Button/SimpleDisplayText/YrelSwinging=Activate to reset the cooldown of Righteous Hammer.
+
+Affix/Name/YrelEarthShatterer=Earth Shatterer
+Affix/Tooltip/YrelEarthShatterer=Avenging Wrath at maximum charge impacts an additional time after <c val="#TooltipNumbers">0.25</c> seconds, dealing <c val="#TooltipNumbers">50%</c> damage in a <c val="#TooltipNumbers">50%</c> larger area.
+Affix/SimpleDisplayText/YrelEarthShatterer=Avenging Wrath at maximum charge impacts an additional time at reduced damage.
+Affix/Tooltip/Append/YrelEarthShatterer=
+
+Affix/Name/YrelUnboundWrath=Unbound Wrath
+Affix/Tooltip/YrelUnboundWrath=<c val="#TooltipGreen">-25</c> Avenging Wrath Mana Cost
+Affix/SimpleDisplayText/YrelUnboundWrath=Reduces Avenging Wrath's Mana cost.
+Affix/Tooltip/Append/YrelUnboundWrath=
 
 Affix/Name/BoltoftheStorm=Bolt of the Storm
 Affix/Tooltip/BoltoftheStorm=<c val="#TooltipNumbers">Cooldown: 70 seconds</c><n/><n/><c val="dd5588">Active:</c> Activate to teleport to a nearby location.
@@ -2668,7 +2708,7 @@ Affix/SimpleDisplayText/NoFountain=All your Healing Fountains are destroyed.
 Affix/Tooltip/Append/NoFountain=
 
 Affix/Name/BadBargain=Bad Bargain
-Affix/Tooltip/BadBargain=<c val="#TooltipRed">50%</c> <c val="747A84">(+50% per stack)</c> Respawn Timer for all allied Heroes.
+Affix/Tooltip/BadBargain=<c val="#TooltipRed">+50%</c> <c val="747A84">(+50% per stack)</c> Respawn Timer for all allied Heroes.
 Affix/SimpleDisplayText/BadBargain=Increases respawn timer for all allied Heroes.
 Affix/Tooltip/Append/BadBargain=<n/><n/>Current Total: <c val="#TooltipRed">+<d ref="$GalaxyVar:libHRGE_BadBargainCurrentModifier$*100" precision="1"/>%</c> Respawn Timer
 

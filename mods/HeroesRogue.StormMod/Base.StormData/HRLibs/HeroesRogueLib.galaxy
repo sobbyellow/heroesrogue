@@ -971,21 +971,23 @@ text libHRGE_GetExtendedAffixTooltip(string instance, bool onlyShowWithAlt, bool
 
     return previewTooltip;
 }
-text libHRGE_GetAffixTooltip(int affix, bool smallTooltip) {
+text libHRGE_GetAffixTooltip(int affix, bool smallTooltip, bool showRequirements) {
     string instance = libHRGE_GetAffixInstance(affix);
     string name = instance;
+    string checkInstance;
     int count = libHRGE_GetAffixCount(instance);
     int max = libHRGE_GetAffixMax(instance);
     int skipCurses = libHRGE_GetAffixCurseSkips(instance);
     text tooltip = StringExternal("Affix/Tooltip/" + name);
     int heroIndex = libGame_gv_players[libHRGE_player].lv_heroIndex;
     string hero = libCore_gf_GetHeroFromIndex(heroIndex);
-    int fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserHeroTooltipCount, 1);
+    int fieldCount;
     string heroTooltip;
     int i;
     text extendedTooltip;
 
     // Tooltip - Base tooltip
+    fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserHeroTooltipCount, 1);
     for (i = 1; i <= fieldCount; i += 1) {
         heroTooltip = libHRGE_GetHeroTooltip(instance, i);
         if (heroTooltip == hero) {
@@ -1015,6 +1017,49 @@ text libHRGE_GetAffixTooltip(int affix, bool smallTooltip) {
         } else if (skipCurses > 1) {
             TextExpressionSetToken("Param/Expression/AffixCurseSkipsMultiple", "A", IntToText(skipCurses));
             tooltip += TextExpressionAssemble("Param/Expression/AffixCurseSkipsMultipleEachStack");
+        }
+    }
+
+    if (showRequirements) {
+        if (libHRGE_GetAffixMinLevel(instance) > 0 && libHRGE_GetAffixMaxLevel(instance) > 0) {
+            TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxLevel", "A", IntToText(libHRGE_GetAffixMinLevel(instance)));
+            TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxLevel", "B", IntToText(libHRGE_GetAffixMaxLevel(instance)));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinMaxLevel");
+        } else if (libHRGE_GetAffixMinLevel(instance) > 0) {
+            TextExpressionSetToken("Param/Expression/AffixRequiresMinLevel", "A", IntToText(libHRGE_GetAffixMinLevel(instance)));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinLevel");
+        } else if (libHRGE_GetAffixMaxLevel(instance) > 0) {
+            TextExpressionSetToken("Param/Expression/AffixRequiresMaxLevel", "A", IntToText(libHRGE_GetAffixMaxLevel(instance)));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMaxLevel");
+        }
+        fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserAffixesRequiredCount, 1);
+        if (fieldCount > 0) {
+            if (libHRGE_AffixRequiresMaxStacks(instance)) {
+                tooltip += StringExternal("Param/Expression/AffixRequiresMaxStacksOf");
+            } else {
+                tooltip += StringExternal("Param/Expression/AffixRequiresStacksOf");
+            }
+            for (i = 1; i <= fieldCount; i += 1) {
+                checkInstance = libHRGE_GetAffixRequired(instance, i);
+                tooltip += TextWithColor(StringExternal("Affix/Name/" + checkInstance), libHRGE_GetAffixColor(checkInstance));
+                if (i < fieldCount) {
+                    tooltip += StringToText(", ");
+                }
+            }
+        }
+        if (libHRGE_GetAffixMap(instance) != "") {
+            TextExpressionSetToken("Param/Expression/AffixRequiresMap", "A", StringExternal("Label/Name/Map" + libHRGE_GetAffixMap(instance)));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMap");
+        }
+        fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserMapsExcludedCount, 1);
+        if (fieldCount > 0) {
+            tooltip += StringExternal("Param/Expression/AFfixExcludedMaps");
+            for (i = 1; i <= fieldCount; i += 1) {
+                tooltip += StringExternal("<c val=\"FFDE36\">") + StringExternal("Label/Name/Map" + libHRGE_GetAffixExcludedMaps(instance, i)) + StringExternal("</c>");
+                if (i < fieldCount) {
+                    tooltip += StringToText(", ");
+                }
+            }
         }
     }
 
@@ -1099,6 +1144,12 @@ bool libHRGE_IsSkinsDialogVisible() {
 }
 bool libHRGE_IsOwnedAffixesDialogVisible() {
     return DialogIsVisible(libHRGE_dialogOwnedAffixes.dialog, libHRGE_player);
+}
+bool libHRGE_IsCurateHeroDialogVisible() {
+    return DialogIsVisible(libPBU2_gv_curateHeroSelectionUI.lv_dialog, libHRGE_player);
+}
+bool libHRGE_IsCurateHeroAffixesDialogVisible() {
+    return DialogIsVisible(libPBU2_dialogHeroAffixes, libHRGE_player);
 }
 bool libHRGE_IsOptionsDialogVisible() {
     return DialogIsVisible(libHRGE_dialogOptions.dialog, libHRGE_player);
@@ -1250,13 +1301,13 @@ void libHRGE_SetBackdropDark(bool dark) {
 
 int libHRGE_CreateOptionDialogPulldown(text optionText) {
     libHRGE_dialogOptions.optionIndex += 1;
-    libHRGE_dialogOptions.option[libHRGE_dialogOptions.optionIndex].label = libHRGE_CreateDialogControlLabel(libHRGE_dialogOptions.dialog, optionText, "Affix_DialogLeft", libHRGE_optionsCheckboxLabelWidth, libHRGE_optionsCheckboxLabelHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
+    libHRGE_dialogOptions.option[libHRGE_dialogOptions.optionIndex].label = libHRGE_CreateDialogControlLabel(libHRGE_dialogOptions.dialog, optionText, "HR_DialogLeft", libHRGE_optionsCheckboxLabelWidth, libHRGE_optionsCheckboxLabelHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogOptions.option[libHRGE_dialogOptions.optionIndex].pulldown = libHRGE_CreateDialogControlPulldown(libHRGE_dialogOptions.dialog);
     return libHRGE_dialogOptions.option[libHRGE_dialogOptions.optionIndex].pulldown;
 }
 int libHRGE_CreateOptionDialogCheckbox(text optionText) {
     libHRGE_dialogOptions.optionIndex += 1;
-    libHRGE_dialogOptions.option[libHRGE_dialogOptions.optionIndex].label = libHRGE_CreateDialogControlLabel(libHRGE_dialogOptions.dialog, optionText, "Affix_DialogLeft", libHRGE_optionsCheckboxLabelWidth, libHRGE_optionsCheckboxLabelHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
+    libHRGE_dialogOptions.option[libHRGE_dialogOptions.optionIndex].label = libHRGE_CreateDialogControlLabel(libHRGE_dialogOptions.dialog, optionText, "HR_DialogLeft", libHRGE_optionsCheckboxLabelWidth, libHRGE_optionsCheckboxLabelHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogOptions.option[libHRGE_dialogOptions.optionIndex].checkbox = libHRGE_CreateDialogControlCheckbox(libHRGE_dialogOptions.dialog);
     return libHRGE_dialogOptions.option[libHRGE_dialogOptions.optionIndex].checkbox;
 }
@@ -1306,7 +1357,7 @@ void libHRGE_CreateUI() {
     libHRGE_SetDialogVisible(libHRGE_dialogInfo, true);
 
     libHRGE_dialogControlRunLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogInfo, null, "HeroSelectPanelHeaderLabel", libHRGE_runAndDifficultyLabelWidth, libHRGE_runAndDifficultyLabelHeight, c_anchorTopLeft, libHRGE_runAndDifficultyLabelOffsetX, libHRGE_runAndDifficultyLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), true);
-    libHRGE_CreateDialogControlLabel(libHRGE_dialogInfo, versionLabel, "Affix_Version", libHRGE_versionLabelWidth, libHRGE_versionLabelHeight, c_anchorTopLeft, libHRGE_versionLabelOffsetX, libHRGE_versionLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), true);
+    libHRGE_CreateDialogControlLabel(libHRGE_dialogInfo, versionLabel, "HR_Version", libHRGE_versionLabelWidth, libHRGE_versionLabelHeight, c_anchorTopLeft, libHRGE_versionLabelOffsetX, libHRGE_versionLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), true);
 }
 
 void libHRGE_UpdateInfoDialog() {
@@ -1331,7 +1382,7 @@ void libHRGE_CreateAchievementsDialogItem(int achievement) {
     libHRGE_dialogAchievements.achievement[achievement].button = libHRGE_CreateDialogControlImage(libHRGE_dialogAchievements.dialog,
         null, libHRGE_achievementsItemWidth, libHRGE_achievementsItemHeight, c_anchorCenter, x, y, null);
     libHRGE_dialogAchievements.achievement[achievement].label = libHRGE_CreateDialogControlLabel(libHRGE_dialogAchievements.dialog,
-        null, "Affix_Owned", libHRGE_achievementsItemLabelWidth, libHRGE_achievementsItemLabelHeight, c_anchorCenter, x, y + libHRGE_achievementsItemLabelSpacingY, ColorWithAlpha(0, 0, 0, 0), false);
+        null, "HR_OwnedAffix", libHRGE_achievementsItemLabelWidth, libHRGE_achievementsItemLabelHeight, c_anchorCenter, x, y + libHRGE_achievementsItemLabelSpacingY, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogAchievements.achievement[achievement].overlay = libHRGE_CreateDialogControlImage(libHRGE_dialogAchievements.dialog,
         libHRGE_textureAchievementNoneOverlay, libHRGE_achievementsItemOverlayWidth, libHRGE_achievementsItemOverlayHeight, c_anchorCenter, x, y, null);
 
@@ -1363,7 +1414,7 @@ void libHRGE_CreateAchievementsDialog() {
     libHRGE_SetDialogControlSize(libHRGE_dialogAchievementsReset.frame, libHRGE_achievementsResetFrameWidth, libHRGE_achievementsResetFrameHeight);
     libHRGE_SetDialogControlPosition(libHRGE_dialogAchievementsReset.frame, c_anchorCenter, 0, 0);
     libHRGE_dialogAchievementsReset.label = libHRGE_CreateDialogControlLabel(libHRGE_dialogAchievementsReset.dialog,
-        StringExternal("Label/Name/ResetAchievements"), "Affix_Dialog", libHRGE_achievementsResetLabelWidth, libHRGE_achievementsResetLabelHeight,
+        StringExternal("Label/Name/ResetAchievements"), "HR_Dialog", libHRGE_achievementsResetLabelWidth, libHRGE_achievementsResetLabelHeight,
         c_anchorCenter, libHRGE_achievementsResetLabelOffsetX, libHRGE_achievementsResetLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogAchievementsReset.option[1].button = libHRGE_CreateDialogControlButton(libHRGE_dialogAchievementsReset.dialog);
     libHRGE_SetDialogControlSize(libHRGE_dialogAchievementsReset.option[1].button, libHRGE_optionsRestartButtonWidth, libHRGE_optionsRestartButtonHeight);
@@ -1435,7 +1486,7 @@ void libHRGE_CreateGameoverDialog() {
     libHRGE_dialogGameover.dialog = DialogCreate(500, 500, c_anchorCenter, 0, 0, true);
     DialogSetFullscreen(libHRGE_dialogGameover.dialog, true);
     DialogSetImageVisible(libHRGE_dialogGameover.dialog, false);
-    libHRGE_dialogGameover.label = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameover.dialog, StringExternal("Label/Name/Victory"), "Affix_Gameover",
+    libHRGE_dialogGameover.label = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameover.dialog, StringExternal("Label/Name/Victory"), "HR_Gameover",
     libHRGE_gameoverLabelWidth, libHRGE_gameoverLabelHeight, c_anchorTop, libHRGE_gameoverLabelOffsetX, libHRGE_gameoverLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), true);
     libHRGE_dialogGameover.continueButton = libHRGE_CreateDialogControlButton(libHRGE_dialogGameover.dialog);
     libHRGE_dialogGameover.restartButton = libHRGE_CreateDialogControlButton(libHRGE_dialogGameover.dialog);
@@ -1449,11 +1500,11 @@ void libHRGE_CreateGameoverDialog() {
     libHRGE_SetDialogControlText(libHRGE_dialogGameover.continueButton, StringExternal("Button/Name/GameoverContinue"));
     libHRGE_SetDialogControlText(libHRGE_dialogGameover.restartButton, StringExternal("Button/Name/GameoverRestart"));
     libHRGE_SetDialogControlText(libHRGE_dialogGameover.exitButton, StringExternal("Button/Name/GameoverExit"));
-    libHRGE_dialogGameover.leftStats = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameover.dialog, StringExternal("Param/Expression/AffixGameoverStats1"), "Affix_GameoverStats",
+    libHRGE_dialogGameover.leftStats = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameover.dialog, StringExternal("Param/Expression/AffixGameoverStats1"), "HR_GameoverStats",
         libHRGE_gameoverStatsWidth, libHRGE_gameoverStatsHeight, c_anchorCenter, libHRGE_gameoverStatsLeftOffsetX, libHRGE_gameoverStatsLeftOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
-    libHRGE_dialogGameover.middleStats = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameover.dialog, StringExternal("Param/Expression/AffixGameoverStats2"), "Affix_GameoverStats",
+    libHRGE_dialogGameover.middleStats = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameover.dialog, StringExternal("Param/Expression/AffixGameoverStats2"), "HR_GameoverStats",
         libHRGE_gameoverStatsWidth, libHRGE_gameoverStatsHeight, c_anchorCenter, libHRGE_gameoverStatsMiddleOffsetX, libHRGE_gameoverStatsMiddleOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
-    libHRGE_dialogGameover.rightStats = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameover.dialog, StringExternal("Param/Expression/AffixGameoverStats3"), "Affix_GameoverStats",
+    libHRGE_dialogGameover.rightStats = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameover.dialog, StringExternal("Param/Expression/AffixGameoverStats3"), "HR_GameoverStats",
         libHRGE_gameoverStatsWidth, libHRGE_gameoverStatsHeight, c_anchorCenter, libHRGE_gameoverStatsRightOffsetX, libHRGE_gameoverStatsRightOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
     
     libHRGE_dialogGameoverExit.dialog = DialogCreate(500, 500, c_anchorCenter, 0, 0, true);
@@ -1462,7 +1513,7 @@ void libHRGE_CreateGameoverDialog() {
     libHRGE_dialogGameoverExit.frame = DialogControlCreateFromTemplate(libHRGE_dialogGameoverExit.dialog, c_triggerControlTypeImage, "StandardTemplates/StandardContextMenuFrame");
     libHRGE_SetDialogControlSize(libHRGE_dialogGameoverExit.frame, libHRGE_gameoverExitFrameWidth, libHRGE_gameoverExitFrameHeight);
     libHRGE_SetDialogControlPosition(libHRGE_dialogGameoverExit.frame, c_anchorCenter, 0, 0);
-    libHRGE_dialogGameoverExit.label = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameoverExit.dialog, StringExternal("Label/Name/GameoverExit"), "Affix_Dialog", libHRGE_optionsRestartLabelWidth, libHRGE_optionsRestartLabelHeight, c_anchorCenter, libHRGE_optionsRestartLabelOffsetX, libHRGE_optionsRestartLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
+    libHRGE_dialogGameoverExit.label = libHRGE_CreateDialogControlLabel(libHRGE_dialogGameoverExit.dialog, StringExternal("Label/Name/GameoverExit"), "HR_Dialog", libHRGE_optionsRestartLabelWidth, libHRGE_optionsRestartLabelHeight, c_anchorCenter, libHRGE_optionsRestartLabelOffsetX, libHRGE_optionsRestartLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogGameoverExit.option[1].button = libHRGE_CreateDialogControlButton(libHRGE_dialogGameoverExit.dialog);
     libHRGE_SetDialogControlSize(libHRGE_dialogGameoverExit.option[1].button, libHRGE_gameoverExitButtonWidth, libHRGE_gameoverExitButtonHeight);
     libHRGE_SetDialogControlText(libHRGE_dialogGameoverExit.option[1].button, StringExternal("Button/Name/Yes"));
@@ -1611,10 +1662,15 @@ void libHRGE_UpdateAllDialogs() {
     if (libHRGE_IsOwnedAffixesDialogVisible() || libHRGE_IsOptionsDialogVisible()) {
         DialogSetTransparency(libHRGE_dialogMapSelection.dialog, libHRGE_globalDialogTransparency);
         libHRGE_EnableMapSelectionDialogs(false);
+        DialogSetTransparency(libPBU2_gv_curateHeroSelectionUI.lv_dialog, libHRGE_globalDialogTransparency);
+        DialogSetEnabled(libPBU2_gv_curateHeroSelectionUI.lv_dialog, false);
     } else {
         DialogSetTransparency(libHRGE_dialogMapSelection.dialog, 0);
         libHRGE_EnableMapSelectionDialogs(true);
+        DialogSetTransparency(libPBU2_gv_curateHeroSelectionUI.lv_dialog, 0);
+        DialogSetEnabled(libPBU2_gv_curateHeroSelectionUI.lv_dialog, true);
     }
+
     if (libHRGE_IsOwnedAffixesDialogVisible() || libHRGE_IsOptionsDialogVisible() || libHRGE_IsMapSelectionDialogVisible()) {
         libHRGE_EnableAffixSelectionDialogs(false);
         libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.titleLabel, false);
@@ -1628,7 +1684,7 @@ void libHRGE_UpdateAllDialogs() {
     }
 
     libHRGE_SetDialogControlEnabled(libHRGE_dialogControlOptionsButton, !libHRGE_IsOwnedAffixesDialogVisible());
-    libHRGE_SetDialogControlEnabled(libHRGE_dialogControlOwnedAffixesButton, !libHRGE_IsOptionsDialogVisible());
+    libHRGE_SetDialogControlEnabled(libHRGE_dialogControlOwnedAffixesButton, !libHRGE_IsOptionsDialogVisible() && !libHRGE_IsCurateHeroDialogVisible());
 
     if (libHRGE_IsAchievementsDialogVisible() || libHRGE_IsSkinsDialogVisible()) {
         libHRGE_EnableOptionsDialogs(false);
@@ -1639,10 +1695,12 @@ void libHRGE_UpdateAllDialogs() {
         libHRGE_SetDialogControlVisible(libHRGE_dialogOptions.label, true);
         DialogSetTransparency(libHRGE_dialogOptions.dialog, 0);
     }
+    
+    libHRGE_SetDialogControlEnabled(libHRGE_dialogControlOptionsSkinsButton, !libHRGE_IsCurateHeroDialogVisible() && libGame_gv_players[libHRGE_player].lv_heroIndex != 0);
 }
 
 int libHRGE_CreateSkinsDialogLabel(text label, int offsetX, int offsetY) {
-    return libHRGE_CreateDialogControlLabel(libHRGE_dialogSkins.dialog, label, "Affix_DialogLeft", libHRGE_skinsSubLabelWidth, libHRGE_skinsSubLabelHeight, c_anchorCenter, offsetX, offsetY, ColorWithAlpha(0, 0, 0, 0), false);
+    return libHRGE_CreateDialogControlLabel(libHRGE_dialogSkins.dialog, label, "HR_DialogLeft", libHRGE_skinsSubLabelWidth, libHRGE_skinsSubLabelHeight, c_anchorCenter, offsetX, offsetY, ColorWithAlpha(0, 0, 0, 0), false);
 }
 int libHRGE_CreateSkinsPulldown(text label, int offsetX, int offsetY) {
     if (libHRGE_dialogSkins.index >= libHRGE_maxSkinsDialogs) { return 0; }
@@ -1657,7 +1715,7 @@ void libHRGE_CreateSkinsDialog() {
     DialogSetFullscreen(libHRGE_dialogSkins.dialog, true);
     DialogSetImageVisible(libHRGE_dialogSkins.dialog, false);
     libHRGE_dialogSkins.label = libHRGE_CreateDialogControlLabel(libHRGE_dialogSkins.dialog, StringExternal("Label/Name/Skins"), "Storm_Map_Large_Bold_Centered", libHRGE_skinsLabelWidth, libHRGE_skinsLabelHeight, c_anchorTop, libHRGE_skinsLabelOffsetX, libHRGE_skinsLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
-    libHRGE_dialogSkins.warningLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogSkins.dialog, StringExternal("Label/Name/SkinsWarning"), "Affix_Dialog", libHRGE_skinsWarningLabelWidth, libHRGE_skinsWarningLabelHeight, c_anchorTop, libHRGE_skinsWarningLabelOffsetX, libHRGE_skinsWarningLabelOffsetY, ColorWithAlpha(100, 50, 50, 100), false);
+    libHRGE_dialogSkins.warningLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogSkins.dialog, StringExternal("Label/Name/SkinsWarning"), "HR_Dialog", libHRGE_skinsWarningLabelWidth, libHRGE_skinsWarningLabelHeight, c_anchorTop, libHRGE_skinsWarningLabelOffsetX, libHRGE_skinsWarningLabelOffsetY, ColorWithAlpha(100, 50, 50, 100), false);
     
     libHRGE_dialogSkinsHeroPulldown = libHRGE_CreateSkinsPulldown(StringExternal("Label/Name/SkinsHero"), libHRGE_skinsHeroPulldownOffsetX, libHRGE_skinsHeroPulldownOffsetY);
     libHRGE_dialogSkinsSkinPulldown = libHRGE_CreateSkinsPulldown(StringExternal("Label/Name/SkinsSkin"), libHRGE_skinsSkinPulldownOffsetX, libHRGE_skinsSkinPulldownOffsetY);
@@ -2070,7 +2128,7 @@ void libHRGE_CreateOptionsDialog() {
     libHRGE_dialogOptionsRestart.frame = DialogControlCreateFromTemplate(libHRGE_dialogOptionsRestart.dialog, c_triggerControlTypeImage, "StandardTemplates/StandardContextMenuFrame");
     libHRGE_SetDialogControlSize(libHRGE_dialogOptionsRestart.frame, libHRGE_optionsRestartFrameWidth, libHRGE_optionsRestartFrameHeight);
     libHRGE_SetDialogControlPosition(libHRGE_dialogOptionsRestart.frame, c_anchorCenter, 0, 0);
-    libHRGE_dialogOptionsRestart.label = libHRGE_CreateDialogControlLabel(libHRGE_dialogOptionsRestart.dialog, StringExternal("Label/Name/OptionsRestart"), "Affix_Dialog", libHRGE_optionsRestartLabelWidth, libHRGE_optionsRestartLabelHeight, c_anchorCenter, libHRGE_optionsRestartLabelOffsetX, libHRGE_optionsRestartLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
+    libHRGE_dialogOptionsRestart.label = libHRGE_CreateDialogControlLabel(libHRGE_dialogOptionsRestart.dialog, StringExternal("Label/Name/OptionsRestart"), "HR_Dialog", libHRGE_optionsRestartLabelWidth, libHRGE_optionsRestartLabelHeight, c_anchorCenter, libHRGE_optionsRestartLabelOffsetX, libHRGE_optionsRestartLabelOffsetY, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogOptionsRestart.option[1].button = libHRGE_CreateDialogControlButton(libHRGE_dialogOptionsRestart.dialog);
     libHRGE_SetDialogControlSize(libHRGE_dialogOptionsRestart.option[1].button, libHRGE_optionsRestartButtonWidth, libHRGE_optionsRestartButtonHeight);
     libHRGE_SetDialogControlText(libHRGE_dialogOptionsRestart.option[1].button, StringExternal("Button/Name/Yes"));
@@ -2123,9 +2181,11 @@ void libHRGE_EnableMapSelectionDialogs(bool enabled) {
 void libHRGE_CreateMapSelectionDialogItem(int index, int offsetX, int offsetY) {
     int i;
     libHRGE_dialogMapSelection.maps[index].background = libHRGE_CreateDialogControlImage(libHRGE_dialogMapSelection.dialog, libHRGE_textureMapBackground, libHRGE_mapSelectionBGWidth, libHRGE_mapSelectionBGHeight, c_anchorCenter, libHRGE_mapSelectionBGOffsetX + offsetX, libHRGE_mapSelectionBGOffsetY + offsetY, null);
+    libHRGE_dialogMapSelection.maps[index].backgroundBorder = libHRGE_CreateDialogControlImage(libHRGE_dialogMapSelection.dialog, libHRGE_textureMapBackgroundBorder, libHRGE_mapSelectionBGWidth, libHRGE_mapSelectionBGHeight, c_anchorCenter, libHRGE_mapSelectionBGOffsetX + offsetX, libHRGE_mapSelectionBGOffsetY + offsetY, null);
+    libNtve_gf_SetDialogItemImageType(libHRGE_dialogMapSelection.maps[index].backgroundBorder, c_triggerImageTypeNineSlice, PlayerGroupAll());
     libHRGE_dialogMapSelection.maps[index].mapBackground = libHRGE_CreateDialogControlImage(libHRGE_dialogMapSelection.dialog, null, libHRGE_mapSelectionItemMapIconWidth, libHRGE_mapSelectionItemMapIconHeight, c_anchorCenter, libHRGE_mapSelectionItemMapIconOffsetX + offsetX, libHRGE_mapSelectionItemMapIconOffsetY + offsetY, null);
-    libHRGE_dialogMapSelection.maps[index].nameLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogMapSelection.dialog, StringToText("Map"), "Affix_Dialog", libHRGE_mapSelectionItemLabelWidth, libHRGE_mapSelectionItemLabelHeight, c_anchorCenter, libHRGE_mapSelectionItemLabelOffsetX + offsetX, libHRGE_mapSelectionItemLabelOffsetY + offsetY, ColorWithAlpha(0, 0, 0, 0), false);
-    libHRGE_dialogMapSelection.maps[index].vsLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogMapSelection.dialog, StringExternal("Label/Name/MapVersus"), "Affix_Dialog", libHRGE_mapSelectionItemVersusLabelWidth, libHRGE_mapSelectionItemVersusLabelHeight, c_anchorCenter, libHRGE_mapSelectionItemVersusLabelOffsetX + offsetX, libHRGE_mapSelectionItemVersusLabelOffsetY + offsetY, ColorWithAlpha(0, 0, 0, 0), false);
+    libHRGE_dialogMapSelection.maps[index].nameLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogMapSelection.dialog, StringToText("Map"), "HR_Dialog", libHRGE_mapSelectionItemLabelWidth, libHRGE_mapSelectionItemLabelHeight, c_anchorCenter, libHRGE_mapSelectionItemLabelOffsetX + offsetX, libHRGE_mapSelectionItemLabelOffsetY + offsetY, ColorWithAlpha(0, 0, 0, 0), false);
+    libHRGE_dialogMapSelection.maps[index].vsLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogMapSelection.dialog, StringExternal("Label/Name/MapVersus"), "HR_Dialog", libHRGE_mapSelectionItemVersusLabelWidth, libHRGE_mapSelectionItemVersusLabelHeight, c_anchorCenter, libHRGE_mapSelectionItemVersusLabelOffsetX + offsetX, libHRGE_mapSelectionItemVersusLabelOffsetY + offsetY, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogMapSelection.maps[index].selectButton = libHRGE_CreateDialogControlButton(libHRGE_dialogMapSelection.dialog);
     libHRGE_SetDialogControlText(libHRGE_dialogMapSelection.maps[index].selectButton, StringExternal("Button/Name/PickMap"));
     libHRGE_SetDialogControlSize(libHRGE_dialogMapSelection.maps[index].selectButton, libHRGE_mapSelectionItemButtonWidth, libHRGE_mapSelectionItemButtonHeight);
@@ -2357,7 +2417,10 @@ void libHRGE_RollMapAndTeamChoices() {
 
 void libHRGE_CreateAffixSelectionDialogItem(int index, int offsetX, int offsetY) {
     libHRGE_dialogAffixSelection.items[index].background = libHRGE_CreateDialogControlImage(libHRGE_dialogAffixSelection.dialog, libHRGE_textureAffixBackground, libHRGE_affixItemWidth + libHRGE_affixItemBackgroundWidth, libHRGE_affixItemHeight + libHRGE_affixItemBackgroundHeight, c_anchorTop, offsetX + libHRGE_affixItemBackgroundOffsetX, offsetY + libHRGE_affixItemBackgroundOffsetY, null);
-    libHRGE_dialogAffixSelection.items[index].affixBackground = libHRGE_CreateDialogControlImage(libHRGE_dialogAffixSelection.dialog, null, libHRGE_affixItemWidth + libHRGE_affixItemAffixBackgroundWidth, libHRGE_affixItemHeight + libHRGE_affixItemAffixBackgroundHeight, c_anchorTop, offsetX + libHRGE_affixItemAffixBackgroundOffsetX, offsetY + libHRGE_affixItemAffixBackgroundOffsetY, null);
+    libHRGE_dialogAffixSelection.items[index].backgroundBorder = libHRGE_CreateDialogControlImage(libHRGE_dialogAffixSelection.dialog, libHRGE_textureAffixBackgroundBorder, libHRGE_affixItemWidth + libHRGE_affixItemBackgroundWidth, libHRGE_affixItemHeight + libHRGE_affixItemBackgroundHeight, c_anchorTop, offsetX + libHRGE_affixItemBackgroundOffsetX, offsetY + libHRGE_affixItemBackgroundOffsetY, null);
+    libNtve_gf_SetDialogItemImageType(libHRGE_dialogAffixSelection.items[index].backgroundBorder, c_triggerImageTypeNineSlice, PlayerGroupAll());
+    libHRGE_dialogAffixSelection.items[index].affixBorder = libHRGE_CreateDialogControlImage(libHRGE_dialogAffixSelection.dialog, null, libHRGE_affixItemWidth + libHRGE_affixItemAffixBorderWidth, libHRGE_affixItemHeight + libHRGE_affixItemAffixBorderHeight, c_anchorTop, offsetX + libHRGE_affixItemAffixBorderOffsetX, offsetY + libHRGE_affixItemAffixBorderOffsetY, null);
+    libNtve_gf_SetDialogItemImageType(libHRGE_dialogAffixSelection.items[index].affixBorder, c_triggerImageTypeNineSlice, PlayerGroupAll());
 
     libHRGE_dialogAffixSelection.items[index].selectButton = libHRGE_CreateDialogControlButton(libHRGE_dialogAffixSelection.dialog);
     libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].selectButton, StringExternal("Button/Name/PickAffix"));
@@ -2410,7 +2473,8 @@ void libHRGE_CreateAffixSelectionDialog() {
 void libHRGE_UpdateAffixSelectionPosDialogItem(int index, int offsetX, int offsetY) {
     libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].selectButton, c_anchorTop, offsetX + libHRGE_affixItemSelectButtonOffsetX, offsetY + libHRGE_affixItemSelectButtonOffsetY);
     libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].background, c_anchorTop, offsetX + libHRGE_affixItemBackgroundOffsetX, offsetY + libHRGE_affixItemBackgroundOffsetY);
-    libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].affixBackground, c_anchorTop, offsetX + libHRGE_affixItemAffixBackgroundOffsetX, offsetY + libHRGE_affixItemAffixBackgroundOffsetY);
+    libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].backgroundBorder, c_anchorTop, offsetX + libHRGE_affixItemBackgroundOffsetX, offsetY + libHRGE_affixItemBackgroundOffsetY);
+    libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].affixBorder, c_anchorTop, offsetX + libHRGE_affixItemAffixBorderOffsetX, offsetY + libHRGE_affixItemAffixBorderOffsetY);
     libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].icon, c_anchorTop, offsetX + libHRGE_affixItemIconOffsetX, offsetY + libHRGE_affixItemIconOffsetY);
     libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].iconOverlay, c_anchorTop, offsetX + libHRGE_affixItemIconOverlayOffsetX, offsetY + libHRGE_affixItemIconOverlayOffsetY);
     libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].nameLabel, c_anchorTop, offsetX + libHRGE_affixItemNameOffsetX, offsetY + libHRGE_affixItemNameOffsetY); 
@@ -2435,12 +2499,12 @@ void libHRGE_UpdateAffixSelectionDialogItem(int index, int rolledCount) {
         rarityOffsetY = libHRGE_affixItemRarityBanOffsetY;
     }
 
-    libHRGE_SetDialogControlImage(libHRGE_dialogAffixSelection.items[index].affixBackground, "Assets/Textures/affix_bg" + libHRGE_GetAffixTextureSuffix(affix) + ".dds");
+    libHRGE_SetDialogControlImage(libHRGE_dialogAffixSelection.items[index].affixBorder, "Assets/Textures/affix_border" + libHRGE_GetAffixTextureSuffix(affix) + ".dds");
     libHRGE_SetDialogControlImage(libHRGE_dialogAffixSelection.items[index].icon, libHRGE_GetAffixIcon(instance));
     libHRGE_SetDialogControlImage(libHRGE_dialogAffixSelection.items[index].iconOverlay, "Assets/Textures/icon_overlay_large" + libHRGE_GetAffixTextureSuffix(affix) + ".dds");
     libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].nameLabel, StringExternal("Affix/Name/" + instance) + StringToText(libHRGE_GetCountSuffix(libHRGE_GetAffixCount(instance), libHRGE_GetAffixMax(instance))));
     libHRGE_SetDialogControlColor(libHRGE_dialogAffixSelection.items[index].nameLabel, libHRGE_GetAffixColor(instance));
-    libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].tooltipLabel, libHRGE_GetAffixTooltip(affix, false));
+    libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].tooltipLabel, libHRGE_GetAffixTooltip(affix, false, false));
     libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].rarityLabel, StringExternal(libHRGE_GetAffixRarityLabel(affix)) + StringExternal(libHRGE_GetAffixStackLabel(affix)));
     libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].rarityLabel, c_anchorTop, offsetX + libHRGE_affixItemRarityOffsetX, libHRGE_affixItemOffsetY + rarityOffsetY);
     libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].banButton, bannable);
@@ -2519,7 +2583,8 @@ void libHRGE_UpdateAffixSelectionDialog() {
 
 void libHRGE_ShowAffixSelectionDialogItem(int index, bool show) {
     libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].background, show);
-    libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].affixBackground, show);
+    libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].backgroundBorder, show);
+    libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].affixBorder, show);
     libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].selectButton, show);
     libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].icon, show);
     libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].iconOverlay, show);
@@ -2630,7 +2695,7 @@ void libHRGE_OwnedAffixesToggleButtonClicked_Init() {
 void libHRGE_CreateOwnedAffixesDialogItem(int index) {
     libHRGE_dialogOwnedAffixes.items[index].icon = libHRGE_CreateDialogControlImage(libHRGE_dialogOwnedAffixes.dialog, null, libHRGE_ownedAffixesIconWidth, libHRGE_ownedAffixesIconHeight, c_anchorCenter, 0, 0, null);
     libHRGE_dialogOwnedAffixes.items[index].iconOverlay = libHRGE_CreateDialogControlImage(libHRGE_dialogOwnedAffixes.dialog, null, libHRGE_ownedAffixesIconOverlayWidth, libHRGE_ownedAffixesIconOverlayHeight, c_anchorCenter, 0, 0, null);
-    libHRGE_dialogOwnedAffixes.items[index].nameLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogOwnedAffixes.dialog, null, "Affix_Owned", libHRGE_ownedAffixesNameWidth, libHRGE_ownedAffixesNameHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
+    libHRGE_dialogOwnedAffixes.items[index].nameLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogOwnedAffixes.dialog, null, "HR_OwnedAffix", libHRGE_ownedAffixesNameWidth, libHRGE_ownedAffixesNameHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogOwnedAffixes.items[index].cooldownLabel = libHRGE_CreateDialogControlLabel(libHRGE_dialogOwnedAffixes.dialog, null, "Storm_Tutorial_Small_Centered", libHRGE_ownedAffixesCooldownWidth, libHRGE_ownedAffixesCooldownHeight, c_anchorCenter, 0, 0, ColorWithAlpha(0, 0, 0, 0), false);
     libHRGE_dialogOwnedAffixes.items[index].toggleButton = libHRGE_CreateDialogControlButton(libHRGE_dialogOwnedAffixes.dialog);
     libHRGE_SetDialogControlSize(libHRGE_dialogOwnedAffixes.items[index].toggleButton, libHRGE_ownedAffixesToggleButtonWidth, libHRGE_ownedAffixesToggleButtonHeight);
@@ -2699,7 +2764,7 @@ void libHRGE_UpdateOwnedAffixesDialogItem(int slotIndex, int pageStart, int page
     libHRGE_SetDialogControlPosition(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, c_anchorCenter, offsetX + libHRGE_ownedAffixesIconOffsetX, offsetY + libHRGE_ownedAffixesIconOffsetY);
     libHRGE_SetDialogControlImage(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, libHRGE_GetAffixIcon(instance));
     libHRGE_SetDialogControlColor(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, ColorWithAlpha(0, 0, 0, 0));
-    libHRGE_SetDialogControlTooltip(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, StringExternal("<c val=\"#TooltipNumbers\">") + StringExternal("Affix/Name/" + instance) + StringExternal("</c><n/><n/>") + libHRGE_GetAffixTooltip(affix, true));
+    libHRGE_SetDialogControlTooltip(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, StringExternal("<c val=\"#TooltipNumbers\">") + StringExternal("Affix/Name/" + instance) + StringExternal("</c><n/><n/>") + libHRGE_GetAffixTooltip(affix, true, false));
     libHRGE_SetDialogControlPosition(libHRGE_dialogOwnedAffixes.items[slotIndex].iconOverlay, c_anchorCenter, offsetX + libHRGE_ownedAffixesIconOverlayOffsetX, offsetY + libHRGE_ownedAffixesIconOverlayOffsetY);
     libHRGE_SetDialogControlImage(libHRGE_dialogOwnedAffixes.items[slotIndex].iconOverlay, "Assets/Textures/icon_overlay" + libHRGE_GetAffixTextureSuffix(affix) + ".dds");
     libHRGE_SetDialogControlPosition(libHRGE_dialogOwnedAffixes.items[slotIndex].nameLabel, c_anchorCenter, offsetX + libHRGE_ownedAffixesNameOffsetX, offsetY + libHRGE_ownedAffixesNameOffsetY);
@@ -4491,7 +4556,7 @@ void libHRGE_MigrateBankSection(string source, string sourceSection, string dest
     int i;
     string key;
 
-    if (keyCount <= 0 || BankKeyExists(sourceBank, sourceSection, "Migrated")) { return; }
+    if (keyCount <= 0 || BankKeyExists(sourceBank, sourceSection, "Migrated") || !BankSectionExists(sourceBank, sourceSection)) { return; }
 
     for (i = 0; i < keyCount; i += 1) {
         key = BankKeyName(sourceBank, sourceSection, i);
@@ -4509,6 +4574,12 @@ void libHRGE_MigrateBankSection(string source, string sourceSection, string dest
     }
 
     BankValueSetFromInt(sourceBank, sourceSection, "Migrated", 1);
+
+    TextExpressionSetToken("Message/MigratedBank", "A", StringToText(source));
+    TextExpressionSetToken("Message/MigratedBank", "B", StringToText(sourceSection));
+    TextExpressionSetToken("Message/MigratedBank", "C", StringToText(destination));
+    TextExpressionSetToken("Message/MigratedBank", "D", StringToText(destinationSection));
+    libHRGE_DisplayChatMessage(TextExpressionAssemble("Message/MigratedBank"));
 
     BankSave(sourceBank);
     BankSave(destinationBank);
@@ -5232,6 +5303,9 @@ bool libHRGE_AffixALTPressed_Func (bool testConds, bool runActions) {
     if (libHRGE_IsAffixSelectionDialogVisible()) {
         libHRGE_UpdateAffixSelectionDialog();
     }
+    if (libHRGE_IsCurateHeroAffixesDialogVisible()) {
+        libPBU2_UpdateHeroAffixesDialog();
+    }
     return true;
 }
 bool libHRGE_AffixALTReleased_Func (bool testConds, bool runActions) {
@@ -5250,6 +5324,9 @@ bool libHRGE_AffixALTReleased_Func (bool testConds, bool runActions) {
     }
     if (libHRGE_IsAffixSelectionDialogVisible()) {
         libHRGE_UpdateAffixSelectionDialog();
+    }
+    if (libHRGE_IsCurateHeroAffixesDialogVisible()) {
+        libPBU2_UpdateHeroAffixesDialog();
     }
     return true;
 }
@@ -6109,6 +6186,9 @@ bool libHRGE_CurateHeroesTrigger_Func (bool testConds, bool runActions) {
     }
 
     libPBU2_gf_DisplayCurateHSUI();
+    
+    DialogSetRenderPriority(libPBU2_gv_curateHeroSelectionUI.lv_dialog, DialogGetRenderPriority(libHRGE_dialogBackdrop) - 1);
+    libHRGE_SetDialogControlEnabled(libHRGE_dialogControlOwnedAffixesButton, false);
 
     if (libHRGE_difficulty != 0) {
         libPBU2_SetDifficulty(libHRGE_difficulty);
@@ -7835,8 +7915,9 @@ void libHRGE_InitVariables () {
     libHRGE_dialogAffixSelection.rerollLabel = c_invalidDialogControlId;
     libHRGE_dialogAffixSelection.rerollButton = c_invalidDialogControlId;
     for (i = 1; i <= libHRGE_maxAffixSelection; i += 1) {
-        libHRGE_dialogAffixSelection.items[i].affixBackground = c_invalidDialogControlId;
+        libHRGE_dialogAffixSelection.items[i].affixBorder = c_invalidDialogControlId;
         libHRGE_dialogAffixSelection.items[i].background = c_invalidDialogControlId;
+        libHRGE_dialogAffixSelection.items[i].backgroundBorder = c_invalidDialogControlId;
         libHRGE_dialogAffixSelection.items[i].banButton = c_invalidDialogControlId;
         libHRGE_dialogAffixSelection.items[i].icon = c_invalidDialogControlId;
         libHRGE_dialogAffixSelection.items[i].iconOverlay = c_invalidDialogControlId;
@@ -7932,6 +8013,7 @@ void libHRGE_InitVariables () {
     libHRGE_dialogMapSelection.titleLabel = c_invalidDialogControlId;
     for (i = 1; i <= libHRGE_maxMapSelection; i += 1) {
         libHRGE_dialogMapSelection.maps[i].background = c_invalidDialogControlId;
+        libHRGE_dialogMapSelection.maps[i].backgroundBorder = c_invalidDialogControlId;
         libHRGE_dialogMapSelection.maps[i].mapBackground = c_invalidDialogControlId;
         libHRGE_dialogMapSelection.maps[i].nameLabel = c_invalidDialogControlId;
         libHRGE_dialogMapSelection.maps[i].selectButton = c_invalidDialogControlId;

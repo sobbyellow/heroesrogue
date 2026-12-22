@@ -76,6 +76,7 @@ struct libPBU2_gs_CurateHeroSelectionUI {
     int[libCore_gv_bALMaxPlayers + 1] lv_heroCutsceneFrame;
     int lv_abilitiesInfoButton;
     int lv_talentsInfoButton;
+    int lv_affixesButton;
     int lv_brawlInfoButton;
     int lv_lockButton;
     int lv_debugCrazyBtn;
@@ -103,6 +104,7 @@ trigger libPBU2_gv_curateHeroSelectionUIHeroListInitCallback;
 
 trigger libPBU2_DifficultyDialogTrigger;
 trigger libPBU2_HowToPlayDialogTrigger;
+trigger libPBU2_ButtonsTrigger;
 
 int libPBU2_difficultyDialogLabel;
 int libPBU2_difficultyDialogNormal;
@@ -115,6 +117,31 @@ int libPBU2_informationDialogBG;
 int libPBU2_informationDialogText;
 int libPBU2_informationDialogClose;
 bool libPBU2_heroSelected;
+
+int libPBU2_dialogHeroAffixes;
+int libPBU2_dialogControlHeroAffixesCloseButton;
+int libPBU2_dialogControlHeroAffixesNoLabel;
+int libPBU2_dialogControlHeroAffixesRarityLabel;
+int libPBU2_dialogControlHeroAffixesRarityBorder;
+int libPBU2_dialogControlHeroAffixesRarityPreviousButton;
+int libPBU2_dialogControlHeroAffixesRarityNextButton;
+int libPBU2_dialogControlHeroAffixesGenericAffixesCheckbox;
+
+int libPBU2_selectedRarity = libHRGE_rarityStarter;
+int libPBU2_selectedRarityCurse = -1;
+
+const int libPBU2_maxHeroAffixesPerPage = 100;
+
+struct libPBU2_HeroAffixesDialog {
+    int affix;
+    int icon;
+    int iconOverlay;
+};
+
+libPBU2_HeroAffixesDialog[libPBU2_maxHeroAffixesPerPage + 1] libPBU2_dialogControlHeroAffixes;
+
+void libPBU2_UpdateHeroAffixesDialog();
+void libPBU2_CreateHeroAffixesWindow();
 
 // Function Declarations
 void libPBU2_gf_CurateHSUIInitialize ();
@@ -146,7 +173,7 @@ trigger libPBU2_gt_CurateHSUIButtonClicked;
 trigger libPBU2_gt_CurateHSUICountdownTimerExpires;
 trigger libPBU2_gt_CurateHSUIForceSelection;
 
-const int libPBU2_heroesRogueDialogsOffsetY = -440;
+const int libPBU2_heroesRogueDialogsOffsetY = -400;
 
 // Library Initialization
 void libPBU2_InitVariables ();

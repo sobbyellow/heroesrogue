@@ -1294,6 +1294,23 @@
         <Texture val="@UI/storm_ui_play_heroattributes_button_talents_selected" />
       </Frame>
     </Frame>
+    <Frame type="Button" name="AffixesButton" template="PVEBrawlCurateHeroSelection/HeroAttributeButtonTemplate">
+      <Anchor side="Bottom" relative="$parent/TalentsButton" pos="Max" offset="0" />
+      <Anchor side="Left" relative="$parent/TalentsButton" pos="Mid" offset="#InfoButtonOffsets" />
+      <Text val="@UI/AffixesButton" />
+      <Frame type="Image" name="BaseButtonImage">
+        <Texture val="@UI/storm_ui_play_heroattributes_button_loadouts_normal" />
+      </Frame>
+      <Frame type="Image" name="DisabledButtonImage">
+        <Texture val="@UI/storm_ui_play_heroattributes_button_loadouts_disabled" />
+      </Frame>
+      <Frame type="Image" name="HoverButtonImage">
+        <Texture val="@UI/storm_ui_play_heroattributes_button_loadouts_hover" />
+      </Frame>
+      <Frame type="Image" name="ToggledButtonImage">
+        <Texture val="@UI/storm_ui_play_heroattributes_button_loadouts_selected" />
+      </Frame>
+    </Frame>
     <Frame type="HeroSelectAbilitiesPanel" name="AbilitiesPanel" template="HeroSelectAbilitiesPanel/HeroSelectAbilitiesPanelTemplate">
       <Anchor side="Bottom" relative="$parent/AbilitiesButton" pos="Min" offset="0" />
       <Anchor side="Left" relative="$parent/AbilitiesButton" pos="Min" offset="0" />

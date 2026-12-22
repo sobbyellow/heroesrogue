@@ -1,6 +1,156 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
+
+  <CAbilEffectInstant id="YrelSwinging">
+    <PrepEffect value="DismountDecloakCasterSet" />
+    <Effect value="YrelSwingingSet" />
+    <Cost>
+      <Cooldown TimeUse="90" />
+    </Cost>
+    <CmdButtonArray index="Execute" DefaultButtonFace="YrelSwinging">
+      <Flags index="AllowSelfCast" value="0" />
+    </CmdButtonArray>
+  </CAbilEffectInstant>
+  <CBehaviorAbility id="YrelSwinging">
+    <Buttons Face="YrelSwinging" Type="AbilCmd" AbilCmd="YrelSwinging,Execute" />
+  </CBehaviorAbility>
+  <CButton id="YrelSwinging" parent="StormButtonParent">
+    <Icon value="Assets\Textures\storm_ui_icon_yrel_righteous_hammer.dds"/>
+  </CButton>
+
+  <CBehaviorBuff id="YrelSwingingRangeBuff" parent="CarryBehaviorParent">
+    <Modification>
+      <WeaponRange value="0.75" />
+      <WeaponScanBonus value="0.75" />
+    </Modification>
+  </CBehaviorBuff>
+  
+  <CEffectModifyUnit id="YrelSwingingModifyCooldown">
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="YrelSwinging,Execute" CooldownOperation="Add" CooldownTimeUse="-5" />
+    <ValidatorArray value="TargetIsHero" />
+  </CEffectModifyUnit>
+  <CEffectModifyUnit id="YrelSwingingResetRighteousHammerCooldown">
+    <Cost Abil="YrelRighteousHammerChannel,Execute" CooldownOperation="Set" CooldownTimeUse="0" />
+    <Cost Abil="YrelRighteousHammer,Execute" CooldownOperation="Set" CooldownTimeUse="0" />
+    <Cost Abil="YrelRighteousHammerDivinePurpose,Execute" CooldownOperation="Set" CooldownTimeUse="0" />
+  </CEffectModifyUnit>
+  
+  <CEffectSet id="YrelSwingingSet">
+    <EffectArray value="YrelSwingingApplyBehavior" />
+    <EffectArray value="YrelSwingingResetRighteousHammerCooldown" />
+  </CEffectSet>
+
+  <CEffectApplyBehavior id="YrelSwingingApplyBehavior">
+    <WhichUnit Value="Caster" />
+    <Behavior value="YrelSwingingBuff" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelSwingingBuff">
+    <Duration value="8" />
+    <InitialEffect value="YrelSwingingRighteousHammerModifyCatalogs" />
+    <FinalEffect value="YrelSwingingRighteousHammerRestoreCatalogs" />
+    <InfoFlags index="AlwaysUseGameText" value="1" />
+    <Alignment value="Positive" />
+    <BehaviorCategories index="Restorable" value="1" />
+    <DisplayDuration index="Self" value="1" />
+    <DisplayDuration index="Ally" value="1" />
+    <DisplayDuration index="Neutral" value="1" />
+    <DisplayDuration index="Enemy" value="1" />
+  </CBehaviorBuff>
+  
+  <CEffectModifyCatalogNumeric id="YrelSwingingRighteousHammerModifyCatalogs">
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammerChannel,Cost.Cooldown.TimeUse" Value="1" />
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammer,Cost.Cooldown.TimeUse" Value="1" />
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammerDivinePurpose,Cost.Cooldown.TimeUse" Value="1" />
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammerChannel,Cost.Vital[Energy]" Value="0" />
+  </CEffectModifyCatalogNumeric>
+  
+  <CEffectModifyCatalogNumeric id="YrelSwingingRighteousHammerRestoreCatalogs">
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammerChannel,Cost.Cooldown.TimeUse" Value="6" />
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammer,Cost.Cooldown.TimeUse" Value="6" />
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammerDivinePurpose,Cost.Cooldown.TimeUse" Value="6" />
+    <CatalogModifications Operation="Set" Reference="Abil,YrelRighteousHammerChannel,Cost.Vital[Energy]" Value="50" />
+  </CEffectModifyCatalogNumeric>
+
+  <CEffectEnumArea id="YrelSwingingSearchArea">
+    <ImpactLocation Value="OriginPoint" />
+    <ValidatorArray value="CasterNotBlindedAndTargetNotEvading" />
+    <ExcludeArray Effect="YrelWeaponImpactSet" Value="Target" />
+    <SearchFilters value="-;Player,Ally,Neutral,ImmuneToAOE,Item,Stasis,Dead,Invulnerable,PhaseShifted" />
+    <AreaArray Arc="180" Effect="YrelSwingingImpactSet" >
+      <Radius value="4" />
+    </AreaArray>
+    <RevealerParams Duration="0.75" ShapeExpansion="1">
+      <RevealFlags index="Unfog" value="1" />
+    </RevealerParams>
+    <SearchFlags index="DoActorSearch" value="1" />
+  </CEffectEnumArea>
+  <CEffectSet id="YrelSwingingImpactSet">
+    <EffectArray value="UniversalWeaponImpact" />
+    <EffectArray value="YrelWeaponDamage" />
+    <EffectArray value="YrelSwingingApplyStunBehavior" />
+    <EffectArray value="UniversalWeaponPostImpactSet" />
+  </CEffectSet>
+  <CBehaviorBuff id="YrelSwingingPassiveStack">
+    <BuffFlags index="RefreshStack" value="1" />
+    <MaxStackCount value="2" />
+    <Duration value="5" />
+  </CBehaviorBuff>
+  <CBehaviorBuff id="YrelSwingingPassiveStackVisual">
+    <RemoveValidatorArray value="YrelHasSwingingPassiveStack" />
+    <Duration value="5" />
+  </CBehaviorBuff>
+  <CBehaviorBuff id="YrelSwingingStun" parent="StormStun">
+    <Duration value="0.25" />
+  </CBehaviorBuff>
+  <CEffectApplyBehavior id="YrelSwingingApplyStackBehavior">
+    <WhichUnit Value="Caster" />
+    <Behavior value="YrelSwingingPassiveStack" />
+  </CEffectApplyBehavior>
+  <CEffectRemoveBehavior id="YrelSwingingRemoveVisualBehavior">
+    <WhichUnit Value="Caster" />
+    <BehaviorLink value="YrelSwingingPassiveStackVisual" />
+  </CEffectRemoveBehavior>
+  <CEffectApplyBehavior id="YrelSwingingApplyVisualBehavior">
+    <ValidatorArray value="YrelSwingingHas2Stacks" />
+    <WhichUnit Value="Caster" />
+    <Behavior value="YrelSwingingPassiveStackVisual" />
+  </CEffectApplyBehavior>
+  <CEffectApplyBehavior id="YrelSwingingApplyStunBehavior">
+    <Behavior value="YrelSwingingStun" />
+  </CEffectApplyBehavior>
+  <CEffectSet id="YrelSwingingProcSet">
+    <EffectArray value="YrelSwingingSearchArea" />
+    <EffectArray value="YrelSwingingApplyStunBehavior" />
+    <EffectArray value="YrelSwingingRemoveStackBehavior" />
+    <EffectArray value="YrelSwingingRemoveVisualBehavior" />
+  </CEffectSet>
+  <CEffectRemoveBehavior id="YrelSwingingRemoveStackBehavior">
+    <WhichUnit Value="Caster" />
+    <BehaviorLink value="YrelSwingingPassiveStack" />
+    <Count value="3" />
+  </CEffectRemoveBehavior>
+  <CEffectSwitch id="YrelSwingingSwitch">
+    <Chance value="0" />
+    <CaseArray Validator="YrelSwingingHas2Stacks" Effect="YrelSwingingProcSet" />
+    <CaseDefault value="YrelSwingingSwitchSet" />
+    <ValidatorArray value="CasterNotBlindedAndTargetNotEvading" />
+  </CEffectSwitch>
+  <CEffectSet id="YrelSwingingSwitchSet">
+    <EffectArray value="YrelSwingingApplyStackBehavior" />
+    <EffectArray value="YrelSwingingApplyVisualBehavior" />
+  </CEffectSet>
+  <CValidatorUnitCompareBehaviorCount id="YrelSwingingHas2Stacks">
+    <WhichUnit Value="Caster" />
+    <Value value="2" />
+    <Behavior value="YrelSwingingPassiveStack" />
+  </CValidatorUnitCompareBehaviorCount>
+  <CValidatorUnitCompareBehaviorCount id="YrelHasSwingingPassiveStack">
+    <WhichUnit Value="Caster" />
+    <Compare value="GT" />
+    <Behavior value="YrelSwingingPassiveStack" />
+  </CValidatorUnitCompareBehaviorCount>
   
   <CAbilEffectTarget id="YrelAvengingWrathDivinePurpose">
     <CmdButtonArray index="Execute" DefaultButtonFace="YrelAvengingWrath" ShowValidator="YrelDivinePurposeCasterHasBuffOrHasDivinePurposeOrderOrHasFreeCast" />
@@ -29,7 +179,120 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <EffectArray value="YrelAvengingStompVindicationCastSet" />
     <EffectArray value="YrelAvengingStompEmpoweredSet" />
     <EffectArray value="YrelAvengingStompRemoveFreeCastSet" />
+    <EffectArray value="YrelEarthShattererCreatePersistent" />
   </CEffectSet>
+
+  <CEffectCreatePersistent id="YrelEarthShattererCreatePersistent">
+    <ValidatorArray value="YrelAvengingWrathCasterHasMaxChargeBehaviorOrHasAvengingStompFreeCast" />
+    <Chance value="0" />
+    <InitialDelay value="0.25" />
+    <InitialEffect value="YrelAvengingWrathEarthShattererSet" />
+  </CEffectCreatePersistent>
+  <CEffectSet id="YrelAvengingWrathEarthShattererSet">
+    <EffectArray value="YrelAvengingWrathEarthShattererSearchArea" />
+    <EffectArray value="YrelAvengingWrathAegisOfLightSearchArea" />
+    <EffectArray value="YrelVelensChosenAbilityPowerTokenAdd" />
+    <EffectArray value="YrelVelensChosenAbilityPowerBuffApplyBehavior" />
+    <EffectArray value="YrelVelensChosenEnemyHitTokenReset" />
+    <EffectArray value="YrelEarthShatterer2CreatePersistent" />
+  </CEffectSet>
+  <CEffectEnumArea id="YrelAvengingWrathEarthShattererSearchArea">
+    <SearchFilters value="-;Self,Player,Ally,Neutral,ImmuneToAOE,Item,Stasis,Dead,Invulnerable,PhaseShifted" />
+    <AreaArray Effect="YrelAvengingWrathEarthShattererImpactSet">
+      <Radius value="3.75" />
+    </AreaArray>
+    <RevealerParams Duration="1" ShapeExpansion="1">
+      <RevealFlags index="Unfog" value="1" />
+    </RevealerParams>
+    <SearchFlags index="DoActorSearch" value="1" />
+  </CEffectEnumArea>
+  <CEffectSet id="YrelAvengingWrathEarthShattererImpactSet">
+    <EffectArray value="YrelVelensChosenEnemyHitTokenAdd" />
+    <EffectArray value="YrelAvengingWrathEarthShattererDamage" />
+    <EffectArray value="YrelAvengingWrathSlowApplyBehavior" />
+    <EffectArray value="YrelMaraadsInsightBuffApplyBehavior" />
+    <EffectArray value="ApplyAbilityImpactReveal" />
+    <EffectArray value="YrelAvengingStompAddToken" />
+    <EffectArray value="YrelAvengingStompPullStunSet" />
+  </CEffectSet>
+  <CEffectDamage id="YrelAvengingWrathEarthShattererDamage" parent="StormSpell">
+    <Amount value="130" />
+    <FlatModifierArray index="YrelAvengingStomp" Accumulator="YrelAvengingStompEarthShattererAccumulator" />
+    <MultiplicativeModifierArray index="YrelWrathful" Modifier="0" />
+  </CEffectDamage>
+
+  <CEffectCreatePersistent id="YrelEarthShatterer2CreatePersistent">
+    <Chance value="0" />
+    <InitialDelay value="0.25" />
+    <InitialEffect value="YrelAvengingWrathEarthShatterer2Set" />
+  </CEffectCreatePersistent>
+  <CEffectSet id="YrelAvengingWrathEarthShatterer2Set">
+    <EffectArray value="YrelAvengingWrathEarthShatterer2SearchArea" />
+    <EffectArray value="YrelAvengingWrathAegisOfLightSearchArea" />
+    <EffectArray value="YrelVelensChosenAbilityPowerTokenAdd" />
+    <EffectArray value="YrelVelensChosenAbilityPowerBuffApplyBehavior" />
+    <EffectArray value="YrelVelensChosenEnemyHitTokenReset" />
+  </CEffectSet>
+  <CEffectEnumArea id="YrelAvengingWrathEarthShatterer2SearchArea">
+    <SearchFilters value="-;Self,Player,Ally,Neutral,ImmuneToAOE,Item,Stasis,Dead,Invulnerable,PhaseShifted" />
+    <AreaArray Effect="YrelAvengingWrathEarthShatterer2ImpactSet">
+      <Radius value="3.75" />
+    </AreaArray>
+    <RevealerParams Duration="1" ShapeExpansion="1">
+      <RevealFlags index="Unfog" value="1" />
+    </RevealerParams>
+    <SearchFlags index="DoActorSearch" value="1" />
+  </CEffectEnumArea>
+  <CEffectSet id="YrelAvengingWrathEarthShatterer2ImpactSet">
+    <EffectArray value="YrelVelensChosenEnemyHitTokenAdd" />
+    <EffectArray value="YrelAvengingWrathEarthShatterer2Damage" />
+    <EffectArray value="YrelAvengingWrathSlowApplyBehavior" />
+    <EffectArray value="YrelMaraadsInsightBuffApplyBehavior" />
+    <EffectArray value="ApplyAbilityImpactReveal" />
+    <EffectArray value="YrelAvengingStompAddToken" />
+    <EffectArray value="YrelAvengingStompPullStunSet" />
+  </CEffectSet>
+  <CEffectDamage id="YrelAvengingWrathEarthShatterer2Damage" parent="StormSpell">
+    <Amount value="65" />
+    <FlatModifierArray index="YrelAvengingStomp" Accumulator="YrelAvengingStompEarthShatterer2Accumulator" />
+    <MultiplicativeModifierArray index="YrelWrathful" Modifier="0" />
+  </CEffectDamage>
+
+
+  <CActorModel id="YrelAvengingWrathEarthShattererImpactGroundFX" parent="StormModelAnimationStyleOneShot">
+    <Remove Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentPlayOnce" />
+    <On Terms="Effect.YrelAvengingWrathEarthShattererSearchArea.Start" Send="Create" />
+    <On Terms="Effect.YrelAvengingWrathEarthShattererSearchArea.Start; !ValidateEffect YrelAvengingWrathCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,A Stand Death ContentPlayOnce" />
+    <On Terms="Effect.YrelAvengingWrathEarthShattererSearchArea.Start; ValidateEffect YrelAvengingWrathCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,B Stand Death ContentPlayOnce" />
+    <On Terms="ActorCreation; ValidatePlayer YrelAvengingWrathAegisOfLightHasTalent" Send="AnimPlay Custom Custom PlayForever" />
+    <HostSiteOps Ops="SOpShadow" HoldPosition="1" HoldRotation="1" />
+    <VisibilityShape Shape="YrelAvengingWrathShape" />
+    <Scale value="1.5" />
+    <Model value="YrelAvengingWrathImpactGroundFX" />
+  </CActorModel>
+  <CActorModel id="YrelAvengingWrathEarthShatterer2ImpactGroundFX" parent="StormModelAnimationStyleOneShot">
+    <Remove Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentPlayOnce" />
+    <On Terms="Effect.YrelAvengingWrathEarthShatterer2SearchArea.Start" Send="Create" />
+    <On Terms="Effect.YrelAvengingWrathEarthShatterer2SearchArea.Start; !ValidateEffect YrelAvengingWrathCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,A Stand Death ContentPlayOnce" />
+    <On Terms="Effect.YrelAvengingWrathEarthShatterer2SearchArea.Start; ValidateEffect YrelAvengingWrathCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,B Stand Death ContentPlayOnce" />
+    <On Terms="ActorCreation; ValidatePlayer YrelAvengingWrathAegisOfLightHasTalent" Send="AnimPlay Custom Custom PlayForever" />
+    <HostSiteOps Ops="SOpShadow" HoldPosition="1" HoldRotation="1" />
+    <VisibilityShape Shape="YrelAvengingWrathShape" />
+    <Scale value="1.5" />
+    <Model value="YrelAvengingWrathImpactGroundFX" />
+  </CActorModel>
+  <CActorSound id="YrelAvengingWrathEarthShattererImpactGroundSound" parent="SoundOneShot">
+    <On Terms="Effect.YrelAvengingWrathEarthShattererSearchArea.Start; At Effect; ValidateEffect YrelAvengingWrathCasterHasMaxChargeBehavior" Send="Create" />
+    <On Terms="Effect.YrelAvengingWrathEarthShatterer2SearchArea.Start; At Effect; ValidateEffect YrelAvengingWrathCasterHasMaxChargeBehavior" Send="Create" />
+    <Sound value="Yrel_AvengingWrath_Land" />
+    <Layers Sound="Yrel_AvengingWrath_Land_SWT" />
+  </CActorSound>
+  <CActorSound id="YrelAvengingWrathEarthShattererImpactGroundSmallSound" parent="SoundOneShot">
+    <On Terms="Effect.YrelAvengingWrathEarthShattererSearchArea.Start; At Effect; !ValidateUnit YrelAvengingWrathCasterHasMaxChargeBehavior" Send="Create" />
+    <On Terms="Effect.YrelAvengingWrathEarthShatterer2SearchArea.Start; At Effect; !ValidateUnit YrelAvengingWrathCasterHasMaxChargeBehavior" Send="Create" />
+    <Sound value="Yrel_AvengingWrath_Land_Small" />
+    <Layers Sound="Yrel_AvengingWrath_Land_Small_SWT" PlayDelay="100,100" />
+  </CActorSound>
   
   <CEffectSet id="YrelAvengingStompPullStunSet">
     <Chance value="0" />
@@ -220,6 +483,16 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <TokenId value="YrelAvengingStompTokenCounter" />
     <Scale value="3" />
   </CAccumulatorToken>
+  <CAccumulatorToken id="YrelAvengingStompEarthShattererAccumulator" parent="BaseTokenAccumulator">
+    <ApplicationRule value="Add" />
+    <TokenId value="YrelAvengingStompTokenCounter" />
+    <Scale value="1.5" />
+  </CAccumulatorToken>
+  <CAccumulatorToken id="YrelAvengingStompEarthShatterer2Accumulator" parent="BaseTokenAccumulator">
+    <ApplicationRule value="Add" />
+    <TokenId value="YrelAvengingStompTokenCounter" />
+    <Scale value="0.75" />
+  </CAccumulatorToken>
   <CBehaviorTokenCounter id="YrelAvengingStompTokenCounter" parent="StormQuestToken">
     <Face value="YrelAvengingStomp" />
     <Max value="65535" />
@@ -279,18 +552,21 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CButton id="YrelAvengingStomp" parent="StormButtonParent">
     <Icon value="Assets\Textures\storm_ui_icon_yrel_avenging_wrath.dds" />
   </CButton>
-  
-  <CBehaviorBuff id="YrelRighteousHammerKnockbackFullCharge">
-    <FinalEffect value="YrelRighteousHammerKnockbackFullChargeSet" />
-  </CBehaviorBuff>
 
-  <CEffectSet id="YrelRighteousHammerKnockbackFullChargeSet">
+  <CEffectSet id="YrelRighteousHammerImpactSet">
+    <EffectArray value="YrelRighteousHammerYrelsVerdictDebuffApplyBehavior" />
+    <EffectArray value="YrelRighteousHammerImpactMaxChargeSet" />
+  </CEffectSet>
+
+  <CEffectSet id="YrelRighteousHammerImpactMaxChargeSet">
+    <ValidatorArray value="YrelRighteousHammerCasterHasMaxChargeBehavior" />
+    <EffectArray value="YrelSwingingModifyCooldown" />
     <EffectArray value="YrelHammerofLightAddToken" />
-    <EffectArray value="YrelRighteousHammerStunApplyBehavior" />
     <EffectArray value="YrelHammerofLightSlowApplyBehavior" />
   </CEffectSet>
 
   <CEffectApplyBehavior id="YrelHammerofLightSlowApplyBehavior" parent="StormSlowApply">
+    <ValidatorArray value="TargetNotUnstoppable" />
     <Chance value="0" />
     <Behavior value="YrelHammerofLightSlow" />
   </CEffectApplyBehavior>
@@ -355,6 +631,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
 
   <CEffectModifyPlayer id="YrelHammerofLightRighteousHammerManaCostModifyPlayer">
     <EffectArray Operation="Add" Reference="Abil,YrelRighteousHammerChannel,Cost.Vital[Energy]" Value="-40" />
+    <EffectArray Operation="Add" Reference="Effect,YrelSwingingRighteousHammerRestoreCatalogs,CatalogModifications[3].Value" Value="-40" />
     <EffectArray Operation="Set" Reference="Effect,YrelRighteousHammerManaCostOnModifyCatalogNumeric,Chance" Value="0" />
     <EffectArray Operation="Set" Reference="Effect,YrelRighteousHammerHammerofLightManaCostOnModifyCatalogNumeric,Chance" Value="1" />
   </CEffectModifyPlayer>
@@ -426,7 +703,19 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CEffectCreatePersistent>
   <CEffectCreatePersistent id="YrelHammerofLightVisualDummy" />
 
+  <CActorSound id="YrelRighteousHammerChannelStartSound">
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.On" Send="Create" />
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.On" Send="Destroy" />
+  </CActorSound>
   <CActorModel id="YrelRighteousHammerChannelFX" >
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.On" Send="Create" />
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.On" Send="AnimClear Death" />
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.On" Send="AnimClear Birth" />
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.On" Send="AnimClear Custom" />
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.On" Send="AnimPlay Stand Stand PlayForever" />
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.On" Send="AnimPlay Custom Custom,B PlayForever" />
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.Off" Send="AnimClear Birth" />
+    <On Terms="Behavior.YrelSwingingPassiveStackVisual.Off" Send="AnimPlay Death Death" />
     <On Terms="ActorCreation; ValidateUnit YrelHasGE140HammerofLightToken" Send="AnimSetTimeScale Birth 2" />
     <On Terms="ActorCreation; ValidateUnit YrelHasGE140HammerofLightToken" Send="AnimSetTimeScale Custom 2" />
   </CActorModel>
@@ -434,7 +723,23 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <On Terms="ActorCreation; ValidateUnit YrelHasGE140HammerofLightToken" Send="AnimSetTimeScale BSD 2" />
   </CActorArc>
   
+  <CActorSound id="YrelRighteousHammerCastSoundNotMaxCharge">
+    <On Terms="Effect.YrelSwingingSearchArea.Start" Send="Create" />
+  </CActorSound>
+
+  <CActorModel id="YrelRighteousHammerCastSwingingFX" parent="StormModelAnimationStyleOneShotUnit">
+    <Remove Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentPlayOnce" />
+    <On Terms="Effect.YrelSwingingSearchArea.Start" Send="Create" />
+    <On Terms="Effect.YrelSwingingSearchArea.Start" Send="AnimSetTimeScale BSD 3" />
+    <On Terms="Effect.YrelSwingingSearchArea.Start" Send="AnimBracketStart BSD Birth,B Stand Death ContentPlayOnce" />
+    <HostSiteOps Ops="SOpOriginPoint SOpForwardTargetPoint SOp2DRotation SOpShadow" HoldPosition="1" HoldRotation="1" />
+    <VisibilityShape Shape="YrelRighteousHammerShape" />
+    <Model value="YrelRighteousHammerCastFX" />
+  </CActorModel>
   <CActorModel id="YrelRighteousHammerCastFX">
+    <On Terms="Effect.YrelSwingingSwingSwingOffsetCreatePersistent.Start; At Caster" Send="Create" />
+    <On Terms="Effect.YrelSwingingSwingSwingOffsetCreatePersistent.Start; !ValidateEffect YrelRighteousHammerCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,A Stand Death ContentPlayOnce" />
+    <On Terms="Effect.YrelSwingingSwingSwingOffsetCreatePersistent.Start; ValidateEffect YrelRighteousHammerCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,B Stand Death ContentPlayOnce" />
     <On Terms="Effect.YrelHammerofLightVisualDummy.Start; At Caster" Send="Create" />
     <On Terms="Effect.YrelHammerofLightVisualDummy.Start; !ValidateEffect YrelRighteousHammerCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,A Stand Death ContentPlayOnce" />
     <On Terms="Effect.YrelHammerofLightVisualDummy.Start; ValidateEffect YrelRighteousHammerCasterHasMaxChargeBehavior" Send="AnimBracketStart BSD Birth,B Stand Death ContentPlayOnce" />
@@ -939,10 +1244,6 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <CombineArray value="NotHeroorStructure" />
   </CValidatorCombine>
 
-  <CEffectSet id="YrelRighteousHammerImpactSet">
-    <EffectArray value="YrelRighteousHammerYrelsVerdictDebuffApplyBehavior" />
-  </CEffectSet>
-
   <CEffectApplyBehavior id="YrelRighteousHammerYrelsVerdictDebuffApplyBehavior">
     <Chance value="0" />
     <ValidatorArray value="YrelRighteousHammerCasterHasMaxChargeBehavior" />
@@ -1034,6 +1335,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   </CActorArc>
 
   <CEffectSet id="YrelWeaponImpactSet">
+    <EffectArray value="YrelSwingingSwitch" />
     <EffectArray value="YrelPurposefulModifyCooldown" />
   </CEffectSet>
 
