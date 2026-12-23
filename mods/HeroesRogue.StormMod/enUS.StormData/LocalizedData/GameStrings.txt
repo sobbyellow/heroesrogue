@@ -33,10 +33,20 @@ Param/Expression/AffixUnlockTooltip=<n/><n/>~A~
 Param/Expression/AffixRequiresMaxStacksOf=<n/><n/><c val="FFDE36">Requires maximum stacks of the following: </c>
 Param/Expression/AffixRequiresStacksOf=<n/><n/><c val="FFDE36">Requires the following: </c>
 Param/Expression/AffixRequiresMap=<n/><n/><c val="FFDE36">Only rolls on ~A~.</c>
+Param/Expression/AffixExclusiveWith=<n/><n/><c val="FFDE36">Exclusive with the following: </c>
 Param/Expression/AFfixExcludedMaps=<n/><n/><c val="FFDE36">Does NOT roll on the following maps: </c>
-Param/Expression/AffixRequiresMinMaxLevel=<n/><n/><c val="FFDE36">Only rolls between levels ~A~-~B~.</c>
-Param/Expression/AffixRequiresMinLevel=<n/><n/><c val="FFDE36">Only rolls if at least level ~A~.</c>
-Param/Expression/AffixRequiresMaxLevel=<n/><n/><c val="FFDE36">Only rolls while below level ~A~.</c>
+Param/Expression/AffixRequiresExactLevel=<n/><n/><c val="FFDE36">Only rolls at Level ~A~.</c>
+Param/Expression/AffixRequiresMinMaxLevel=<n/><n/><c val="FFDE36">Only rolls between Levels ~A~-~B~.</c>
+Param/Expression/AffixRequiresMinLevel=<n/><n/><c val="FFDE36">Only rolls above Level ~A~.</c>
+Param/Expression/AffixRequiresMaxLevel=<n/><n/><c val="FFDE36">Only rolls below Level ~A~.</c>
+Param/Expression/AffixRequiresExactDifficulty=<n/><n/><c val="FFDE36">Only rolls on ~A~ difficulty.</c>
+Param/Expression/AffixRequiresMinMaxDifficulty=<n/><n/><c val="FFDE36">Only rolls between ~A~ and ~B~ difficulty.</c>
+Param/Expression/AffixRequiresMinDifficulty=<n/><n/><c val="FFDE36">Only rolls on ~A~ or higher difficulty.</c>
+Param/Expression/AffixRequiresMaxDifficulty=<n/><n/><c val="FFDE36">Only rolls on ~A~ or lower difficulty.</c>
+Param/Expression/AffixRequiresExactRound=<n/><n/><c val="FFDE36">Only rolls on Round ~A~.</c>
+Param/Expression/AffixRequiresMinMaxRound=<n/><n/><c val="FFDE36">Only rolls between Rounds ~A~-~B~.</c>
+Param/Expression/AffixRequiresMinRound=<n/><n/><c val="FFDE36">Only rolls above Round ~A~.</c>
+Param/Expression/AffixRequiresMaxRound=<n/><n/><c val="FFDE36">Only rolls below Round ~A~.</c>
 
 Achievement/Tooltip/HighestDifficultyNormal=<n/><n/>Highest difficulty: <c val="ffffff">Normal</c>
 Achievement/Tooltip/HighestDifficultyHeroic=<n/><n/>Highest difficulty: <c val="ff8000">Heroic</c>

@@ -1252,6 +1252,7 @@ string libHRGE_GetRarityString(int rarity);
 text libHRGE_GetAffixTitleLabel();
 text libHRGE_GetAffixRerollLabel();
 text libHRGE_GetDifficultyLabel(int difficulty);
+text libHRGE_GetDifficultyButton(int difficulty);
 text libHRGE_GetTalentTooltip(string talent);
 text libHRGE_GetTalentSimpleTooltip(string talent);
 text libHRGE_GetExtendedAffixTooltip(string instance, bool onlyShowWithAlt, bool addNewLines, bool stackingValues, bool talents, bool unlockedAffixes);

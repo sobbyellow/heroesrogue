@@ -327,7 +327,7 @@ void libPBU2_UpdateHeroAffixesDialog() {
     int row;
     int inRow;
     int iconSize;
-    int iconSpacing = 12;
+    int iconSpacing = 10;
     if (libPBU2_selectedRarity == libPBU2_selectedRarityCurse) {
         rarity = "Curse";
     } else {
@@ -378,7 +378,7 @@ void libPBU2_UpdateHeroAffixesDialog() {
             columns += 1;
         }
         rows = (count + columns - 1) / columns;
-        iconSize = MaxI(50, MinI(150, MinI((750 / columns) - iconSpacing, 450 / rows - iconSpacing)));
+        iconSize = MaxI(45, MinI(150, MinI((750 / columns) - iconSpacing, 450 / rows - iconSpacing)));
         baseOffsetX = iconSize/2;
         for (i = 1; i <= count; i += 1) {
             instance = libHRGE_GetAffixInstance(libPBU2_dialogControlHeroAffixes[i].affix);
@@ -466,7 +466,7 @@ void libPBU2_CreateHeroAffixesWindow() {
     libHRGE_SetDialogControlPosition(DialogControlLastCreated(), c_anchorBottomLeft, offsetX + 510, offsetY + 8);
     libHRGE_SetDialogControlText(DialogControlLastCreated(), StringToText(">"));
 
-    libPBU2_dialogControlHeroAffixesGenericAffixesCheckbox = libNtve_gf_CreateDialogItemCheckBox(libPBU2_dialogHeroAffixes, 40, 40, c_anchorBottomLeft, offsetX + 120, offsetY + 120, null, false);
+    libPBU2_dialogControlHeroAffixesGenericAffixesCheckbox = libNtve_gf_CreateDialogItemCheckBox(libPBU2_dialogHeroAffixes, 40, 40, c_anchorBottomLeft, offsetX + 120, offsetY + 110, null, false);
     DialogControlCreate(libPBU2_dialogHeroAffixes, c_triggerControlTypeLabel);
     libHRGE_SetDialogControlText(DialogControlLastCreated(), StringExternal("Label/Name/ShowGenericAffixes"));
     libHRGE_SetDialogControlSize(DialogControlLastCreated(), 500, 75);

@@ -130,7 +130,7 @@ int libPBU2_dialogControlHeroAffixesGenericAffixesCheckbox;
 int libPBU2_selectedRarity = libHRGE_rarityStarter;
 int libPBU2_selectedRarityCurse = -1;
 
-const int libPBU2_maxHeroAffixesPerPage = 100;
+const int libPBU2_maxHeroAffixesPerPage = 200;
 
 struct libPBU2_HeroAffixesDialog {
     int affix;

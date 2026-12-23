@@ -863,6 +863,16 @@ text libHRGE_GetDifficultyLabel(int difficulty) {
     }
     return null;
 }
+text libHRGE_GetDifficultyButton(int difficulty) {
+    if (difficulty == libHRGE_difficultyNormal) {
+        return StringExternal("Button/Name/Normal");
+    } else if (difficulty == libHRGE_difficultyHeroic) {
+        return StringExternal("Button/Name/Heroic");
+    } else if (difficulty == libHRGE_difficultyMythic) {
+        return StringExternal("Button/Name/Mythic");
+    }
+    return null;
+}
 text libHRGE_GetTalentTooltip(string talent) {
     string face = CatalogReferenceGet("Talent," + talent + ",Face", 0);
     string tooltip = CatalogReferenceGet("Button," + face + ",Tooltip", 0);
@@ -1021,17 +1031,74 @@ text libHRGE_GetAffixTooltip(int affix, bool smallTooltip, bool showRequirements
     }
 
     if (showRequirements) {
+        // Tooltip - Excluded affixes
+        fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserAffixesExcludedCount, 1);
+        if (fieldCount > 0) {
+            tooltip += StringExternal("Param/Expression/AffixExclusiveWith");
+            for (i = 1; i <= fieldCount; i += 1) {
+                checkInstance = libHRGE_GetAffixExcluded(instance, i);
+                tooltip += TextWithColor(StringExternal("Affix/Name/" + checkInstance), libHRGE_GetAffixColor(checkInstance));
+                if (i < fieldCount) {
+                    tooltip += StringToText(", ");
+                }
+            }
+        }
+
+        // Tooltip - Min-Max round
+        if (libHRGE_GetAffixMinRound(instance) > 0 && libHRGE_GetAffixMaxRound(instance) > 0) {
+            if (libHRGE_GetAffixMinRound(instance) == libHRGE_GetAffixMaxRound(instance)) {
+                TextExpressionSetToken("Param/Expression/AffixRequiresExactRound", "A", IntToText(libHRGE_GetAffixMinRound(instance)));
+                tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresExactRound");
+            } else {
+                TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxRound", "A", IntToText(libHRGE_GetAffixMinRound(instance)));
+                TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxRound", "B", IntToText(libHRGE_GetAffixMaxRound(instance)));
+                tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinMaxRound");
+            }
+        } else if (libHRGE_GetAffixMinRound(instance) > 0) {
+            TextExpressionSetToken("Param/Expression/AffixRequiresMinRound", "A", IntToText(libHRGE_GetAffixMinRound(instance) - 1));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinRound");
+        } else if (libHRGE_GetAffixMaxRound(instance) > 0) {
+            TextExpressionSetToken("Param/Expression/AffixRequiresMaxRound", "A", IntToText(libHRGE_GetAffixMaxRound(instance) + 1));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMaxRound");
+        }
+
+        // Tooltip - Min-Max difficulty
+        if (libHRGE_GetAffixMinDifficulty(instance) > 0 && libHRGE_GetAffixMaxDifficulty(instance) > 0) {
+            if (libHRGE_GetAffixMinDifficulty(instance) == libHRGE_GetAffixMaxDifficulty(instance)) {
+                TextExpressionSetToken("Param/Expression/AffixRequiresExactDifficulty", "A", libHRGE_GetDifficultyButton(libHRGE_GetAffixMinDifficulty(instance)));
+                tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresExactDifficulty");
+            } else {
+                TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxDifficulty", "A", libHRGE_GetDifficultyButton(libHRGE_GetAffixMinDifficulty(instance)));
+                TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxDifficulty", "B", libHRGE_GetDifficultyButton(libHRGE_GetAffixMaxDifficulty(instance)));
+                tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinMaxDifficulty");
+            }
+        } else if (libHRGE_GetAffixMinDifficulty(instance) > 0) {
+            TextExpressionSetToken("Param/Expression/AffixRequiresMinDifficulty", "A", libHRGE_GetDifficultyButton(libHRGE_GetAffixMinDifficulty(instance)));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinDifficulty");
+        } else if (libHRGE_GetAffixMaxDifficulty(instance) > 0) {
+            TextExpressionSetToken("Param/Expression/AffixRequiresMaxDifficulty", "A", libHRGE_GetDifficultyButton(libHRGE_GetAffixMaxDifficulty(instance)));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMaxDifficulty");
+        }
+        
+        // Tooltip - Min-Max levels
         if (libHRGE_GetAffixMinLevel(instance) > 0 && libHRGE_GetAffixMaxLevel(instance) > 0) {
-            TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxLevel", "A", IntToText(libHRGE_GetAffixMinLevel(instance)));
-            TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxLevel", "B", IntToText(libHRGE_GetAffixMaxLevel(instance)));
-            tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinMaxLevel");
+            if (libHRGE_GetAffixMinLevel(instance) == libHRGE_GetAffixMaxLevel(instance)) {
+                TextExpressionSetToken("Param/Expression/AffixRequiresExactLevel", "A", IntToText(libHRGE_GetAffixMinLevel(instance)));
+                tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresExactLevel");
+            } else {
+                TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxLevel", "A", IntToText(libHRGE_GetAffixMinLevel(instance)));
+                TextExpressionSetToken("Param/Expression/AffixRequiresMinMaxLevel", "B", IntToText(libHRGE_GetAffixMaxLevel(instance)));
+                tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinMaxLevel");
+            }
         } else if (libHRGE_GetAffixMinLevel(instance) > 0) {
-            TextExpressionSetToken("Param/Expression/AffixRequiresMinLevel", "A", IntToText(libHRGE_GetAffixMinLevel(instance)));
+            TextExpressionSetToken("Param/Expression/AffixRequiresMinLevel", "A", IntToText(libHRGE_GetAffixMinLevel(instance) - 1));
             tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMinLevel");
         } else if (libHRGE_GetAffixMaxLevel(instance) > 0) {
-            TextExpressionSetToken("Param/Expression/AffixRequiresMaxLevel", "A", IntToText(libHRGE_GetAffixMaxLevel(instance)));
+            TextExpressionSetToken("Param/Expression/AffixRequiresMaxLevel", "A", IntToText(libHRGE_GetAffixMaxLevel(instance) + 1));
             tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMaxLevel");
         }
+
+        // Tooltip - Required affixes
         fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserAffixesRequiredCount, 1);
         if (fieldCount > 0) {
             if (libHRGE_AffixRequiresMaxStacks(instance)) {
@@ -1047,10 +1114,14 @@ text libHRGE_GetAffixTooltip(int affix, bool smallTooltip, bool showRequirements
                 }
             }
         }
+
+        // Tooltip - Required map
         if (libHRGE_GetAffixMap(instance) != "") {
             TextExpressionSetToken("Param/Expression/AffixRequiresMap", "A", StringExternal("Label/Name/Map" + libHRGE_GetAffixMap(instance)));
             tooltip += TextExpressionAssemble("Param/Expression/AffixRequiresMap");
         }
+
+        // Tooltip - Excluded maps
         fieldCount = UserDataGetInt(libHRGE_affixUserData, instance, libHRGE_affixUserMapsExcludedCount, 1);
         if (fieldCount > 0) {
             tooltip += StringExternal("Param/Expression/AFfixExcludedMaps");
