@@ -406,6 +406,11 @@ void libPBU2_UpdateHeroAffixesDialog() {
         }
     } else {
         libHRGE_SetDialogControlVisible(libPBU2_dialogControlHeroAffixesNoLabel, true);
+        if (libPBU2_selectedRarity == libPBU2_selectedRarityCurse) {
+            libHRGE_SetDialogControlText(libPBU2_dialogControlHeroAffixesNoLabel, StringExternal("Label/Name/NoHeroCurses"));
+        } else {
+            libHRGE_SetDialogControlText(libPBU2_dialogControlHeroAffixesNoLabel, StringExternal("Label/Name/NoHeroBoons"));
+        }
     }
 }
 
@@ -470,11 +475,11 @@ void libPBU2_CreateHeroAffixesWindow() {
     DialogControlCreate(libPBU2_dialogHeroAffixes, c_triggerControlTypeLabel);
     libHRGE_SetDialogControlText(DialogControlLastCreated(), StringExternal("Label/Name/ShowGenericAffixes"));
     libHRGE_SetDialogControlSize(DialogControlLastCreated(), 500, 75);
-    DialogControlSetPositionRelative(DialogControlLastCreated(), PlayerGroupAll(), c_anchorBottomLeft, libPBU2_dialogControlHeroAffixesGenericAffixesCheckbox, c_anchorBottomLeft, 55, 15);
+    DialogControlSetPositionRelative(DialogControlLastCreated(), PlayerGroupAll(), c_anchorBottomLeft, libPBU2_dialogControlHeroAffixesGenericAffixesCheckbox, c_anchorBottomLeft, 55, 13);
     libNtve_gf_SetDialogItemStyle(DialogControlLastCreated(), "HR_DialogLeft", PlayerGroupAll());
 
     libPBU2_dialogControlHeroAffixesNoLabel = DialogControlCreate(libPBU2_dialogHeroAffixes, c_triggerControlTypeLabel);
-    libHRGE_SetDialogControlText(DialogControlLastCreated(), StringExternal("Label/Name/NoHeroAffixes"));
+    libHRGE_SetDialogControlText(DialogControlLastCreated(), StringExternal("Label/Name/NoHeroBoons"));
     libHRGE_SetDialogControlSize(DialogControlLastCreated(), 500, 75);
     DialogControlSetPositionRelative(DialogControlLastCreated(), PlayerGroupAll(), c_anchorCenter, libPBU2_dialogControlHeroAffixesRarityLabel, c_anchorCenter, 0, -400);
     libNtve_gf_SetDialogItemStyle(DialogControlLastCreated(), "HR_Dialog", PlayerGroupAll());
