@@ -3323,13 +3323,17 @@ bool libHRGE_ShowAffixesClickedTrigger_Func (bool testConds, bool runActions) {
 
 void libHRGE_ValidateTalents(int player) {
     int i;
+    int talentsOnTier;
     for (i = 1; i <= libCore_gv_talents_MaxTiers_C; i += 1) {
-        if (libHRGE_NoTalentsAvailableOnTier(player, i) && libGame_gv_talents_ActiveChoiceTierForPlayer[player] == i
+        talentsOnTier = libHRGE_GetTalentsAvailableOnTier(player, i);
+        if (talentsOnTier <= 0 && libGame_gv_talents_ActiveChoiceTierForPlayer[player] == i
         && !libHRGE_noTalentsLeft[player][i]) {
             libHRGE_DisplayDebugMessage("Player " + IntToString(player) + " has no talents left on tier " + IntToString(i));
             SetTalentEnabled(libGame_gv_talents_TalentChoices[player][i].lv_talentData[1].lv_talentCatalogLink, true);
+            libGame_gv_talents_TalentChoices[player][i].lv_selection = 1;
             TalentTreeSetSelectedHeroTalent(player, i, 1);
             libGame_gf_TalentsUpdateChoicePanelForPlayer(player);
+            libUIUI_gf_UIPartyFrameHeroicTalentUpdate(player, i);
             libHRGE_noTalentsLeft[player][i] = true;
         }
     }
@@ -3378,7 +3382,7 @@ void libHRGE_TalentsHandler_Init() {
     libHRGE_ShowTalentEvent(libHRGE_TalentsHandlerShowTalentTrigger);
 }
 
-bool libHRGE_NoTalentsAvailableOnTier(int player, int tier) {
+int libHRGE_GetTalentsAvailableOnTier(int player, int tier) {
     int i;
     int talents = libCore_gv_talents_MaxTalentsPerTier_C;
     string talentLink;
@@ -3393,10 +3397,7 @@ bool libHRGE_NoTalentsAvailableOnTier(int player, int tier) {
             continue;
         }
     }
-    if (talents <= 0) {
-        return true;
-    }
-    return false;
+    return talents;
 }
 
 void libHRGE_SelectAllTalentsOnTier(int player, int tier) {
@@ -3539,6 +3540,39 @@ void libHRGE_DummyTalentChoicesFromTalentName(int lp_player, string talent) {
     if ((lv_numberOfAbilitiesModified > 0)) {
         libGame_gv_talents_TalentChoices[lp_player][0].lv_talentData[0].lv_totalModifications = lv_currentTalentModNumber;
     }
+}
+
+int libHRGE_GetTalentTier(int player, string talent) {
+    int i;
+    string hero = libGame_gv_players[player].lv_heroData.lv_heroCatalogLink;
+    string talentTreeArray;
+    for (i = 1; i <= CatalogFieldValueCount(c_gameCatalogHero, hero, "TalentTreeArray", c_playerAny); i += 1) {
+        talentTreeArray = CatalogFieldValueGet(c_gameCatalogHero, hero, "TalentTreeArray[" + IntToString(i - 1) + "].Talent", player);
+        if (talentTreeArray == talent) {
+            return CatalogFieldValueGetAsInt(c_gameCatalogHero, hero, "TalentTreeArray[" + IntToString(i - 1) + "].Tier", player);
+        }
+    }
+    return 0;
+}
+
+int libHRGE_GetTalentIndex(int player, string talent) {
+    int i;
+    string hero = libGame_gv_players[player].lv_heroData.lv_heroCatalogLink;
+    string talentTreeArray;
+    int talentTreeArrayTier;
+    int tier = libHRGE_GetTalentTier(player, talent);
+    int buttonIndex;
+    for (i = 1; i <= CatalogFieldValueCount(c_gameCatalogHero, hero, "TalentTreeArray", c_playerAny); i += 1) {
+        talentTreeArray = CatalogFieldValueGet(c_gameCatalogHero, hero, "TalentTreeArray[" + IntToString(i - 1) + "].Talent", player);
+        talentTreeArrayTier = CatalogFieldValueGetAsInt(c_gameCatalogHero, hero, "TalentTreeArray[" + IntToString(i - 1) + "].Tier", player);
+        if (talentTreeArrayTier == tier) {
+            buttonIndex += 1;
+            if (talentTreeArray == talent) {
+                return buttonIndex;
+            }
+        }
+    }
+    return 0;
 }
 
 void libHRGE_AddTalent(int player, string talent) {

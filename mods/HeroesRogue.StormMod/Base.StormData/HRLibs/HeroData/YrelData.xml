@@ -2,6 +2,99 @@
 <Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
 
+  <CEffectSet id="YrelDivinePurposeCloakSet">
+    <Chance value="0" />
+    <EffectArray value="YrelDivinePurposeCloakUnrevealableApplyBehavior" />
+  </CEffectSet>
+  <CEffectApplyBehavior id="YrelDivinePurposeCloakUnrevealableApplyBehavior">
+    <Behavior value="YrelDivinePurposeCloakUnrevealable" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelDivinePurposeCloakUnrevealable" parent="StormUnrevealableCloak">
+    <Duration value="0.5" />
+    <FinalEffect value="YrelDivinePurposeCloakApplyBehavior" />
+  </CBehaviorBuff>
+  <CEffectApplyBehavior id="YrelDivinePurposeCloakApplyBehavior">
+    <Behavior value="YrelDivinePurposeCloak" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelDivinePurposeCloak" parent="StormTempCloak">
+    <Duration value="2.5" />
+    <FinalEffect value="RemoveHoldFireBehavior" />
+    <DamageResponse Chance="1" Handled="YrelDivinePurposeCloakRemoveBehavior" Priority="97">
+      <ValidatorArray value="SourceNotUnrevealable" />
+    </DamageResponse>
+  </CBehaviorBuff>
+  <CEffectRemoveBehavior id="YrelDivinePurposeCloakRemoveBehavior">
+    <WhichUnit Value="Caster" />
+    <BehaviorLink value="YrelDivinePurposeCloak" />
+  </CEffectRemoveBehavior>
+
+  <CBehaviorBuff id="YrelCloseCallCarry" parent="CarryBehaviorParent">
+    <DisableValidatorArray value="YrelArdentDefenderOffCooldown" />
+    <DamageResponse>
+      <Chance value="1" />
+      <Handled value="YrelCloseCallProcSet" />
+      <Priority value="19" />
+      <Fatal value="1" />
+      <RecordBehaviorShieldDamage value="1" />
+      <ModifyFraction value="0" />
+      <ProvideCategories index="Shield" value="1" />
+      <PreventCategories index="Shield" value="1" />
+    </DamageResponse>
+  </CBehaviorBuff>
+  <CValidatorUnitCompareCooldown id="YrelArdentDefenderOffCooldown">
+    <Location value="Unit"/>
+    <Ability value="YrelArdentDefender" />
+    <CooldownLink value="Abil/YrelArdentDefender" />
+  </CValidatorUnitCompareCooldown>
+
+  <CEffectSet id="YrelCloseCallProcSet">
+    <EffectArray value="YrelArdentDefenderInitialSet" />
+    <EffectArray value="YrelArdentDefenderModifyCooldown" />
+  </CEffectSet>
+  <CEffectModifyUnit id="YrelArdentDefenderModifyCooldown">
+    <ImpactUnit Value="Caster" />
+    <Cost Abil="YrelArdentDefender,Execute" CooldownOperation="Set">
+      <Fraction Cooldown="1" />
+    </Cost>
+  </CEffectModifyUnit>
+
+  <CBehaviorAbility id="YrelSacredGroundActive">
+    <Buttons Face="YrelSacredGround" Type="AbilCmd" AbilCmd="YrelSacredGround,Execute"  />
+  </CBehaviorAbility>
+
+  <CEffectEnumArea id="YrelArdentDefenderWordOfGloryNonHeroicSearchArea">
+    <Chance value="0" />
+    <ImpactLocation Value="CasterUnit" />
+    <SearchFilters value="-;Heroic,Self,Neutral,Enemy,Structure,ImmuneToFriendlyAbilities,Missile,Item,Stasis,Dead,Hidden" />
+    <AreaArray Effect="YrelArdentDefenderWordOfGloryCreateHealer">
+      <Radius value="500" />
+    </AreaArray>
+  </CEffectEnumArea>
+
+  <CEffectEnumArea id="YrelAvengingWrathAegisOfLightNonHeroicSearchArea">
+    <Chance value="0" />
+    <SearchFilters value="-;Heroic,Self,Player,Neutral,Enemy,ImmuneToAOE,Structure,ImmuneToFriendlyAbilities,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
+    <AreaArray Effect="YrelAvengingWrathAegisOfLightArmorApplyBehavior">
+      <Radius value="4.5" />
+    </AreaArray>
+  </CEffectEnumArea>
+
+  <CEffectApplyBehavior id="YrelSeraphimBuffDivinePurposeApplyBehavior">
+    <Chance value="0" />
+    <WhichUnit Value="Caster" />
+    <Behavior value="YrelSeraphimDivinePurposeBuff" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelSeraphimDivinePurposeBuff" parent="StormUnstoppableParent">
+    <Duration value="1" />
+  </CBehaviorBuff>
+
+  <CActorModel id="YrelSeraphimCastFX">
+    <On Terms="Effect.YrelSeraphimBuffDivinePurposeApplyBehavior.Start; At Target" Send="Create" />
+  </CActorModel>
+  <CActorSound id="YrelSeraphimCastSound">
+    <On Terms="Effect.YrelSeraphimBuffDivinePurposeApplyBehavior.Start" Send="Create" />
+  </CActorSound>
+
   <CAbilEffectInstant id="YrelSwinging">
     <PrepEffect value="DismountDecloakCasterSet" />
     <Effect value="YrelSwingingSet" />
@@ -180,6 +273,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <EffectArray value="YrelAvengingStompEmpoweredSet" />
     <EffectArray value="YrelAvengingStompRemoveFreeCastSet" />
     <EffectArray value="YrelEarthShattererCreatePersistent" />
+    <EffectArray value="YrelAvengingWrathAegisOfLightNonHeroicSearchArea" />
   </CEffectSet>
 
   <CEffectCreatePersistent id="YrelEarthShattererCreatePersistent">
@@ -191,6 +285,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CEffectSet id="YrelAvengingWrathEarthShattererSet">
     <EffectArray value="YrelAvengingWrathEarthShattererSearchArea" />
     <EffectArray value="YrelAvengingWrathAegisOfLightSearchArea" />
+    <EffectArray value="YrelAvengingWrathAegisOfLightNonHeroicSearchArea" />
     <EffectArray value="YrelVelensChosenAbilityPowerTokenAdd" />
     <EffectArray value="YrelVelensChosenAbilityPowerBuffApplyBehavior" />
     <EffectArray value="YrelVelensChosenEnemyHitTokenReset" />
@@ -229,6 +324,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
   <CEffectSet id="YrelAvengingWrathEarthShatterer2Set">
     <EffectArray value="YrelAvengingWrathEarthShatterer2SearchArea" />
     <EffectArray value="YrelAvengingWrathAegisOfLightSearchArea" />
+    <EffectArray value="YrelAvengingWrathAegisOfLightNonHeroicSearchArea" />
     <EffectArray value="YrelVelensChosenAbilityPowerTokenAdd" />
     <EffectArray value="YrelVelensChosenAbilityPowerBuffApplyBehavior" />
     <EffectArray value="YrelVelensChosenEnemyHitTokenReset" />
@@ -780,6 +876,8 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <EffectArray value="YrelDivinePurposeMinorGiftOfTheNaaruSearchArea" />
     <EffectArray value="YrelDivinePurposeManaRestore" />
     <EffectArray value="YrelSwiftJusticeSet" />
+    <EffectArray value="YrelSeraphimBuffDivinePurposeApplyBehavior" />
+    <EffectArray value="YrelDivinePurposeCloakSet" />
   </CEffectSet>
 
   <CEffectCreateHealer id="YrelDivinePurposeManaRestore" parent="StormManaRestore">

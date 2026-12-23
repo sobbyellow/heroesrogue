@@ -1358,10 +1358,12 @@ void libHRGE_SpeedUpTrigger_Init();
 bool libHRGE_OptionsDialogClickable();
 void libHRGE_ValidateTalents(int player);
 void libHRGE_TalentsHandler_Init();
-bool libHRGE_NoTalentsAvailableOnTier(int player, int tier);
+int libHRGE_GetTalentsAvailableOnTier(int player, int tier);
 void libHRGE_SelectAllTalentsOnTier(int player, int tier);
 void libHRGE_SelectAllTalents(int player, int level, bool excludeHeroics);
 void libHRGE_DummyTalentChoicesFromTalentName(int lp_player, string talent); // Adds talent data to the player's index 0 talent choices.
+int libHRGE_GetTalentTier(int player, string talent);
+int libHRGE_GetTalentIndex(int player, string talent);
 void libHRGE_AddTalent(int player, string talent); // Adds talent to player.
 void libHRGE_ShowTalent(string talent, bool show); // Hides/shows talent from talent selection.
 void libHRGE_SendEventShowTalent(string talent, bool show);

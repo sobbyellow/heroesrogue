@@ -12,3 +12,33 @@ bool libHRGE_YrelConsecrationAddVindicationTalents (bool testConds, bool runActi
     libHRGE_AddTalent(player, "YrelVindicationAldorPeacekeeper");
     return true;
 }
+
+bool libHRGE_YrelUniversalDefenderOncePerGame (bool testConds, bool runActions) {
+    TriggerAddDamageEvent(TriggerCreate("libHRGE_YrelUniversalDefenderDamageEvent"), null, "HeroYrel", c_unitDamageTypeAny, c_unitDamageEither, null);
+    return true;
+}
+
+bool libHRGE_YrelUniversalDefenderDamageEvent (bool testConds, bool runActions) {
+    unit yrel = EventUnit();
+    int player = UnitGetOwner(yrel);
+    fixed damage;
+
+    if (testConds) {
+        if (EventUnitDamageEffect() == "HeroGenericDummyInterruptDamage") {
+            return false;
+        }
+        if (!UnitHasBehavior2(yrel, "YrelArdentDefenderDamageTracker")) {
+            return false;
+        }
+        if (player != libHRGE_player) {
+            return false;
+        }
+    }
+
+    damage = (CatalogFieldValueGetAsFixed(c_gameCatalogEffect, "YrelArdentDefenderDamageConversionScaleDummyModifyUnit", "XP", player) * (EventUnitDamageAmount() + EventUnitDamageBehaviorShield()));
+    CatalogFieldValueSetFixed(c_gameCatalogEffect, "YrelArdentDefenderCreateHealer", "RechargeVitalRate", player, damage);
+    CatalogFieldValueSetFixed(c_gameCatalogEffect, "YrelArdentDefenderWordOfGloryCreateHealer", "RechargeVitalRate", player, damage);
+    UnitCreateEffectUnit(yrel, "YrelArdentDefenderWordOfGloryNonHeroicSearchArea", yrel);
+
+    return true;
+}
