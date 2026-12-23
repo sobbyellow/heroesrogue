@@ -14115,6 +14115,81 @@
                 <Field Id="CatalogModificationCount" />
             </Int>
         </Instances>
+        <Instances Id="YrelDauntless">
+            <String String="Assets/Textures/storm_ui_icon_talent_abilitytalent_armor.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelDauntless">
+                <Field Id="TalentsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsAddCount" />
+            </Int>
+            <String String="1 PerStackDelta Add Behavior,YrelDauntlessArmorBuff,Duration 1.5">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelFreedomToAll">
+            <String String="Assets/Textures/storm_ui_icon_yrel_hand_of_freedom.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <String String="YrelHandOfFreedom">
+                <Field Id="TalentsDisable" />
+            </String>
+            <Int Int="1">
+                <Field Id="TalentsDisableCount" />
+            </Int>
+            <String String="1 YrelHandOfFreedomAllItem">
+                <Field Id="BehaviorsAdd" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsAddCount" />
+            </Int>
+            <String String="1 YrelHandOfFreedomItem">
+                <Field Id="BehaviorsRemove" />
+            </String>
+            <Int Int="1">
+                <Field Id="BehaviorsRemoveCount" />
+            </Int>
+        </Instances>
+        <Instances Id="YrelChaaarge">
+            <String String="Assets/Textures/storm_ui_icon_yrel_righteous_hammer.dds">
+                <Field Id="Icon" />
+            </String>
+            <String String="Uncommon">
+                <Field Id="Rarity" />
+            </String>
+            <String String="Yrel">
+                <Field Id="HeroSpecific" />
+            </String>
+            <User Type="Affix" Instance="YrelHammerofLight">
+                <Field Id="AffixesRequired" />
+            </User>
+            <Int Int="1">
+                <Field Id="AffixesRequiredCount" />
+            </Int>
+            <String String="1 Flat Set Effect,YrelChaaargeApplyBehavior,Chance 1">
+                <Field Id="CatalogModification" />
+            </String>
+            <Int Int="1">
+                <Field Id="CatalogModificationCount" />
+            </Int>
+        </Instances>
         <Instances Id="BoltoftheStorm">
             <String String="Assets/Textures/storm_ui_icon_talent_boltofthestorm.dds">
                 <Field Id="Icon" />

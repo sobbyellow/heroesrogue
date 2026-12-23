@@ -2,6 +2,44 @@
 <Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/HeroesOfTheStorm_Gamedata/master/xsd/latest.xsd">
 
+  <CEffectApplyBehavior id="YrelChaaargeApplyBehavior">
+    <WhichUnit Value="Caster" />
+    <ValidatorArray value="TargetIsEnemy" />
+    <Chance value="0" />
+    <Behavior value="YrelChaaarge" />
+  </CEffectApplyBehavior>
+  <CBehaviorBuff id="YrelChaaarge">
+    <Duration value="0.75" />
+    <Modification>
+      <UnifiedMoveSpeedFactor value="1" />
+    </Modification>
+  </CBehaviorBuff>
+  
+  <CBehaviorAbility id="YrelHandOfFreedomAllItem">
+    <Buttons Face="YrelHandOfFreedom" Type="AbilCmd" AbilCmd="YrelHandOfFreedomAll,Execute" />
+  </CBehaviorAbility>
+  <CAbilEffectInstant id="YrelHandOfFreedomAll">
+    <PrepEffect value="DismountDecloakCasterSet" />
+    <Effect value="YrelHandOfFreedomAllSearchArea" />
+    <Flags index="BestUnit" value="0" />
+    <Cost>
+      <Cooldown TimeUse="40" />
+    </Cost>
+    <Arc value="360" />
+    <CmdButtonArray index="Execute" DefaultButtonFace="YrelHandOfFreedom" />
+  </CAbilEffectInstant>
+  <CActorRange id="YrelHandOfFreedomAllRange" parent="StormRangeAbilPlusSplat" abil="YrelHandOfFreedomAll" />
+  <CActorSplat id="YrelHandOfFreedomAllRangeSplat" parent="StormRangeSplat">
+    <Scale value="10.750000" />
+  </CActorSplat>
+
+  <CEffectEnumArea id="YrelHandOfFreedomAllSearchArea">
+    <SearchFilters value="-;Neutral,Enemy,ImmuneToAOE,Structure,ImmuneToFriendlyAbilities,Missile,Item,Stasis,Dead,Hidden,Invulnerable" />
+    <AreaArray Effect="YrelHandOfFreedomInitialSet">
+      <Radius value="10" />
+    </AreaArray>
+  </CEffectEnumArea>
+
   <CEffectSet id="YrelDivinePurposeCloakSet">
     <Chance value="0" />
     <EffectArray value="YrelDivinePurposeCloakUnrevealableApplyBehavior" />
@@ -659,6 +697,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <EffectArray value="YrelSwingingModifyCooldown" />
     <EffectArray value="YrelHammerofLightAddToken" />
     <EffectArray value="YrelHammerofLightSlowApplyBehavior" />
+    <EffectArray value="YrelChargingHammerApplyBehavior" />
   </CEffectSet>
 
   <CEffectApplyBehavior id="YrelHammerofLightSlowApplyBehavior" parent="StormSlowApply">
@@ -742,6 +781,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
 
   <CEffectModifyPlayer id="YrelHammerofLightAoEModifyPlayer">
     <EffectArray Operation="Add" Reference="Behavior,YrelRighteousHammerPostCastPause,Duration" Value="0.1875" />
+    <EffectArray Operation="Add" Reference="Behavior,YrelChaaarge,Duration" Value="0.1875" />
     <EffectArray Operation="Add" Reference="Effect,YrelRighteousHammerSearchCreatePersistent,PeriodCount" Value="3" />
     <EffectArray Operation="Set" Reference="Effect,YrelHammerofLightVisualCreatePersistent,Chance" Value="1" />
   </CEffectModifyPlayer>
@@ -1552,6 +1592,7 @@ xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/jamiephan/Heroe
     <On Terms="Effect.YrelAvengingWrathInitialSet.Start; ValidateUnit YrelHasAvengingStompFreeCast" Target="YrelAvengingWrathWingsFX" Send="AnimPlay Custom Custom,B PlayForever" />
     <On Terms="Behavior.YrelAvengingStompFreeCast.On" Target="_Unit" Send="ModelMaterialApply YrelDivinePurposeGlaze" />
     <On Terms="Behavior.YrelAvengingStompFreeCast.Off" Target="YrelDivinePurposeGlaze" Send="AnimBracketStop BSD" />
+    <On Terms="Abil.YrelHandOfFreedomAll.SourceCastStart; ValidateUnit YrelCasterDoesNotHaveChannelBuffCombine" Send="AnimPlay Spell Spell,Omni 0 0.000000 -1.000000 1.000000 AsTimeScale" />
   </CActorUnit>
 
   <CActorModel id="YrelVindicationCastFX">

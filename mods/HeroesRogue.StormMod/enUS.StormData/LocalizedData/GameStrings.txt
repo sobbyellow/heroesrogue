@@ -2550,8 +2550,8 @@ Affix/SimpleDisplayText/YrelAegisofLight=Gain Aegis of Light. Aegis of Light aff
 Affix/Tooltip/Append/YrelAegisofLight=
 
 Affix/Name/YrelUniversalDefender=Universal Defender
-Affix/Tooltip/YrelUniversalDefender=Gain <c val="#TooltipNumbers">Ardent Defender</c> and <c val="#TooltipNumbers">Word of Glory</c>.<n/><n/>Word of Glory heals all non-Structure allies globally.
-Affix/SimpleDisplayText/YrelUniversalDefender=Gain Ardent Defender and Word of Glory. Heal all non-Structure allies globally.
+Affix/Tooltip/YrelUniversalDefender=Gain <c val="#TooltipNumbers">Ardent Defender</c> and <c val="#TooltipNumbers">Word of Glory</c>.<n/><n/>Word of Glory has global range and heals all non-Structure allies.
+Affix/SimpleDisplayText/YrelUniversalDefender=Gain Ardent Defender and Word of Glory. Word of Glory has global range and heals all allies.
 Affix/Tooltip/Append/YrelUniversalDefender=
 
 Affix/Name/YrelCloseCall=Close Call
@@ -2568,6 +2568,21 @@ Affix/Name/YrelDivineSteed=Divine Steed
 Affix/Tooltip/YrelDivineSteed=Gain <c val="#TooltipNumbers">Divine Steed</c>.<n/><n/>Divine Steed's bonus Movement Speed no longer decays over the duration.
 Affix/SimpleDisplayText/YrelDivineSteed=Gain Divine Steed. Movement Speed no longer decays.
 Affix/Tooltip/Append/YrelDivineSteed=
+
+Affix/Name/YrelDauntless=Dauntless
+Affix/Tooltip/YrelDauntless=Gain <c val="#TooltipNumbers">Dauntless</c>.<n/><n/><c val="#TooltipGreen">+1.5s</c> Dauntless Duration
+Affix/SimpleDisplayText/YrelDauntless=Gain Dauntless and increase its duration.
+Affix/Tooltip/Append/YrelDauntless=
+
+Affix/Name/YrelFreedomToAll=Freedom To All
+Affix/Tooltip/YrelFreedomToAll=Gain <c val="#TooltipNumbers">Hand of Freedom</c>.<n/><n/>Hand of Freedom applies to all allies in range.
+Affix/SimpleDisplayText/YrelFreedomToAll=Gain Hand of Freedom and apply to all allies in range.
+Affix/Tooltip/Append/YrelFreedomToAll=
+
+Affix/Name/YrelChaaarge=Chaaarge!
+Affix/Tooltip/YrelChaaarge=Gain <c val="#TooltipNumbers"><d ref="Behavior,YrelChaaarge,Modification.UnifiedMoveSpeedFactor*100" />%</c> Movement Speed for <c val="#TooltipNumbers"><d ref="Behavior,YrelChaaarge,Duration" precision="2" /></c> seconds after hitting an enemy with Righteous Hammer at maximum charge.
+Affix/SimpleDisplayText/YrelChaaarge=Gain Movement Speed after hitting a maximum charge Righteous Hammer.
+Affix/Tooltip/Append/YrelChaaarge=
 
 
 Affix/Name/BoltoftheStorm=Bolt of the Storm

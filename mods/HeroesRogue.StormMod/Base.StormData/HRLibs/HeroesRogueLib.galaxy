@@ -7835,7 +7835,7 @@ bool libHRGE_GeneralUnitCreated_Func (bool testConds, bool runActions) {
     string filter;
     int i = 1;
     if (testConds) {
-        if (UnitFilterMatch(eventUnit, c_playerAny, UnitFilter(1 << c_targetFilterMissile | 1 << c_targetFilterItem, 1 << c_targetFilterHidden, 0, 0))) {
+        if (UnitFilterMatch(eventUnit, c_playerAny, UnitFilter((1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << c_targetFilterHidden), 0, 0))) {
             return false;
         }
     }
@@ -7853,7 +7853,7 @@ bool libHRGE_GeneralUnitChangeOwner_Func (bool testConds, bool runActions) {
     string filter;
     int i = 1;
     if (testConds) {
-        if (UnitFilterMatch(eventUnit, c_playerAny, UnitFilter(1 << c_targetFilterMissile | 1 << c_targetFilterItem, 1 << c_targetFilterHidden, 0, 0))) {
+        if (UnitFilterMatch(eventUnit, c_playerAny, UnitFilter((1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << c_targetFilterHidden), 0, 0))) {
             return false;
         }
     }
@@ -7893,16 +7893,16 @@ void libHRGE_InitFilters() {
     // ============================================================
     // ALLIED
     // ============================================================
-    libHRGE_filterAllAllies.unitFilter = UnitFilter(0, 0, (1 << c_targetFilterNeutral) | (1 << c_targetFilterEnemy) | (1 << c_targetFilterCreep) | (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
+    libHRGE_filterAllAllies.unitFilter = UnitFilter(0, 0, (1 << c_targetFilterNeutral) | (1 << c_targetFilterEnemy) | (1 << c_targetFilterCreep) | (1 << c_targetFilterMissile), (1 << (c_targetFilterHidden - 32)));
     libHRGE_AddDefaultExcludedUnits(libHRGE_filterAllAllies);
 
-    libHRGE_filterAlliedHeroes.unitFilter = UnitFilter((1 << c_targetFilterHeroic), 0, (1 << c_targetFilterNeutral) | (1 << c_targetFilterEnemy) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));;
+    libHRGE_filterAlliedHeroes.unitFilter = UnitFilter((1 << c_targetFilterHeroic), 0, (1 << c_targetFilterNeutral) | (1 << c_targetFilterEnemy) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)));;
     libHRGE_AddExcludedUnitTypeFilter(libHRGE_filterAlliedHeroes, "SlivanBoss");
 
-    libHRGE_filterAITeammates.unitFilter = UnitFilter((1 << c_targetFilterHeroic), 0, (1 << c_targetFilterPlayer) | (1 << c_targetFilterSelf) | (1 << c_targetFilterNeutral) | (1 << c_targetFilterEnemy) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));;
+    libHRGE_filterAITeammates.unitFilter = UnitFilter((1 << c_targetFilterHeroic), 0, (1 << c_targetFilterPlayer) | (1 << c_targetFilterSelf) | (1 << c_targetFilterNeutral) | (1 << c_targetFilterEnemy) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)));;
     libHRGE_AddExcludedUnitTypeFilter(libHRGE_filterAITeammates, "SlivanBoss");
 
-    libHRGE_filterAlliedStructures.unitFilter = UnitFilter((1 << c_targetFilterStructure), 0, (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
+    libHRGE_filterAlliedStructures.unitFilter = UnitFilter((1 << c_targetFilterStructure), 0, (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)));
     libHRGE_filterAlliedStructures.requiredPlayer = libHRGE_teamOrder;
 
     libHRGE_CopyFilter(libHRGE_filterAlliedStructures, libHRGE_filterAlliedStructuresExcludingCore);
@@ -7911,7 +7911,7 @@ void libHRGE_InitFilters() {
     libHRGE_CopyFilter(libHRGE_filterAlliedStructures, libHRGE_filterAlliedCore);
     libHRGE_AddRequiredUnitTypeFilter(libHRGE_filterAlliedCore, "KingsCore");
 
-    libHRGE_filterAlliedMinions.unitFilter = UnitFilter((1 << c_targetFilterMinion), 0, (1 << c_targetFilterMerc) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterMapBoss - 32)) | (1 << (c_targetFilterMapCreature - 32)));
+    libHRGE_filterAlliedMinions.unitFilter = UnitFilter((1 << c_targetFilterMinion), 0, (1 << c_targetFilterMerc) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterMapBoss - 32)) | (1 << (c_targetFilterMapCreature - 32)));
     libHRGE_filterAlliedMinions.requiredPlayer = libHRGE_teamOrder;
 
     libHRGE_CopyFilter(libHRGE_filterAlliedMinions, libHRGE_filterAlliedMinionsRanged);
@@ -7926,10 +7926,10 @@ void libHRGE_InitFilters() {
     libHRGE_CopyFilter(libHRGE_filterAlliedMinions, libHRGE_filterAlliedMinionsWizard);
     libHRGE_AddRequiredUnitTypeFilter(libHRGE_filterAlliedMinionsWizard, "WizardMinion");
 
-    libHRGE_filterAlliedMercenaries.unitFilter = UnitFilter((1 << c_targetFilterMerc), 0, (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
+    libHRGE_filterAlliedMercenaries.unitFilter = UnitFilter((1 << c_targetFilterMerc), 0, (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)));
     libHRGE_filterAlliedMercenaries.requiredPlayer = libHRGE_teamOrder;
 
-    libHRGE_filterAlliedSummons.unitFilter = UnitFilter((1 << c_targetFilterSummoned), 0, (1 << c_targetFilterMinion) | (1 << c_targetFilterMerc) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterMapBoss - 32)) | (1 << (c_targetFilterMapCreature - 32)));
+    libHRGE_filterAlliedSummons.unitFilter = UnitFilter((1 << c_targetFilterSummoned), 0, (1 << c_targetFilterMinion) | (1 << c_targetFilterMerc) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterMapBoss - 32)) | (1 << (c_targetFilterMapCreature - 32)));
     libHRGE_filterAlliedSummons.requiredPlayer = libHRGE_teamOrder;
 
     libHRGE_CopyFilter(libHRGE_filterAllEnemies, libHRGE_filterAlliedSiegeGiants);
@@ -7938,15 +7938,15 @@ void libHRGE_InitFilters() {
     // ============================================================
     // ENEMY
     // ============================================================
-    libHRGE_filterAllEnemies.unitFilter = UnitFilter(0, 0, (1 << c_targetFilterPlayer) | (1 << c_targetFilterAlly) | (1 << c_targetFilterNeutral) | (1 << c_targetFilterCreep) | (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
+    libHRGE_filterAllEnemies.unitFilter = UnitFilter(0, 0, (1 << c_targetFilterPlayer) | (1 << c_targetFilterAlly) | (1 << c_targetFilterNeutral) | (1 << c_targetFilterCreep) | (1 << c_targetFilterMissile), (1 << (c_targetFilterHidden - 32)));
     libHRGE_AddDefaultExcludedUnits(libHRGE_filterAllEnemies);
 
     libHRGE_CopyFilter(libHRGE_filterAllEnemies, libHRGE_filterDifficulty);
 
-    libHRGE_filterEnemyHeroes.unitFilter = UnitFilter((1 << c_targetFilterHeroic), 0, (1 << c_targetFilterPlayer) | (1 << c_targetFilterAlly) | (1 << c_targetFilterNeutral) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
+    libHRGE_filterEnemyHeroes.unitFilter = UnitFilter((1 << c_targetFilterHeroic), 0, (1 << c_targetFilterPlayer) | (1 << c_targetFilterAlly) | (1 << c_targetFilterNeutral) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)));
     libHRGE_AddExcludedUnitTypeFilter(libHRGE_filterEnemyHeroes, "SlivanBoss");
 
-    libHRGE_filterEnemyStructures.unitFilter = UnitFilter((1 << c_targetFilterStructure), 0, (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
+    libHRGE_filterEnemyStructures.unitFilter = UnitFilter((1 << c_targetFilterStructure), 0, (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)));
     libHRGE_filterEnemyStructures.requiredPlayer = libHRGE_teamChaos;
 
     libHRGE_CopyFilter(libHRGE_filterEnemyStructures, libHRGE_filterEnemyStructuresExcludingCore);
@@ -7955,7 +7955,7 @@ void libHRGE_InitFilters() {
     libHRGE_CopyFilter(libHRGE_filterEnemyStructures, libHRGE_filterEnemyCore);
     libHRGE_AddRequiredUnitTypeFilter(libHRGE_filterEnemyCore, "KingsCore");
     
-    libHRGE_filterEnemyMinions.unitFilter = UnitFilter((1 << c_targetFilterMinion), 0, (1 << c_targetFilterMerc) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterMapBoss - 32)) | (1 << (c_targetFilterMapCreature - 32)));
+    libHRGE_filterEnemyMinions.unitFilter = UnitFilter((1 << c_targetFilterMinion), 0, (1 << c_targetFilterMerc) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterMapBoss - 32)) | (1 << (c_targetFilterMapCreature - 32)));
     libHRGE_filterEnemyMinions.requiredPlayer = libHRGE_teamChaos;
 
     libHRGE_CopyFilter(libHRGE_filterEnemyMinions, libHRGE_filterEnemyMinionsRanged);
@@ -7970,10 +7970,10 @@ void libHRGE_InitFilters() {
     libHRGE_CopyFilter(libHRGE_filterEnemyMinions, libHRGE_filterEnemyMinionsWizard);
     libHRGE_AddRequiredUnitTypeFilter(libHRGE_filterEnemyMinionsWizard, "WizardMinion");
 
-    libHRGE_filterEnemyMercenaries.unitFilter = UnitFilter((1 << c_targetFilterMerc), 0, (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
+    libHRGE_filterEnemyMercenaries.unitFilter = UnitFilter((1 << c_targetFilterMerc), 0, (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)));
     libHRGE_filterEnemyMercenaries.requiredPlayer = libHRGE_teamChaos;
 
-    libHRGE_filterEnemySummons.unitFilter = UnitFilter((1 << c_targetFilterSummoned), 0, (1 << c_targetFilterMinion) | (1 << c_targetFilterMerc) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterMapBoss - 32)) | (1 << (c_targetFilterMapCreature - 32)));
+    libHRGE_filterEnemySummons.unitFilter = UnitFilter((1 << c_targetFilterSummoned), 0, (1 << c_targetFilterMinion) | (1 << c_targetFilterMerc) | (1 << c_targetFilterMissile) | (1 << c_targetFilterItem), (1 << (c_targetFilterHidden - 32)) | (1 << (c_targetFilterMapBoss - 32)) | (1 << (c_targetFilterMapCreature - 32)));
     libHRGE_filterEnemySummons.requiredPlayer = libHRGE_teamChaos;
 
     libHRGE_CopyFilter(libHRGE_filterAllEnemies, libHRGE_filterEnemySiegeGiants);
