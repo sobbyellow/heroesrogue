@@ -36,7 +36,7 @@ const int libHRGE_activeReducedWeightThreshhold = 6;
 const int libHRGE_skinsRandomIndex = 1;
 
 const int libHRGE_maxTimeForMapManager = 60;
-const fixed libHRGE_mapManagerUpdateInterval = 2;
+const fixed libHRGE_mapManagerUpdateInterval = 1;
 
 const int libHRGE_achievementsMaxAffixes = 10;
 
@@ -1013,6 +1013,8 @@ int libHRGE_lastRegisteredMap;
 bool libHRGE_mapHandlerRunning;
 bool libHRGE_mapHandlerFinished;
 
+int libHRGE_mapHandlerHeartbeat;
+
 bool libHRGE_mapSelectionPosMoved;
 
 
@@ -1194,6 +1196,7 @@ trigger libHRGE_TalentsHandlerTalentGainedTrigger;
 trigger libHRGE_TalentsHandlerDisableTalentTrigger;
 trigger libHRGE_TalentsHandlerShowTalentTrigger;
 trigger libHRGE_StartDelayedTimerTrigger;
+trigger libHRGE_PlayerLeftTrigger;
 
 // ============================================================
 // DEBUG
@@ -1217,6 +1220,7 @@ bool libHRGE_debugCommandAddAll;
 
 void libHRGE_DisplayDebugMessage(string printText); // Display a message in chat when debug logging is enabled
 void libHRGE_DisplayChatMessage(text chatMessage); // Display a message in chat
+void libHRGE_PlayerLeftTrigger_Init();
 int libHRGE_HeroSelectionPickHero(int player);
 void libHRGE_HeroSelectionTrigger_Init ();
 bool libHRGE_IsCooldownModifiableAbility (string ability);
@@ -1256,7 +1260,7 @@ text libHRGE_GetDifficultyButton(int difficulty);
 text libHRGE_GetTalentTooltip(string talent);
 text libHRGE_GetTalentSimpleTooltip(string talent);
 text libHRGE_GetExtendedAffixTooltip(string instance, bool onlyShowWithAlt, bool addNewLines, bool stackingValues, bool talents, bool unlockedAffixes);
-text libHRGE_GetAffixTooltip(int affix, bool smallTooltip, bool showRequirements);
+text libHRGE_GetAffixTooltip(int affix, bool smallTooltip, bool showStacking, bool showRequirements);
 bool libHRGE_IsAffixBannable(int affix);
 bool libHRGE_IsCurrentQueueBannable();
 bool libHRGE_IsCurrentQueueRerollable();
@@ -1464,6 +1468,7 @@ void libHRGE_LoadBankSettings();
 void libHRGE_SaveBankAchievements();
 void libHRGE_LoadBankAchievements();
 void libHRGE_SaveBankCurrent();
+void libHRGE_RemoveBankCurrent();
 void libHRGE_SaveBank();
 void libHRGE_LoadBank();
 void libHRGE_LoadBankMap();

@@ -26,6 +26,23 @@ void libHRGE_DisplayDebugMessage(string printText) {
 void libHRGE_DisplayChatMessage(text chatMessage) {
     UIDisplayMessage(PlayerGroupAll(), c_messageAreaChat, chatMessage);
 }
+// ============================================================
+// Player
+// ============================================================
+
+bool libHRGE_PlayerLeftTrigger_Func(bool testConds, bool runActions) {
+    if (testConds) {
+        if (libHRGE_currentRun > 1) {
+            return false;
+        }
+    }
+    libHRGE_RemoveBankCurrent();
+    return true;
+}
+void libHRGE_PlayerLeftTrigger_Init() {
+    libHRGE_PlayerLeftTrigger = TriggerCreate("libHRGE_PlayerLeftTrigger_Func");
+    TriggerAddEventPlayerLeft(libHRGE_PlayerLeftTrigger, libHRGE_player, c_gameResultUndecided);
+}
 
 // ============================================================
 // Hero Selection
@@ -981,7 +998,7 @@ text libHRGE_GetExtendedAffixTooltip(string instance, bool onlyShowWithAlt, bool
 
     return previewTooltip;
 }
-text libHRGE_GetAffixTooltip(int affix, bool smallTooltip, bool showRequirements) {
+text libHRGE_GetAffixTooltip(int affix, bool smallTooltip, bool showStacking, bool showRequirements) {
     string instance = libHRGE_GetAffixInstance(affix);
     string name = instance;
     string checkInstance;
@@ -1008,9 +1025,13 @@ text libHRGE_GetAffixTooltip(int affix, bool smallTooltip, bool showRequirements
     }
 
     // Tooltip - Stacks up to X
-    if (max > 1 && !smallTooltip) {
-        TextExpressionSetToken("Param/Expression/AffixStacksUpTo", "A", IntToText(max));
-        tooltip += TextExpressionAssemble("Param/Expression/AffixStacksUpTo");
+    if (showStacking) {
+        if (max > 1) {
+            TextExpressionSetToken("Param/Expression/AffixStacksUpTo", "A", IntToText(max));
+            tooltip += TextExpressionAssemble("Param/Expression/AffixStacksUpTo");
+        } else if (max == 0) {
+            tooltip += StringExternal("Param/Expression/AffixStacksInfinite");
+        }
     }
 
     // Tooltip - Skips the next X curses
@@ -2575,7 +2596,7 @@ void libHRGE_UpdateAffixSelectionDialogItem(int index, int rolledCount) {
     libHRGE_SetDialogControlImage(libHRGE_dialogAffixSelection.items[index].iconOverlay, "Assets/Textures/icon_overlay_large" + libHRGE_GetAffixTextureSuffix(affix) + ".dds");
     libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].nameLabel, StringExternal("Affix/Name/" + instance) + StringToText(libHRGE_GetCountSuffix(libHRGE_GetAffixCount(instance), libHRGE_GetAffixMax(instance))));
     libHRGE_SetDialogControlColor(libHRGE_dialogAffixSelection.items[index].nameLabel, libHRGE_GetAffixColor(instance));
-    libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].tooltipLabel, libHRGE_GetAffixTooltip(affix, false, false));
+    libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].tooltipLabel, libHRGE_GetAffixTooltip(affix, false, true, false));
     libHRGE_SetDialogControlText(libHRGE_dialogAffixSelection.items[index].rarityLabel, StringExternal(libHRGE_GetAffixRarityLabel(affix)) + StringExternal(libHRGE_GetAffixStackLabel(affix)));
     libHRGE_SetDialogControlPosition(libHRGE_dialogAffixSelection.items[index].rarityLabel, c_anchorTop, offsetX + libHRGE_affixItemRarityOffsetX, libHRGE_affixItemOffsetY + rarityOffsetY);
     libHRGE_SetDialogControlVisible(libHRGE_dialogAffixSelection.items[index].banButton, bannable);
@@ -2835,7 +2856,7 @@ void libHRGE_UpdateOwnedAffixesDialogItem(int slotIndex, int pageStart, int page
     libHRGE_SetDialogControlPosition(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, c_anchorCenter, offsetX + libHRGE_ownedAffixesIconOffsetX, offsetY + libHRGE_ownedAffixesIconOffsetY);
     libHRGE_SetDialogControlImage(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, libHRGE_GetAffixIcon(instance));
     libHRGE_SetDialogControlColor(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, ColorWithAlpha(0, 0, 0, 0));
-    libHRGE_SetDialogControlTooltip(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, StringExternal("<c val=\"#TooltipNumbers\">") + StringExternal("Affix/Name/" + instance) + StringExternal("</c><n/><n/>") + libHRGE_GetAffixTooltip(affix, true, false));
+    libHRGE_SetDialogControlTooltip(libHRGE_dialogOwnedAffixes.items[slotIndex].icon, StringExternal("<c val=\"#TooltipNumbers\">") + StringExternal("Affix/Name/" + instance) + StringExternal("</c><n/><n/>") + libHRGE_GetAffixTooltip(affix, true, false, false));
     libHRGE_SetDialogControlPosition(libHRGE_dialogOwnedAffixes.items[slotIndex].iconOverlay, c_anchorCenter, offsetX + libHRGE_ownedAffixesIconOverlayOffsetX, offsetY + libHRGE_ownedAffixesIconOverlayOffsetY);
     libHRGE_SetDialogControlImage(libHRGE_dialogOwnedAffixes.items[slotIndex].iconOverlay, "Assets/Textures/icon_overlay" + libHRGE_GetAffixTextureSuffix(affix) + ".dds");
     libHRGE_SetDialogControlPosition(libHRGE_dialogOwnedAffixes.items[slotIndex].nameLabel, c_anchorCenter, offsetX + libHRGE_ownedAffixesNameOffsetX, offsetY + libHRGE_ownedAffixesNameOffsetY);
@@ -4524,6 +4545,14 @@ void libHRGE_SaveBankCurrent() {
     BankSave(saveBank);
 }
 
+void libHRGE_RemoveBankCurrent() {
+    bank saveBank = BankLoad(libHRGE_bank, libHRGE_player);
+    BankKeyRemove(saveBank, libHRGE_bankSection, libHRGE_bankKeyCurrentHero);
+    BankKeyRemove(saveBank, libHRGE_bankSection, libHRGE_bankKeyCurrentDifficulty);
+    BankKeyRemove(saveBank, libHRGE_bankSection, libHRGE_bankKeyCurrentMap);
+    BankSave(saveBank);
+}
+
 void libHRGE_SaveBank() {
     bank bankRogue = BankLoad(libHRGE_bank, libHRGE_player);
     string affixName;
@@ -5257,17 +5286,26 @@ bool libHRGE_MapHandler_Func (bool testConds, bool runActions) {
     bool updateDialog = false;
     BankReload(hrMap);
     BankWait(hrMap);
+    
+    if (handlerRunning) {
+        BankValueSetFromInt(hrMap, libHRGE_bankSectionMap, libHRGE_bankKeyMapHandlerRunning, 0);
+        BankSave(hrMap);
+        libHRGE_mapHandlerHeartbeat = 3;
+    } else if (!handlerRunning) {
+        libHRGE_mapHandlerHeartbeat = MaxI(0, libHRGE_mapHandlerHeartbeat - 1);
+    }
 
-    if (libHRGE_mapHandlerRunning != handlerRunning) {
-        if (handlerRunning) {
-            libHRGE_DisplayChatMessage(StringExternal("Message/MapHandlerRunning"));
-        } else {
-            libHRGE_DisplayChatMessage(StringExternal("Message/MapHandlerNotRunning"));
-        }
+    if (!handlerRunning && libHRGE_mapHandlerHeartbeat == 0 && libHRGE_mapHandlerRunning) {
+        libHRGE_mapHandlerRunning = false;
+        libHRGE_DisplayChatMessage(StringExternal("Message/MapHandlerNotRunning"));
+        updateDialog = true;
+    } else if (handlerRunning && !libHRGE_mapHandlerRunning) {
+        libHRGE_mapHandlerRunning = true;
+        libHRGE_DisplayChatMessage(StringExternal("Message/MapHandlerRunning"));
         updateDialog = true;
     }
-    libHRGE_mapHandlerRunning = handlerRunning;
     libHRGE_mapHandlerFinished = handlerFinished;
+
     if (updateDialog && libHRGE_IsMapSelectionDialogVisible()) {
         libHRGE_UpdateMapSelectionDialog();
     }
@@ -6341,6 +6379,7 @@ void libHRGE_InitTriggers () {
     libHRGE_MapHandler_Init();
     libHRGE_TalentsHandler_Init();
     libHRGE_StartDelayedTimer_Init();
+    libHRGE_PlayerLeftTrigger_Init();
 
     TriggerEnable(libGDHL_gt_HeroSylvanasPossessionRewire, true);
     libHRGE_PauseVLSKTrigger = TriggerCreate("libVLSK_PauseTrigger_Func");

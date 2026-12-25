@@ -15,7 +15,8 @@ Param/Value/lib_PBU2_AE1825B7=Ranged
 Param/Value/lib_PBU2_CB24D52E=UNLOCK
 Param/Value/lib_PBU2_E99FE310=Ranged
 Param/Value/lib_PBU2_FF5E7DD7=Warrior
-Param/Expression/AffixStacksUpTo=<n/><n/>Stacks up to <c val="#TooltipNumbers">~A~</c> times.
+Param/Expression/AffixStacksUpTo=<n/><n/><c val="FFDE36">Stacks up to ~A~ times.</c>
+Param/Expression/AffixStacksInfinite=<n/><n/><c val="FFDE36">Stacks infinitely.</c>
 Param/Expression/AffixCurseSkips=<n/><n/><c val="FFDE36">Skips the next Curse.</c>
 Param/Expression/AffixCurseSkipsMultiple=<n/><n/><c val="FFDE36">Skips the next ~A~ Curses.</c>
 Param/Expression/AffixCurseSkipsEachStack=<n/><n/><c val="FFDE36">Each stack skips the next Curse.</c>
@@ -3186,13 +3187,13 @@ Affix/SimpleDisplayText/Darkness=Everything outside of your or your team's visio
 Affix/Tooltip/Append/Darkness=
 
 Affix/Name/Incubation=Incubation
-Affix/Tooltip/Incubation=All enemy units have a <c val="#TooltipNumbers">15%</c> chance to spawn a Locust upon death, guaranteed for enemy Heroes.
+Affix/Tooltip/Incubation=All enemy units have a <c val="#TooltipNumbers">15%</c> chance to spawn a Locust upon death, guaranteed for enemy Heroes.<n/><n/>Locusts spawn as one of the following:<n/><c val="#TooltipNumbers">Locust Strain:</c> Locusts with melee attacks.<n/><c val="#TooltipNumbers">Bombard Strain:</c> Locusts with long-range siege attacks.<n/><c val="#TooltipNumbers">Assault Strain:</c> Locusts that explode on death.<n/><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
 Affix/SimpleDisplayText/Incubation=All enemy units have a chance to spawn a Locust upon death.
 Affix/Tooltip/Append/Incubation=
 
 Affix/Name/NuclearArsenal=Nuclear Arsenal
 Affix/Tooltip/NuclearArsenal=Enemy nukes are launched every <c val="#TooltipNumbers">20</c> seconds at random locations on the map.<n/><n/>Nukes detonate after <c val="#TooltipNumbers">5</c> seconds and deal <c val="#TooltipNumbers"><d ref="Effect,NuclearArsenalDamage,Amount" precision="0" player="12" /></c> damage.<n/><n/><S val="TooltipSubscript">Nukes will not be launched at allied Structures.</S><n/><S val="TooltipSubscript">Damage scales with the enemy's Core.</S>
-Affix/SimpleDisplayText/NuclearArsenal=All enemy units have a chance to spawn a Locust upon death.
+Affix/SimpleDisplayText/NuclearArsenal=Enemy nukes are launched at random locations on the map.
 Affix/Tooltip/Append/NuclearArsenal=
 Button/Name/NuclearArsenal=Nuclear Arsenal
 Button/Tooltip/NuclearArsenal=Nuke deals a large amount of damage.

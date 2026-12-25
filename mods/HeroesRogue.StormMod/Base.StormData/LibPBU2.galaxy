@@ -401,7 +401,7 @@ void libPBU2_UpdateHeroAffixesDialog() {
             DialogControlSetPositionRelative(libPBU2_dialogControlHeroAffixes[i].iconOverlay, PlayerGroupAll(), c_anchorCenter, libPBU2_dialogControlHeroAffixesRarityLabel, c_anchorCenter, baseOffsetX + offsetX, baseOffsetY + offsetY);
             libHRGE_SetDialogControlImage(libPBU2_dialogControlHeroAffixes[i].icon, libHRGE_GetAffixIcon(instance));
             libHRGE_SetDialogControlColor(libPBU2_dialogControlHeroAffixes[i].icon, ColorWithAlpha(0, 0, 0, 0));
-            libHRGE_SetDialogControlTooltip(libPBU2_dialogControlHeroAffixes[i].icon, StringExternal("<c val=\"#TooltipNumbers\">") + StringExternal("Affix/Name/" + instance) + StringExternal("</c><n/><n/>") + libHRGE_GetAffixTooltip(libPBU2_dialogControlHeroAffixes[i].affix, true, true));
+            libHRGE_SetDialogControlTooltip(libPBU2_dialogControlHeroAffixes[i].icon, StringExternal("<c val=\"#TooltipNumbers\">") + StringExternal("Affix/Name/" + instance) + StringExternal("</c><n/><n/>") + libHRGE_GetAffixTooltip(libPBU2_dialogControlHeroAffixes[i].affix, true, true, true));
             libHRGE_SetDialogControlImage(libPBU2_dialogControlHeroAffixes[i].iconOverlay, "Assets/Textures/icon_overlay" + libHRGE_GetAffixTextureSuffix(libPBU2_dialogControlHeroAffixes[i].affix) + ".dds");
         }
     } else {
